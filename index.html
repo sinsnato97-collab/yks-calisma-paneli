@@ -4535,6 +4535,22 @@
     @media (max-width: 760px) {
       .calendar-summary span { flex: 1; }
     }
+
+    /* v35 — Vitrin kısaldı: araçlar ve ilk sıra kaydırmadan görünsün */
+    .w-hero { min-height: clamp(440px, 50vh, 720px) !important; }
+    .w-hero-inner { padding-bottom: clamp(24px, 2.4vh, 40px) !important; }
+    .w-hero-title { font-size: clamp(42px, 4.4vw, 128px) !important; margin-bottom: 10px !important; }
+    .w-hero-kicker { margin-bottom: 6px !important; }
+    .w-hero-meta { margin-bottom: 10px !important; }
+    .w-hero-desc { margin-bottom: 16px !important; }
+    .w-hero-glyph { font-size: clamp(160px, 22vw, 560px) !important; top: 12% !important; }
+    .w-strip { margin-top: 0 !important; padding: 10px !important; }
+    .w-tile { height: clamp(68px, 4.2vw, 108px) !important; }
+    .w-row { margin-top: clamp(28px, 2vw, 48px) !important; }
+    .w-daycard { width: clamp(260px, 17vw, 460px) !important; }
+    @media (max-width: 760px) {
+      .w-hero { min-height: 64vh !important; }
+    }
 </style>
 </head>
 <body>
