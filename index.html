@@ -4508,6 +4508,33 @@
     @media (max-width: 720px) { .calendar-close { right: 132px !important; top: 10px !important; } }
     .focus-time { white-space: nowrap; font-size: clamp(56px, 7.4vw, 210px) !important; }
     .focus-milliseconds { display: inline !important; font-size: .32em !important; }
+
+    /* v34 — Takvim: üst kısım daha kısa, bloklar içeriğe göre uzar (kaydırma yok) */
+    .calendar-header { padding: clamp(56px, 5.5vh, 84px) 0 12px !important; }
+    .calendar-header h2 { font-size: clamp(44px, 3.8vw, 104px) !important; margin: 2px 0 6px !important; }
+    .calendar-header p { font-size: clamp(14px, .72vw, 17px) !important; margin: 0 !important; }
+    .calendar-summary { display: flex !important; flex-direction: row !important; gap: 10px !important; width: auto !important; }
+    .calendar-summary span { padding: 8px 14px !important; }
+    .calendar-summary strong { font-size: clamp(20px, 1.1vw, 28px) !important; }
+    .calendar-toolbar { padding-top: 6px !important; padding-bottom: 10px !important; }
+    .calendar-date-strip { padding-top: 6px !important; padding-bottom: 12px !important; }
+    .date-chip { padding: 8px 8px 7px !important; }
+    .date-chip-day { font-size: clamp(20px, 1.1vw, 28px) !important; }
+    .calendar-day-view { padding-top: 8px !important; }
+    .calendar-day-heading { margin-bottom: 12px !important; }
+    .calendar-day-heading h3 { font-size: clamp(28px, 2vw, 52px) !important; }
+    .calendar-program { margin-bottom: 12px !important; padding: 12px 18px !important; }
+    .calendar-program-rules { margin-top: 4px !important; }
+    .calendar-helper { padding-bottom: 10px !important; }
+    .plan-slot { min-height: 0 !important; }
+    .plan-note-input {
+      field-sizing: content;
+      min-height: 5.2em !important; max-height: none !important;
+      overflow: hidden !important; resize: none !important;
+    }
+    @media (max-width: 760px) {
+      .calendar-summary span { flex: 1; }
+    }
 </style>
 </head>
 <body>
@@ -9013,7 +9040,11 @@ import { getFirestore, doc, setDoc, getDocFromServer, onSnapshot, serverTimestam
     });
     paintSlots();
   }
+  // field-sizing desteklemeyen tarayıcılar için: yazı alanını içeriğe göre uzat
+  const AUTO = CSS.supports && CSS.supports('field-sizing', 'content');
+  function fit(t) { if (AUTO || !t) return; t.style.height = 'auto'; t.style.height = t.scrollHeight + 'px'; }
   function paintSlots() {
+    slotsBox.querySelectorAll('.plan-note-input').forEach(fit);
     slotsBox.querySelectorAll('.plan-slot').forEach(card => {
       const text = card.querySelector('.plan-note-input')?.value.trim() || '';
       const l = text.toLocaleLowerCase('tr');
@@ -9029,7 +9060,7 @@ import { getFirestore, doc, setDoc, getDocFromServer, onSnapshot, serverTimestam
     const queue = () => { if (q) return; q = true; requestAnimationFrame(() => { q = false; paintCalendar(); }); };
     new MutationObserver(queue).observe(strip, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
     new MutationObserver(queue).observe(slotsBox, { childList: true });
-    slotsBox.addEventListener('input', e => { if (e.target.matches('.plan-note-input')) paintSlots(); });
+    slotsBox.addEventListener('input', e => { if (e.target.matches('.plan-note-input')) { fit(e.target); paintSlots(); } });
   }
 
   /* ── Deneme ── */
