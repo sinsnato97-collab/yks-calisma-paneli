@@ -5974,7 +5974,7 @@
   }
 
   function countAllPlanned() {
-    const keys = new Set([...Object.keys(calendarPlan), ...STUDY_PROGRAM_KEYS.filter(key => calendarDates.includes(key))]);
+    const keys = new Set([...Object.keys(calendarPlan), ...STUDY_PROGRAM_KEYS].filter(key => calendarDates.includes(key)));
     return [...keys].reduce((total, key) => total + countPlannedForDate(key), 0);
   }
 
@@ -6007,6 +6007,11 @@
 
   function getCalendarStartDate() {
     const target = examDate();
+    // v30 — Takvim, YKS 2027 programının ilk gününden (18 Aralık 2026) sınav gününe kadar gösterilir.
+    if (STUDY_PROGRAM_KEYS.length) {
+      const programStart = fromDateKey(STUDY_PROGRAM_KEYS[0]);
+      return programStart > target ? target : programStart;
+    }
     let start;
     try {
       const saved = localStorage.getItem(CALENDAR_START_KEY);
@@ -6036,7 +6041,8 @@
   function todayKeyInRange() {
     const today = toDateKey(startOfLocalDay(new Date()));
     if (calendarDates.includes(today)) return today;
-    return calendarDates[calendarDates.length - 1];
+    // Program başlamadıysa ilk güne, sınav geçtiyse son güne git.
+    return today < calendarDates[0] ? calendarDates[0] : calendarDates[calendarDates.length - 1];
   }
 
   function renderDateStrip() {
