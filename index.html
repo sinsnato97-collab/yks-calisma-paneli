@@ -7,21 +7,24 @@
 <meta content="#0d0f12" name="theme-color"/>
 <meta content="YKS geri sayımı, odak sayacı, çalışma planlama aracı, deneme analizi ve konu takip paneli." name="description"/>
 <title>YKS Çalışma Paneli</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..800;1,9..40,400..800&display=swap" rel="stylesheet">
 <style>
     :root {
-      --bg: #0d0f12;
+      --bg: #0a0a0a;
       --surface: rgba(255, 255, 255, 0.055);
       --surface-strong: rgba(255, 255, 255, 0.085);
       --line: rgba(255, 255, 255, 0.12);
       --line-soft: rgba(255, 255, 255, 0.075);
       --text: #f7f8fa;
-      --muted: #9da3ae;
-      --accent: #c8ff68;
-      --accent-soft: rgba(200, 255, 104, 0.12);
+      --muted: rgba(255,255,255,0.6);
+      --accent: #f4eef0;
+      --accent-soft: rgba(244,238,240, 0.12);
       --danger: #ff8f8f;
-      --radius-xl: 32px;
-      --radius-lg: 24px;
-      --radius-md: 18px;
+      --radius-xl: 20px;
+      --radius-lg: 18px;
+      --radius-md: 12px;
       --shadow: 0 30px 90px rgba(0, 0, 0, 0.35);
     }
 
@@ -34,10 +37,10 @@
       overflow-x: hidden;
       color: var(--text);
       background:
-        radial-gradient(circle at 12% 16%, rgba(200, 255, 104, 0.075), transparent 26rem),
+        radial-gradient(circle at 12% 16%, rgba(244,238,240, 0.075), transparent 26rem),
         radial-gradient(circle at 88% 76%, rgba(116, 155, 255, 0.07), transparent 30rem),
         var(--bg);
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-family: "DM Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
 
     button, input { font: inherit; }
@@ -84,14 +87,14 @@
     .eyebrow {
       color: var(--muted);
       font-size: 0.68rem;
-      font-weight: 800;
+      font-weight: 600;
       letter-spacing: 0.18em;
       text-transform: uppercase;
     }
 
     .notch-title {
       font-size: 0.95rem;
-      font-weight: 750;
+      font-weight: 600;
       letter-spacing: -0.02em;
     }
 
@@ -106,7 +109,7 @@
     .countdown-item {
       padding: 7px 8px 6px;
       border: 1px solid var(--line-soft);
-      border-radius: 13px;
+      border-radius: 10px;
       background: rgba(255, 255, 255, 0.035);
       text-align: center;
     }
@@ -124,7 +127,7 @@
       margin-top: 4px;
       color: var(--muted);
       font-size: 0.58rem;
-      font-weight: 750;
+      font-weight: 600;
       letter-spacing: 0.09em;
       text-transform: uppercase;
     }
@@ -162,11 +165,11 @@
       width: 250px;
       height: 250px;
       content: "";
-      border: 1px solid rgba(200, 255, 104, 0.16);
+      border: 1px solid rgba(244,238,240, 0.16);
       border-radius: 50%;
       box-shadow:
-        0 0 0 38px rgba(200, 255, 104, 0.025),
-        0 0 0 76px rgba(200, 255, 104, 0.018);
+        0 0 0 38px rgba(244,238,240, 0.025),
+        0 0 0 76px rgba(244,238,240, 0.018);
     }
 
     .intro-copy {
@@ -179,7 +182,7 @@
       max-width: 720px;
       margin: 18px 0 16px;
       font-size: clamp(2.4rem, 6vw, 5.5rem);
-      font-weight: 760;
+      font-weight: 600;
       letter-spacing: -0.07em;
       line-height: 0.93;
     }
@@ -200,12 +203,12 @@
       gap: 8px;
       margin-top: 22px;
       padding: 8px 12px;
-      border: 1px solid rgba(200, 255, 104, 0.2);
+      border: 1px solid rgba(244,238,240, 0.2);
       border-radius: 999px;
       color: var(--accent);
-      background: rgba(200, 255, 104, 0.065);
+      background: rgba(244,238,240, 0.065);
       font-size: 0.74rem;
-      font-weight: 760;
+      font-weight: 600;
     }
 
     .scope-chip::before {
@@ -214,7 +217,7 @@
       content: "";
       border-radius: 50%;
       background: var(--accent);
-      box-shadow: 0 0 0 5px rgba(200, 255, 104, 0.08);
+      box-shadow: 0 0 0 5px rgba(244,238,240, 0.08);
     }
 
     .timer-card {
@@ -232,8 +235,8 @@
 
     .timer-card:hover {
       transform: translateY(-3px);
-      border-color: rgba(200, 255, 104, 0.35);
-      background: linear-gradient(145deg, rgba(200,255,104,0.09), rgba(255,255,255,0.025));
+      border-color: rgba(244,238,240, 0.35);
+      background: linear-gradient(145deg, rgba(244,238,240,0.09), rgba(255,255,255,0.025));
     }
 
     .timer-card:focus-visible,
@@ -244,7 +247,7 @@
     .topic-close:focus-visible,
     .topic-reset:focus-visible,
     .topic-check:focus-within {
-      outline: 3px solid rgba(200, 255, 104, 0.45);
+      outline: 3px solid rgba(244,238,240, 0.45);
       outline-offset: 4px;
     }
 
@@ -261,7 +264,7 @@
       height: 10px;
       border-radius: 999px;
       background: var(--accent);
-      box-shadow: 0 0 0 7px rgba(200, 255, 104, 0.09);
+      box-shadow: 0 0 0 7px rgba(244,238,240, 0.09);
     }
 
     .timer-preview {
@@ -276,7 +279,7 @@
     .open-label {
       color: var(--muted);
       font-size: 0.82rem;
-      font-weight: 700;
+      font-weight: 600;
     }
 
     .arrow {
@@ -287,7 +290,7 @@
       border: 1px solid var(--line);
       border-radius: 999px;
       color: var(--accent);
-      background: rgba(200, 255, 104, 0.055);
+      background: rgba(244,238,240, 0.055);
       transition: transform 180ms ease;
     }
 
@@ -342,7 +345,7 @@
       margin-bottom: 9px;
       color: var(--muted);
       font-size: 0.72rem;
-      font-weight: 800;
+      font-weight: 600;
       letter-spacing: 0.14em;
       text-transform: uppercase;
     }
@@ -350,7 +353,7 @@
     .exam-header h3 {
       margin: 0;
       font-size: clamp(2.4rem, 6vw, 4.4rem);
-      font-weight: 730;
+      font-weight: 600;
       letter-spacing: -0.075em;
       line-height: 0.9;
     }
@@ -362,11 +365,11 @@
       flex: 0 0 auto;
       place-items: center;
       border: 1px solid var(--line);
-      border-radius: 18px;
+      border-radius: 12px;
       color: var(--accent);
       background: var(--accent-soft);
       font-size: 0.82rem;
-      font-weight: 850;
+      font-weight: 700;
     }
 
     .exam-summary {
@@ -377,11 +380,11 @@
       margin-top: 18px;
       padding: 12px 15px;
       border: 1px solid var(--line-soft);
-      border-radius: 16px;
+      border-radius: 12px;
       background: rgba(255, 255, 255, 0.025);
       color: var(--muted);
       font-size: 0.76rem;
-      font-weight: 650;
+      font-weight: 600;
     }
 
     .exam-summary strong {
@@ -449,14 +452,14 @@
 
     .subject:hover {
       transform: translateY(-2px);
-      border-color: rgba(200, 255, 104, 0.3);
+      border-color: rgba(244,238,240, 0.3);
       background: var(--accent-soft);
     }
 
     .subject-title {
       display: block;
       font-size: clamp(0.84rem, 1.5vw, 0.98rem);
-      font-weight: 760;
+      font-weight: 600;
       line-height: 1.15;
     }
 
@@ -465,7 +468,7 @@
       margin-top: 5px;
       color: var(--muted);
       font-size: 0.64rem;
-      font-weight: 650;
+      font-weight: 600;
     }
 
     .subject-progress {
@@ -477,16 +480,16 @@
       border: 1px solid var(--line);
       border-radius: 50%;
       color: var(--accent);
-      background: rgba(200, 255, 104, 0.045);
+      background: rgba(244,238,240, 0.045);
       font-size: 0.62rem;
-      font-weight: 850;
+      font-weight: 700;
       font-variant-numeric: tabular-nums;
     }
 
 
     .subject-group {
-      border-color: rgba(200, 255, 104, 0.2);
-      background: linear-gradient(135deg, rgba(200, 255, 104, 0.075), rgba(13, 15, 18, 0.72));
+      border-color: rgba(244,238,240, 0.2);
+      background: linear-gradient(135deg, rgba(244,238,240, 0.075), rgba(13, 15, 18, 0.72));
     }
 
     .subject-group .subject-title::after {
@@ -530,7 +533,7 @@
       gap: 14px;
       padding: 22px;
       border: 1px solid var(--line);
-      border-radius: 24px;
+      border-radius: 18px;
       color: var(--text);
       background: rgba(255, 255, 255, 0.03);
       text-decoration: none;
@@ -539,14 +542,14 @@
 
     .subsubject:hover {
       transform: translateY(-3px);
-      border-color: rgba(200, 255, 104, 0.32);
-      background: rgba(200, 255, 104, 0.07);
+      border-color: rgba(244,238,240, 0.32);
+      background: rgba(244,238,240, 0.07);
     }
 
     .subsubject-title {
       display: block;
       font-size: 1.15rem;
-      font-weight: 780;
+      font-weight: 600;
       letter-spacing: -0.025em;
     }
 
@@ -580,7 +583,7 @@
       display: none;
       overflow: hidden;
       background:
-        radial-gradient(circle at 50% 45%, rgba(200, 255, 104, 0.075), transparent 34rem),
+        radial-gradient(circle at 50% 45%, rgba(244,238,240, 0.075), transparent 34rem),
         rgba(9, 11, 13, 0.985);
     }
 
@@ -627,7 +630,7 @@
       margin-bottom: 34px;
       color: var(--muted);
       font-size: 0.74rem;
-      font-weight: 850;
+      font-weight: 700;
       letter-spacing: 0.22em;
       text-transform: uppercase;
     }
@@ -655,7 +658,7 @@
       margin: 30px 0 36px;
       color: var(--muted);
       font-size: 0.88rem;
-      font-weight: 650;
+      font-weight: 600;
     }
 
     .timer-controls {
@@ -674,7 +677,7 @@
       border-radius: 999px;
       color: var(--text);
       background: rgba(255, 255, 255, 0.045);
-      font-weight: 760;
+      font-weight: 600;
       transition: transform 160ms ease, border-color 160ms ease, background 160ms ease;
     }
 
@@ -684,7 +687,7 @@
     }
 
     .control-button.primary {
-      border-color: rgba(200, 255, 104, 0.38);
+      border-color: rgba(244,238,240, 0.38);
       color: #11140d;
       background: var(--accent);
     }
@@ -698,7 +701,7 @@
       flex-direction: column;
       overflow: hidden;
       border: 1px solid var(--line);
-      border-radius: 30px;
+      border-radius: 20px;
       background: rgba(15, 17, 20, 0.97);
       box-shadow: var(--shadow);
       backdrop-filter: blur(22px);
@@ -720,7 +723,7 @@
     .topic-title-row h2 {
       margin: 8px 0 0;
       font-size: clamp(2rem, 5vw, 3.8rem);
-      font-weight: 720;
+      font-weight: 600;
       letter-spacing: -0.065em;
       line-height: 0.95;
     }
@@ -728,7 +731,7 @@
     .topic-count {
       color: var(--muted);
       font-size: 0.78rem;
-      font-weight: 720;
+      font-weight: 600;
       white-space: nowrap;
     }
 
@@ -758,7 +761,7 @@
     .topic-progress-text {
       color: var(--muted);
       font-size: 0.72rem;
-      font-weight: 730;
+      font-weight: 600;
       font-variant-numeric: tabular-nums;
     }
 
@@ -784,8 +787,8 @@
     .topic-search::placeholder { color: #777e88; }
 
     .topic-search:focus {
-      border-color: rgba(200, 255, 104, 0.32);
-      box-shadow: 0 0 0 4px rgba(200, 255, 104, 0.07);
+      border-color: rgba(244,238,240, 0.32);
+      box-shadow: 0 0 0 4px rgba(244,238,240, 0.07);
     }
 
     .topic-reset {
@@ -796,7 +799,7 @@
       color: var(--muted);
       background: transparent;
       font-size: 0.74rem;
-      font-weight: 730;
+      font-weight: 600;
     }
 
     .topic-reset:hover {
@@ -823,20 +826,20 @@
       gap: 13px;
       padding: 12px 14px;
       border: 1px solid var(--line-soft);
-      border-radius: 16px;
+      border-radius: 12px;
       background: rgba(255, 255, 255, 0.025);
       transition: border-color 160ms ease, background 160ms ease, transform 160ms ease;
     }
 
     .topic-check:hover {
       transform: translateY(-1px);
-      border-color: rgba(200, 255, 104, 0.22);
-      background: rgba(200, 255, 104, 0.045);
+      border-color: rgba(244,238,240, 0.22);
+      background: rgba(244,238,240, 0.045);
     }
 
     .topic-check.is-done {
-      border-color: rgba(200, 255, 104, 0.22);
-      background: rgba(200, 255, 104, 0.065);
+      border-color: rgba(244,238,240, 0.22);
+      background: rgba(244,238,240, 0.065);
     }
 
     .topic-check input {
@@ -858,7 +861,7 @@
       color: #11140d;
       background: rgba(255, 255, 255, 0.025);
       font-size: 0.78rem;
-      font-weight: 900;
+      font-weight: 700;
     }
 
     .topic-check.is-done .custom-checkbox {
@@ -868,7 +871,7 @@
 
     .topic-name {
       font-size: 0.86rem;
-      font-weight: 680;
+      font-weight: 600;
       line-height: 1.35;
     }
 
@@ -884,10 +887,10 @@
     .official-note {
       margin: 14px 0 0;
       padding: 10px 12px;
-      border: 1px solid rgba(200, 255, 104, 0.16);
-      border-radius: 13px;
+      border: 1px solid rgba(244,238,240, 0.16);
+      border-radius: 10px;
       color: var(--muted);
-      background: rgba(200, 255, 104, 0.035);
+      background: rgba(244,238,240, 0.035);
       font-size: 0.72rem;
       line-height: 1.55;
     }
@@ -926,7 +929,7 @@
 
       .intro,
       .timer-card,
-      .exam-card { border-radius: 24px; }
+      .exam-card { border-radius: 18px; }
 
       .intro {
         min-height: 260px;
@@ -995,7 +998,7 @@
       .topic-panel {
         width: calc(100% - 12px);
         max-height: calc(100vh - 12px);
-        border-radius: 24px;
+        border-radius: 18px;
       }
 
       .topic-header { padding: 28px 68px 20px 20px; }
@@ -1054,8 +1057,8 @@
 
     .calendar-card:hover {
       transform: translateY(-3px);
-      border-color: rgba(200, 255, 104, 0.35);
-      background: linear-gradient(145deg, rgba(200,255,104,0.09), rgba(255,255,255,0.025));
+      border-color: rgba(244,238,240, 0.35);
+      background: linear-gradient(145deg, rgba(244,238,240,0.09), rgba(255,255,255,0.025));
     }
 
     .calendar-card:focus-visible,
@@ -1067,7 +1070,7 @@
     .slot-picker-close:focus-visible,
     .picker-button:focus-visible,
     .picker-field select:focus-visible {
-      outline: 3px solid rgba(200, 255, 104, 0.45);
+      outline: 3px solid rgba(244,238,240, 0.45);
       outline-offset: 4px;
     }
 
@@ -1086,7 +1089,7 @@
     .calendar-card-title {
       margin: 18px 0 8px;
       font-size: clamp(2.2rem, 4.5vw, 3.8rem);
-      font-weight: 700;
+      font-weight: 600;
       letter-spacing: -0.07em;
       line-height: 0.95;
     }
@@ -1118,9 +1121,9 @@
       min-height: min(820px, calc(100vh - 56px));
       overflow: hidden;
       border: 1px solid var(--line);
-      border-radius: 30px;
+      border-radius: 20px;
       background:
-        radial-gradient(circle at 82% 8%, rgba(200,255,104,0.07), transparent 28rem),
+        radial-gradient(circle at 82% 8%, rgba(244,238,240,0.07), transparent 28rem),
         #101216;
       box-shadow: 0 35px 120px rgba(0,0,0,0.55);
     }
@@ -1146,7 +1149,7 @@
 
     .calendar-close:hover {
       transform: rotate(5deg);
-      border-color: rgba(200,255,104,0.35);
+      border-color: rgba(244,238,240,0.35);
       background: rgba(24,28,31,0.98);
     }
 
@@ -1186,7 +1189,7 @@
       gap: 12px;
       padding: 11px 13px;
       border: 1px solid var(--line-soft);
-      border-radius: 14px;
+      border-radius: 12px;
       color: var(--muted);
       background: rgba(255,255,255,0.025);
       font-size: 0.77rem;
@@ -1214,10 +1217,10 @@
       color: var(--text);
       background: rgba(255,255,255,0.035);
       font-size: 0.76rem;
-      font-weight: 740;
+      font-weight: 600;
     }
 
-    .calendar-jump:hover { border-color: rgba(200,255,104,0.3); }
+    .calendar-jump:hover { border-color: rgba(244,238,240,0.3); }
 
     .calendar-save-note {
       margin-left: auto;
@@ -1232,7 +1235,7 @@
       padding: 18px 38px 19px;
       border-bottom: 1px solid var(--line-soft);
       scrollbar-width: thin;
-      scrollbar-color: rgba(200,255,104,0.32) transparent;
+      scrollbar-color: rgba(244,238,240,0.32) transparent;
       scroll-snap-type: x proximity;
     }
 
@@ -1245,7 +1248,7 @@
       gap: 3px;
       padding: 12px 10px 11px;
       border: 1px solid var(--line-soft);
-      border-radius: 16px;
+      border-radius: 12px;
       color: var(--muted);
       background: rgba(255,255,255,0.022);
       text-align: center;
@@ -1254,7 +1257,7 @@
 
     .date-chip:hover { transform: translateY(-2px); border-color: var(--line); }
     .date-chip.is-selected {
-      border-color: rgba(200,255,104,0.42);
+      border-color: rgba(244,238,240,0.42);
       color: var(--text);
       background: var(--accent-soft);
     }
@@ -1279,10 +1282,10 @@
       background: #8db2ff;
       box-shadow: 0 0 0 4px rgba(141,178,255,0.08);
     }
-    .date-chip-weekday { font-size: 0.63rem; font-weight: 800; text-transform: uppercase; }
-    .date-chip-day { color: inherit; font-size: 1.35rem; font-weight: 790; line-height: 1; }
-    .date-chip-month { font-size: 0.65rem; font-weight: 700; }
-    .date-chip-count { min-height: 12px; color: var(--accent); font-size: 0.58rem; font-weight: 760; }
+    .date-chip-weekday { font-size: 0.63rem; font-weight: 600; text-transform: uppercase; }
+    .date-chip-day { color: inherit; font-size: 1.35rem; font-weight: 600; line-height: 1; }
+    .date-chip-month { font-size: 0.65rem; font-weight: 600; }
+    .date-chip-count { min-height: 12px; color: var(--accent); font-size: 0.58rem; font-weight: 600; }
 
     .calendar-day-view { padding: 28px 38px 38px; }
     .calendar-day-heading {
@@ -1295,7 +1298,7 @@
     .calendar-day-weekday {
       color: var(--accent);
       font-size: 0.71rem;
-      font-weight: 830;
+      font-weight: 700;
       letter-spacing: 0.15em;
       text-transform: uppercase;
     }
@@ -1311,7 +1314,7 @@
       color: var(--muted);
       background: rgba(255,255,255,0.025);
       font-size: 0.72rem;
-      font-weight: 730;
+      font-weight: 600;
     }
 
     .calendar-slots {
@@ -1326,15 +1329,15 @@
       grid-template-columns: 1fr auto;
       overflow: hidden;
       border: 1px solid var(--line-soft);
-      border-radius: 18px;
+      border-radius: 12px;
       background: rgba(255,255,255,0.025);
       transition: border-color 160ms ease, background 160ms ease;
     }
     .plan-slot.has-assignment {
-      border-color: rgba(200,255,104,0.18);
-      background: linear-gradient(135deg, rgba(200,255,104,0.065), rgba(255,255,255,0.02));
+      border-color: rgba(244,238,240,0.18);
+      background: linear-gradient(135deg, rgba(244,238,240,0.065), rgba(255,255,255,0.02));
     }
-    .plan-slot:hover { border-color: rgba(200,255,104,0.28); }
+    .plan-slot:hover { border-color: rgba(244,238,240,0.28); }
 
     .slot-main {
       display: flex;
@@ -1355,11 +1358,11 @@
       flex: 0 0 auto;
       place-items: center;
       border: 1px solid var(--line);
-      border-radius: 13px;
+      border-radius: 10px;
       color: var(--accent);
-      background: rgba(200,255,104,0.055);
+      background: rgba(244,238,240,0.055);
       font-size: 0.78rem;
-      font-weight: 820;
+      font-weight: 700;
     }
     .slot-content { min-width: 0; }
     .slot-label {
@@ -1367,7 +1370,7 @@
       overflow: hidden;
       color: var(--text);
       font-size: 0.92rem;
-      font-weight: 760;
+      font-weight: 600;
       text-overflow: ellipsis;
       white-space: nowrap;
     }
@@ -1388,11 +1391,11 @@
       color: var(--accent);
       background: var(--accent-soft);
       font-size: 0.6rem;
-      font-weight: 800;
+      font-weight: 600;
       letter-spacing: 0.07em;
       text-transform: uppercase;
     }
-    .slot-empty .slot-label { color: var(--muted); font-weight: 680; }
+    .slot-empty .slot-label { color: var(--muted); font-weight: 600; }
     .slot-clear {
       width: 44px;
       cursor: pointer;
@@ -1420,7 +1423,7 @@
       width: min(540px, 100%);
       padding: 25px;
       border: 1px solid var(--line);
-      border-radius: 24px;
+      border-radius: 18px;
       background: #15181d;
       box-shadow: 0 30px 100px rgba(0,0,0,0.55);
     }
@@ -1454,14 +1457,14 @@
       margin-top: 14px;
       color: var(--muted);
       font-size: 0.72rem;
-      font-weight: 760;
+      font-weight: 600;
     }
     .picker-field select {
       width: 100%;
       min-height: 48px;
       padding: 0 13px;
       border: 1px solid var(--line);
-      border-radius: 13px;
+      border-radius: 10px;
       color: var(--text);
       background: #0f1216;
       outline: 0;
@@ -1488,10 +1491,10 @@
       color: var(--text);
       background: rgba(255,255,255,0.035);
       font-size: 0.8rem;
-      font-weight: 770;
+      font-weight: 600;
     }
     .picker-button.primary {
-      border-color: rgba(200,255,104,0.38);
+      border-color: rgba(244,238,240,0.38);
       color: #11140d;
       background: var(--accent);
     }
@@ -1561,7 +1564,7 @@
       min-height: min(850px, calc(100vh - 56px));
       overflow: hidden;
       border: 1px solid var(--line);
-      border-radius: 30px;
+      border-radius: 20px;
       background:
         radial-gradient(circle at 86% 7%, rgba(141,178,255,0.09), transparent 30rem),
         #101216;
@@ -1619,7 +1622,7 @@
     .practice-summary-item {
       padding: 11px 13px;
       border: 1px solid var(--line-soft);
-      border-radius: 14px;
+      border-radius: 12px;
       color: var(--muted);
       background: rgba(255,255,255,0.025);
       font-size: 0.72rem;
@@ -1651,7 +1654,7 @@
       margin: 0 8px 13px;
       color: var(--muted);
       font-size: 0.67rem;
-      font-weight: 820;
+      font-weight: 700;
       letter-spacing: 0.14em;
       text-transform: uppercase;
     }
@@ -1670,7 +1673,7 @@
       gap: 10px;
       padding: 13px 12px 13px 14px;
       border: 1px solid var(--line-soft);
-      border-radius: 15px;
+      border-radius: 12px;
       color: var(--text);
       background: rgba(255,255,255,0.024);
       text-align: left;
@@ -1690,7 +1693,7 @@
     .practice-subject-name {
       display: block;
       font-size: 0.83rem;
-      font-weight: 760;
+      font-weight: 600;
       line-height: 1.25;
     }
 
@@ -1699,7 +1702,7 @@
       margin-top: 4px;
       color: var(--muted);
       font-size: 0.62rem;
-      font-weight: 650;
+      font-weight: 600;
     }
 
     .practice-mini-score {
@@ -1713,7 +1716,7 @@
       color: var(--muted);
       background: rgba(255,255,255,0.025);
       font-size: 0.64rem;
-      font-weight: 820;
+      font-weight: 700;
       font-variant-numeric: tabular-nums;
     }
 
@@ -1768,7 +1771,7 @@
       margin-bottom: 15px;
       padding: 12px;
       border: 1px solid var(--line-soft);
-      border-radius: 16px;
+      border-radius: 12px;
       background: rgba(255,255,255,0.018);
     }
 
@@ -1793,7 +1796,7 @@
       color: var(--danger);
       background: rgba(255,143,143,0.045);
       font-size: 0.72rem;
-      font-weight: 760;
+      font-weight: 600;
     }
 
     .practice-table-head,
@@ -1808,7 +1811,7 @@
       padding: 0 13px 8px;
       color: var(--muted);
       font-size: 0.63rem;
-      font-weight: 820;
+      font-weight: 700;
       letter-spacing: 0.09em;
       text-align: center;
       text-transform: uppercase;
@@ -1828,7 +1831,7 @@
       margin: 17px 2px 2px;
       color: #bac2cf;
       font-size: 0.7rem;
-      font-weight: 820;
+      font-weight: 700;
       letter-spacing: 0.12em;
       text-transform: uppercase;
     }
@@ -1844,7 +1847,7 @@
       min-height: 78px;
       padding: 10px 12px 10px 16px;
       border: 1px solid var(--line-soft);
-      border-radius: 17px;
+      border-radius: 12px;
       background: rgba(255,255,255,0.022);
     }
 
@@ -1857,7 +1860,7 @@
       min-width: 0;
       color: var(--text);
       font-size: 0.84rem;
-      font-weight: 730;
+      font-weight: 600;
       line-height: 1.35;
     }
 
@@ -1870,7 +1873,7 @@
       display: none;
       color: var(--muted);
       font-size: 0.61rem;
-      font-weight: 760;
+      font-weight: 600;
     }
 
     .practice-number-field input {
@@ -1883,7 +1886,7 @@
       background: #0d1014;
       outline: 0;
       text-align: center;
-      font-weight: 740;
+      font-weight: 600;
       font-variant-numeric: tabular-nums;
     }
 
@@ -1910,7 +1913,7 @@
     .accuracy-circle strong {
       display: block;
       font-size: 0.9rem;
-      font-weight: 850;
+      font-weight: 700;
       font-variant-numeric: tabular-nums;
       line-height: 1;
     }
@@ -1919,7 +1922,7 @@
       display: block;
       margin-top: 4px;
       font-size: 0.48rem;
-      font-weight: 760;
+      font-weight: 600;
       letter-spacing: 0.05em;
       text-transform: uppercase;
     }
@@ -1931,7 +1934,7 @@
     .practice-empty {
       padding: 38px 20px;
       border: 1px dashed var(--line);
-      border-radius: 17px;
+      border-radius: 12px;
       color: var(--muted);
       text-align: center;
     }
@@ -2113,7 +2116,7 @@
     .practice-month-range {
       color: var(--muted);
       font-size: 0.7rem;
-      font-weight: 680;
+      font-weight: 600;
     }
 
     .practice-month-navigation {
@@ -2149,7 +2152,7 @@
       width: 42px;
       height: 42px;
       place-items: center;
-      border-radius: 13px;
+      border-radius: 10px;
       font-size: 1.25rem;
     }
 
@@ -2172,7 +2175,7 @@
       scroll-snap-align: start;
       gap: 3px;
       padding: 10px 13px;
-      border-radius: 14px;
+      border-radius: 12px;
       text-align: left;
     }
 
@@ -2184,7 +2187,7 @@
     .practice-month-button span {
       color: var(--muted);
       font-size: 0.6rem;
-      font-weight: 650;
+      font-weight: 600;
       font-variant-numeric: tabular-nums;
     }
 
@@ -2203,7 +2206,7 @@
       content: "";
       border-radius: 999px;
       background: var(--accent);
-      box-shadow: 0 0 0 4px rgba(200,255,104,0.06);
+      box-shadow: 0 0 0 4px rgba(244,238,240,0.06);
     }
 
     .practice-month-button:focus-visible,
@@ -2255,7 +2258,7 @@
       max-width: 38px;
       overflow: hidden;
       font-size: 0.7rem;
-      font-weight: 850;
+      font-weight: 700;
       text-overflow: ellipsis;
       white-space: nowrap;
     }
@@ -2264,25 +2267,25 @@
       display: block;
       color: currentColor;
       font-size: 0.43rem;
-      font-weight: 780;
+      font-weight: 600;
       letter-spacing: 0.05em;
       text-transform: uppercase;
     }
 
     .practice-mini-score.has-net {
-      border-color: rgba(200,255,104,0.48);
+      border-color: rgba(244,238,240,0.48);
       color: var(--accent);
-      background: rgba(200,255,104,0.075);
+      background: rgba(244,238,240,0.075);
     }
 
     .practice-subject-button.is-general {
-      border-color: rgba(200,255,104,0.18);
-      background: linear-gradient(120deg, rgba(200,255,104,0.055), rgba(255,255,255,0.02));
+      border-color: rgba(244,238,240,0.18);
+      background: linear-gradient(120deg, rgba(244,238,240,0.055), rgba(255,255,255,0.02));
     }
 
     .practice-subject-button.is-general.is-active {
-      border-color: rgba(200,255,104,0.48);
-      background: rgba(200,255,104,0.105);
+      border-color: rgba(244,238,240,0.48);
+      background: rgba(244,238,240,0.105);
     }
 
     .practice-workspace.is-general .practice-toolbar,
@@ -2308,17 +2311,17 @@
       justify-content: center;
       gap: 14px;
       padding: 22px;
-      border: 1px dashed rgba(200,255,104,0.34);
+      border: 1px dashed rgba(244,238,240,0.34);
       border-radius: 19px;
       color: var(--text);
-      background: linear-gradient(120deg, rgba(200,255,104,0.05), rgba(255,255,255,0.015));
+      background: linear-gradient(120deg, rgba(244,238,240,0.05), rgba(255,255,255,0.015));
       transition: transform 160ms ease, border-color 160ms ease, background 160ms ease;
     }
 
     .general-practice-add-card:hover {
       transform: translateY(-2px);
-      border-color: rgba(200,255,104,0.62);
-      background: rgba(200,255,104,0.075);
+      border-color: rgba(244,238,240,0.62);
+      background: rgba(244,238,240,0.075);
     }
 
     .general-practice-add-icon {
@@ -2327,7 +2330,7 @@
       height: 50px;
       flex: 0 0 auto;
       place-items: center;
-      border: 1px solid rgba(200,255,104,0.38);
+      border: 1px solid rgba(244,238,240,0.38);
       border-radius: 50%;
       color: #11150c;
       background: var(--accent);
@@ -2360,7 +2363,7 @@
     .general-practice-empty {
       padding: 34px 20px;
       border: 1px solid var(--line-soft);
-      border-radius: 18px;
+      border-radius: 12px;
       color: var(--muted);
       background: rgba(255,255,255,0.015);
       text-align: center;
@@ -2375,7 +2378,7 @@
       gap: 14px;
       padding: 15px 16px;
       border: 1px solid var(--line-soft);
-      border-radius: 18px;
+      border-radius: 12px;
       background: rgba(255,255,255,0.022);
     }
 
@@ -2392,7 +2395,7 @@
       color: #a9c4ff;
       background: rgba(141,178,255,0.07);
       font-size: 0.56rem;
-      font-weight: 830;
+      font-weight: 700;
       letter-spacing: 0.08em;
     }
 
@@ -2423,7 +2426,7 @@
       overflow: hidden;
       color: var(--muted);
       font-size: 0.52rem;
-      font-weight: 700;
+      font-weight: 600;
       text-overflow: ellipsis;
       white-space: nowrap;
     }
@@ -2441,10 +2444,10 @@
       width: 72px;
       height: 72px;
       place-content: center;
-      border: 2px solid rgba(200,255,104,0.48);
+      border: 2px solid rgba(244,238,240,0.48);
       border-radius: 50%;
       color: var(--accent);
-      background: rgba(200,255,104,0.07);
+      background: rgba(244,238,240,0.07);
       text-align: center;
     }
 
@@ -2457,7 +2460,7 @@
     .general-practice-total small {
       margin-top: 4px;
       font-size: 0.47rem;
-      font-weight: 780;
+      font-weight: 600;
       letter-spacing: 0.05em;
       text-transform: uppercase;
     }
@@ -2477,7 +2480,7 @@
       color: var(--muted);
       background: rgba(255,255,255,0.025);
       font-size: 0.62rem;
-      font-weight: 760;
+      font-weight: 600;
     }
 
     .general-practice-action.is-delete {
@@ -2507,7 +2510,7 @@
       overflow-y: auto;
       padding: 24px;
       border: 1px solid var(--line);
-      border-radius: 24px;
+      border-radius: 18px;
       background: #12161b;
       box-shadow: 0 30px 100px rgba(0,0,0,0.55);
     }
@@ -2552,7 +2555,7 @@
     .general-entry-field > span {
       color: var(--muted);
       font-size: 0.66rem;
-      font-weight: 780;
+      font-weight: 600;
       letter-spacing: 0.06em;
       text-transform: uppercase;
     }
@@ -2571,8 +2574,8 @@
 
     .general-entry-field input:focus,
     .general-entry-field select:focus {
-      border-color: rgba(200,255,104,0.45);
-      box-shadow: 0 0 0 3px rgba(200,255,104,0.075);
+      border-color: rgba(244,238,240,0.45);
+      box-shadow: 0 0 0 3px rgba(244,238,240,0.075);
     }
 
     .general-entry-net-fields {
@@ -2587,15 +2590,15 @@
       justify-content: space-between;
       gap: 18px;
       padding: 14px 16px;
-      border: 1px solid rgba(200,255,104,0.2);
-      border-radius: 15px;
-      background: rgba(200,255,104,0.045);
+      border: 1px solid rgba(244,238,240,0.2);
+      border-radius: 12px;
+      background: rgba(244,238,240,0.045);
     }
 
     .general-entry-total-row span {
       color: var(--muted);
       font-size: 0.72rem;
-      font-weight: 700;
+      font-weight: 600;
     }
 
     .general-entry-total-row strong {
@@ -2619,7 +2622,7 @@
       border-radius: 999px;
       color: var(--text);
       background: rgba(255,255,255,0.035);
-      font-weight: 760;
+      font-weight: 600;
     }
 
     .general-entry-button.primary {
@@ -2658,7 +2661,7 @@
 
       .general-entry-panel {
         padding: 20px;
-        border-radius: 20px;
+        border-radius: 16px;
       }
 
       .general-entry-buttons {
@@ -2685,7 +2688,7 @@
       overflow: hidden;
       padding: 22px;
       border: 1px solid var(--line);
-      border-radius: 28px;
+      border-radius: 20px;
       background: rgba(255, 255, 255, 0.035);
       box-shadow: 0 24px 70px rgba(0, 0, 0, 0.22);
       backdrop-filter: blur(14px);
@@ -2728,7 +2731,7 @@
       gap: 14px;
       padding: 12px 13px;
       border: 1px solid var(--line-soft);
-      border-radius: 16px;
+      border-radius: 12px;
       background: rgba(255, 255, 255, 0.022);
     }
 
@@ -2757,7 +2760,7 @@
     .focus-history-duration {
       color: var(--accent);
       font-size: 0.78rem;
-      font-weight: 820;
+      font-weight: 700;
       font-variant-numeric: tabular-nums;
       letter-spacing: -0.025em;
     }
@@ -2788,7 +2791,7 @@
       color: var(--muted);
       background: rgba(255,255,255,0.025);
       font-size: 0.66rem;
-      font-weight: 720;
+      font-weight: 600;
     }
 
     .focus-session-day::before {
@@ -2797,7 +2800,7 @@
       content: "";
       border-radius: 50%;
       background: var(--accent);
-      box-shadow: 0 0 0 5px rgba(200,255,104,0.07);
+      box-shadow: 0 0 0 5px rgba(244,238,240,0.07);
     }
 
     @media (max-width: 900px) {
@@ -2835,7 +2838,7 @@
 
       .focus-history {
         padding: 17px;
-        border-radius: 22px;
+        border-radius: 16px;
       }
 
       .focus-session-day {
@@ -2868,7 +2871,7 @@
 
     .notes-launcher:hover {
       transform: translateY(-2px);
-      border-color: rgba(200,255,104,.35);
+      border-color: rgba(244,238,240,.35);
       background: rgba(22,25,29,.97);
     }
 
@@ -2877,17 +2880,17 @@
       width: 27px;
       height: 27px;
       place-items: center;
-      border: 1px solid rgba(200,255,104,.18);
+      border: 1px solid rgba(244,238,240,.18);
       border-radius: 50%;
       color: var(--accent);
-      background: rgba(200,255,104,.07);
+      background: rgba(244,238,240,.07);
       font-size: .84rem;
-      font-weight: 900;
+      font-weight: 700;
     }
 
     .notes-launcher-label {
       font-size: .7rem;
-      font-weight: 820;
+      font-weight: 700;
       letter-spacing: -.01em;
     }
 
@@ -2901,7 +2904,7 @@
       color: #10130d;
       background: var(--accent);
       font-size: .56rem;
-      font-weight: 900;
+      font-weight: 700;
     }
 
     .notes-count:empty {
@@ -2918,9 +2921,9 @@
       max-height: min(700px, calc(100vh - 92px));
       overflow: hidden;
       border: 1px solid var(--line);
-      border-radius: 26px;
+      border-radius: 18px;
       background:
-        radial-gradient(circle at 100% 0%, rgba(200,255,104,.055), transparent 18rem),
+        radial-gradient(circle at 100% 0%, rgba(244,238,240,.055), transparent 18rem),
         rgba(15,18,21,.97);
       box-shadow: 0 30px 90px rgba(0,0,0,.5);
       backdrop-filter: blur(20px);
@@ -2949,7 +2952,7 @@
     .notes-panel-title span {
       color: var(--muted);
       font-size: .56rem;
-      font-weight: 820;
+      font-weight: 700;
       letter-spacing: .13em;
       text-transform: uppercase;
     }
@@ -2966,10 +2969,10 @@
       height: 37px;
       cursor: pointer;
       place-items: center;
-      border: 1px solid rgba(200,255,104,.25);
+      border: 1px solid rgba(244,238,240,.25);
       border-radius: 50%;
       color: var(--accent);
-      background: rgba(200,255,104,.07);
+      background: rgba(244,238,240,.07);
       font-size: 1.25rem;
       line-height: 1;
       transition: transform 150ms ease, background 150ms ease;
@@ -2977,7 +2980,7 @@
 
     .notes-add-button:hover {
       transform: rotate(6deg) scale(1.03);
-      background: rgba(200,255,104,.12);
+      background: rgba(244,238,240,.12);
     }
 
     .notes-editor {
@@ -2997,7 +3000,7 @@
       resize: vertical;
       padding: 13px 14px;
       border: 1px solid var(--line);
-      border-radius: 16px;
+      border-radius: 12px;
       outline: none;
       color: var(--text);
       background: rgba(7,9,11,.76);
@@ -3007,8 +3010,8 @@
     }
 
     .notes-textarea:focus {
-      border-color: rgba(200,255,104,.38);
-      box-shadow: 0 0 0 4px rgba(200,255,104,.05);
+      border-color: rgba(244,238,240,.38);
+      box-shadow: 0 0 0 4px rgba(244,238,240,.05);
     }
 
     .notes-editor-actions {
@@ -3027,11 +3030,11 @@
       color: var(--text);
       background: rgba(255,255,255,.035);
       font-size: .62rem;
-      font-weight: 790;
+      font-weight: 600;
     }
 
     .notes-small-button.primary {
-      border-color: rgba(200,255,104,.35);
+      border-color: rgba(244,238,240,.35);
       color: #11140d;
       background: var(--accent);
     }
@@ -3062,16 +3065,16 @@
       color: var(--muted);
       background: rgba(255,255,255,.025);
       font-size: .57rem;
-      font-weight: 850;
+      font-weight: 700;
       transition: transform 140ms ease, border-color 140ms ease, color 140ms ease, background 140ms ease;
     }
 
     .note-dot:hover,
     .note-dot.is-active {
       transform: translateY(-1px);
-      border-color: rgba(200,255,104,.32);
+      border-color: rgba(244,238,240,.32);
       color: var(--accent);
-      background: rgba(200,255,104,.07);
+      background: rgba(244,238,240,.07);
     }
 
     .note-bubble-area {
@@ -3082,10 +3085,10 @@
       display: none;
       position: relative;
       padding: 14px 15px;
-      border: 1px solid rgba(200,255,104,.18);
-      border-radius: 17px;
+      border: 1px solid rgba(244,238,240,.18);
+      border-radius: 12px;
       color: var(--text);
-      background: rgba(200,255,104,.045);
+      background: rgba(244,238,240,.045);
       font-size: .72rem;
       line-height: 1.58;
       white-space: pre-wrap;
@@ -3104,8 +3107,8 @@
       height: 12px;
       content: "";
       transform: rotate(45deg);
-      border-left: 1px solid rgba(200,255,104,.18);
-      border-top: 1px solid rgba(200,255,104,.18);
+      border-left: 1px solid rgba(244,238,240,.18);
+      border-top: 1px solid rgba(244,238,240,.18);
       background: #171c17;
     }
 
@@ -3131,7 +3134,7 @@
       gap: 9px;
       padding: 10px 10px 10px 12px;
       border: 1px solid var(--line-soft);
-      border-radius: 15px;
+      border-radius: 12px;
       background: rgba(255,255,255,.02);
     }
 
@@ -3243,7 +3246,7 @@
 
     .cloud-state-dot.is-connected {
       background: var(--accent);
-      box-shadow: 0 0 0 5px rgba(200,255,104,.08);
+      box-shadow: 0 0 0 5px rgba(244,238,240,.08);
     }
 
     .cloud-modal {
@@ -3269,9 +3272,9 @@
       overflow-y: auto;
       padding: 27px;
       border: 1px solid var(--line);
-      border-radius: 28px;
+      border-radius: 20px;
       background:
-        radial-gradient(circle at 100% 0%, rgba(200,255,104,.055), transparent 21rem),
+        radial-gradient(circle at 100% 0%, rgba(244,238,240,.055), transparent 21rem),
         #111418;
       box-shadow: 0 36px 110px rgba(0,0,0,.55);
       scrollbar-width: thin;
@@ -3312,7 +3315,7 @@
       margin-top: 18px;
       padding: 17px;
       border: 1px solid var(--line-soft);
-      border-radius: 20px;
+      border-radius: 16px;
       background: rgba(255,255,255,.018);
     }
 
@@ -3332,7 +3335,7 @@
       margin: 13px 0 6px;
       color: var(--muted);
       font-size: .58rem;
-      font-weight: 800;
+      font-weight: 600;
       letter-spacing: .09em;
       text-transform: uppercase;
     }
@@ -3341,7 +3344,7 @@
     .cloud-code-input {
       width: 100%;
       border: 1px solid var(--line);
-      border-radius: 15px;
+      border-radius: 12px;
       outline: none;
       color: var(--text);
       background: rgba(7,9,11,.77);
@@ -3363,7 +3366,7 @@
       color: var(--accent);
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       font-size: .77rem;
-      font-weight: 760;
+      font-weight: 600;
       letter-spacing: .065em;
       text-transform: uppercase;
     }
@@ -3384,11 +3387,11 @@
       color: var(--text);
       background: rgba(255,255,255,.035);
       font-size: .62rem;
-      font-weight: 790;
+      font-weight: 600;
     }
 
     .cloud-button.primary {
-      border-color: rgba(200,255,104,.35);
+      border-color: rgba(244,238,240,.35);
       color: #10130d;
       background: var(--accent);
     }
@@ -3405,13 +3408,13 @@
     .cloud-code-connected {
       margin-top: 13px;
       padding: 13px;
-      border: 1px solid rgba(200,255,104,.18);
-      border-radius: 15px;
+      border: 1px solid rgba(244,238,240,.18);
+      border-radius: 12px;
       color: var(--accent);
-      background: rgba(200,255,104,.035);
+      background: rgba(244,238,240,.035);
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       font-size: .7rem;
-      font-weight: 760;
+      font-weight: 600;
       letter-spacing: .06em;
       overflow-wrap: anywhere;
     }
@@ -3426,7 +3429,7 @@
     .cloud-status-item {
       padding: 12px;
       border: 1px solid var(--line-soft);
-      border-radius: 14px;
+      border-radius: 12px;
       background: rgba(255,255,255,.016);
     }
 
@@ -3451,7 +3454,7 @@
       margin-top: 12px;
       padding: 10px 12px;
       border: 1px solid var(--line);
-      border-radius: 13px;
+      border-radius: 10px;
       color: var(--muted);
       background: rgba(255,255,255,.02);
       font-size: .62rem;
@@ -3463,7 +3466,7 @@
     }
 
     .cloud-message.success {
-      border-color: rgba(200,255,104,.2);
+      border-color: rgba(244,238,240,.2);
       color: var(--accent);
     }
 
@@ -3484,7 +3487,7 @@
       margin-top: 13px;
       padding: 12px 13px;
       border: 1px solid var(--line-soft);
-      border-radius: 15px;
+      border-radius: 12px;
     }
 
     .cloud-auto-row strong,
@@ -3542,23 +3545,23 @@
       justify-content: center;
       gap: 7px;
       padding: 0 15px;
-      border: 1px solid rgba(200,255,104,0.34);
+      border: 1px solid rgba(244,238,240,0.34);
       border-radius: 999px;
       color: #11140d;
       background: var(--accent);
-      box-shadow: 0 9px 25px rgba(200,255,104,0.09);
+      box-shadow: 0 9px 25px rgba(244,238,240,0.09);
       font-size: 0.68rem;
-      font-weight: 850;
+      font-weight: 700;
       transition: transform 150ms ease, box-shadow 150ms ease;
     }
 
     .calendar-back-home:hover {
       transform: translateY(-1px);
-      box-shadow: 0 12px 30px rgba(200,255,104,0.14);
+      box-shadow: 0 12px 30px rgba(244,238,240,0.14);
     }
 
     .calendar-back-home:focus-visible {
-      outline: 3px solid rgba(200,255,104,0.42);
+      outline: 3px solid rgba(244,238,240,0.42);
       outline-offset: 3px;
     }
 
@@ -3592,19 +3595,19 @@
       justify-content: center;
       gap: 8px;
       padding: 0 16px;
-      border: 1px solid rgba(200,255,104,0.36);
+      border: 1px solid rgba(244,238,240,0.36);
       border-radius: 999px;
       color: #11140d;
       background: var(--accent);
-      box-shadow: 0 10px 28px rgba(200,255,104,0.1);
+      box-shadow: 0 10px 28px rgba(244,238,240,0.1);
       font-size: 0.7rem;
-      font-weight: 880;
+      font-weight: 700;
       transition: transform 150ms ease, box-shadow 150ms ease;
     }
 
     .practice-back-home:hover {
       transform: translateY(-1px);
-      box-shadow: 0 13px 32px rgba(200,255,104,0.15);
+      box-shadow: 0 13px 32px rgba(244,238,240,0.15);
     }
 
     .practice-close {
@@ -3659,14 +3662,14 @@
       overflow: visible;
       padding: 17px;
       border: 1px solid var(--line);
-      border-radius: 20px;
+      border-radius: 16px;
       background: rgba(255,255,255,.022);
       transition: background 180ms ease, border-color 180ms ease;
     }
 
     .plan-slot.has-assignment {
-      border-color: rgba(200,255,104,.17);
-      background: linear-gradient(145deg, rgba(200,255,104,.045), rgba(255,255,255,.018));
+      border-color: rgba(244,238,240,.17);
+      background: linear-gradient(145deg, rgba(244,238,240,.045), rgba(255,255,255,.018));
     }
 
     .plan-slot.is-done {
@@ -3693,7 +3696,7 @@
       gap: 9px;
       color: var(--text);
       font-size: .75rem;
-      font-weight: 790;
+      font-weight: 600;
     }
 
     .plan-slot-number span {
@@ -3701,17 +3704,17 @@
       width: 28px;
       height: 28px;
       place-items: center;
-      border: 1px solid rgba(200,255,104,.13);
+      border: 1px solid rgba(244,238,240,.13);
       border-radius: 10px;
       color: var(--accent);
-      background: rgba(200,255,104,.06);
+      background: rgba(244,238,240,.06);
       font-size: .72rem;
     }
 
     .plan-slot-state {
       color: var(--muted);
       font-size: .64rem;
-      font-weight: 720;
+      font-weight: 600;
     }
 
     .plan-slot.is-done .plan-slot-state { color: #83e5a5; }
@@ -3724,7 +3727,7 @@
       resize: vertical;
       padding: 12px;
       border: 1px solid var(--line-soft);
-      border-radius: 13px;
+      border-radius: 10px;
       outline: none;
       color: var(--text);
       background: rgba(5,7,9,.54);
@@ -3736,7 +3739,7 @@
 
     .plan-note-input::placeholder { color: #747b86; }
     .plan-note-input:focus,
-    .plan-time-input:focus { border-color: rgba(200,255,104,.36); }
+    .plan-time-input:focus { border-color: rgba(244,238,240,.36); }
 
     .plan-slot-bottom {
       display: flex;
@@ -3758,7 +3761,7 @@
       gap: 5px;
       color: var(--muted);
       font-size: .6rem;
-      font-weight: 700;
+      font-weight: 600;
     }
 
     .plan-time-input {
@@ -3793,7 +3796,7 @@
       color: var(--muted);
       background: rgba(255,255,255,.025);
       font-size: 1.12rem;
-      font-weight: 840;
+      font-weight: 700;
       transition: background 140ms ease, border-color 140ms ease, color 140ms ease;
     }
 
@@ -3813,7 +3816,7 @@
     .plan-status-button:focus-visible,
     .plan-note-input:focus-visible,
     .plan-time-input:focus-visible {
-      outline: 2px solid rgba(200,255,104,.38);
+      outline: 2px solid rgba(244,238,240,.38);
       outline-offset: 2px;
     }
 
@@ -3848,7 +3851,7 @@
       color: var(--muted);
       background: rgba(255,255,255,.025);
       font-size: .64rem;
-      font-weight: 760;
+      font-weight: 600;
     }
 
     .calendar-day-result.is-day-missed { border-color: rgba(255,121,121,.35); color: #ff9a9a; background: rgba(255,121,121,.08); }
@@ -3882,9 +3885,9 @@
     .calendar-program {
       margin: 0 0 16px;
       padding: 14px 16px;
-      border: 1px solid rgba(200,255,104,.28);
-      border-radius: 18px;
-      background: rgba(200,255,104,.045);
+      border: 1px solid rgba(244,238,240,.28);
+      border-radius: 12px;
+      background: rgba(244,238,240,.045);
     }
     .calendar-program[hidden] { display: none; }
     .calendar-program-top {
@@ -3897,26 +3900,26 @@
     .calendar-program-badge {
       color: var(--accent);
       font-size: .74rem;
-      font-weight: 800;
+      font-weight: 600;
       letter-spacing: .02em;
     }
     .calendar-program-reset {
       padding: 6px 12px;
       cursor: pointer;
-      border: 1px solid rgba(200,255,104,.4);
+      border: 1px solid rgba(244,238,240,.4);
       border-radius: 999px;
       color: var(--accent);
       background: transparent;
       font: inherit;
       font-size: .66rem;
-      font-weight: 760;
+      font-weight: 600;
     }
-    .calendar-program-reset:hover { background: rgba(200,255,104,.08); }
+    .calendar-program-reset:hover { background: rgba(244,238,240,.08); }
     .calendar-program-reset[hidden] { display: none; }
     .calendar-program-extra {
       margin: 8px 0 0;
       font-size: .8rem;
-      font-weight: 700;
+      font-weight: 600;
     }
     .calendar-program-rules {
       margin: 6px 0 0;
@@ -3935,24 +3938,24 @@
       gap: 10px;
       margin-top: 14px;
       cursor: pointer;
-      border: 1px dashed rgba(200,255,104,.40);
-      border-radius: 18px;
+      border: 1px dashed rgba(244,238,240,.40);
+      border-radius: 12px;
       color: var(--accent);
-      background: rgba(200,255,104,.035);
+      background: rgba(244,238,240,.035);
       font-size: .82rem;
-      font-weight: 790;
+      font-weight: 600;
       transition: border-color 150ms ease, background 150ms ease;
     }
     .calendar-add-slot:hover {
-      border-color: rgba(200,255,104,.75);
-      background: rgba(200,255,104,.075);
+      border-color: rgba(244,238,240,.75);
+      background: rgba(244,238,240,.075);
     }
     .calendar-add-slot span {
       display: grid;
       width: 30px;
       height: 30px;
       place-items: center;
-      border: 1px solid rgba(200,255,104,.3);
+      border: 1px solid rgba(244,238,240,.3);
       border-radius: 50%;
       font-size: 1.25rem;
       line-height: 1;
@@ -4006,12 +4009,12 @@
       color: var(--muted);
       cursor: pointer;
       font-size: .82rem;
-      font-weight: 750;
+      font-weight: 600;
     }
 
     .course-tab:hover { background: var(--surface); color: var(--text); }
     .course-tab[aria-selected="true"] {
-      border-color: rgba(200,255,104,.27);
+      border-color: rgba(244,238,240,.27);
       color: var(--accent);
       background: var(--accent-soft);
     }
@@ -4049,7 +4052,7 @@
     .course-notes-view[hidden],
     .course-note-button[hidden] { display: none; }
 
-    .course-note-label { display: block; margin-bottom: 8px; font-size: .9rem; font-weight: 750; }
+    .course-note-label { display: block; margin-bottom: 8px; font-size: .9rem; font-weight: 600; }
     .course-note-hint { margin: 0 0 14px; color: var(--muted); font-size: .76rem; line-height: 1.6; }
     .course-note-input {
       display: block;
@@ -4059,7 +4062,7 @@
       resize: vertical;
       padding: 14px 16px;
       border: 1px solid var(--line);
-      border-radius: 16px;
+      border-radius: 12px;
       color: var(--text);
       background: rgba(255,255,255,.035);
       font: inherit;
@@ -4067,7 +4070,7 @@
       line-height: 1.6;
     }
     .course-note-input::placeholder { color: #858c97; }
-    .course-note-input:focus { border-color: rgba(200,255,104,.45); }
+    .course-note-input:focus { border-color: rgba(244,238,240,.45); }
     .course-note-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; margin-top: 12px; }
     .course-note-status { flex: 1 1 180px; margin: 0; color: var(--muted); font-size: .75rem; line-height: 1.5; }
     .course-note-status.is-error { color: var(--danger); }
@@ -4080,7 +4083,7 @@
       background: var(--surface);
       cursor: pointer;
       font-size: .76rem;
-      font-weight: 750;
+      font-weight: 600;
     }
     .course-note-button:hover { background: var(--surface-strong); }
     .course-note-button.primary { border-color: var(--accent); color: #11140d; background: var(--accent); }
@@ -4091,12 +4094,12 @@
     .course-note-input:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
     .course-note-list { display: grid; gap: 12px; margin-top: 22px; }
-    .course-note-card { min-width: 0; padding: 16px; border: 1px solid var(--line); border-radius: 16px; background: rgba(255,255,255,.025); }
+    .course-note-card { min-width: 0; padding: 16px; border: 1px solid var(--line); border-radius: 12px; background: rgba(255,255,255,.025); }
     .course-note-text { margin: 0 0 14px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .87rem; line-height: 1.7; }
     .course-note-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
     .course-note-date { color: var(--muted); font-size: .69rem; }
     .course-note-tools { display: flex; gap: 6px; }
-    .course-note-empty { margin: 0; padding: 22px 15px; border: 1px dashed var(--line); border-radius: 16px; color: var(--muted); font-size: .8rem; line-height: 1.7; text-align: center; }
+    .course-note-empty { margin: 0; padding: 22px 15px; border: 1px dashed var(--line); border-radius: 12px; color: var(--muted); font-size: .8rem; line-height: 1.7; text-align: center; }
 
     @media (max-width: 620px) {
       .course-tabs { padding: 10px 16px; }
@@ -4111,6 +4114,107 @@
       .has-course-notes > .course-notes-view { flex-shrink: 0; overflow: visible; }
     }
 
+
+    /* v31 — watched.cx'ten esinlenen tema: DM Sans, siyah zemin, beyaz vurgu, cam paneller, hap düğmeler */
+    body {
+      background:
+        radial-gradient(120% 70% at 50% -10%, rgba(120, 52, 40, 0.38), transparent 60%),
+        radial-gradient(60% 50% at 100% 100%, rgba(70, 40, 90, 0.20), transparent 70%),
+        var(--bg);
+      background-attachment: fixed;
+      font-family: "DM Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-optical-sizing: auto;
+      letter-spacing: -0.005em;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Mono sayaç yerine DM Sans + eşit genişlikte rakamlar */
+    [class*="timer"], [class*="countdown"], [class*="focus-time"], .timer-preview {
+      font-family: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Büyük harfli, aralıklı etiketler -> sade, küçük etiketler */
+    .eyebrow, .countdown-item span, .exam-kicker, .focus-title, .date-chip-weekday,
+    .calendar-day-weekday, .slot-type, .practice-sidebar-label, .practice-table-head,
+    .practice-group-heading, .accuracy-circle small, .practice-mini-score small,
+    .general-practice-total small, .general-entry-field > span, .notes-panel-title span, .cloud-label {
+      text-transform: none !important;
+      letter-spacing: 0 !important;
+    }
+    .eyebrow {
+      color: rgba(255, 255, 255, 0.6);
+      font-size: 0.8rem;
+      font-weight: 500;
+    }
+
+    /* Başlıklar: ağır değil, sıkı */
+    h1, h2, h3, .calendar-card-title, .exam-title {
+      letter-spacing: -0.025em;
+    }
+
+    /* Üstteki geri sayım: ortada yüzen cam hap */
+    .top-notch {
+      top: 14px;
+      width: auto;
+      max-width: calc(100% - 24px);
+      padding: 6px 8px 6px 18px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 9999px;
+      background: rgba(18, 14, 24, 0.78);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+      backdrop-filter: blur(20px) saturate(1.2);
+      -webkit-backdrop-filter: blur(20px) saturate(1.2);
+    }
+    .top-notch .notch-content { min-height: 40px; gap: 14px; }
+    .countdown-item {
+      border-radius: 9999px !important;
+      border-color: transparent !important;
+      background: rgba(255, 255, 255, 0.06) !important;
+    }
+
+    /* Kartlar ve paneller: cam yüzey */
+    .timer-card, .calendar-card, .exam-card, .calendar-panel, .practice-panel, .topic-panel,
+    .notes-panel, .cloud-panel, .cloud-box, .plan-slot, .calendar-program {
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.045);
+      backdrop-filter: blur(28px) saturate(1.5);
+      -webkit-backdrop-filter: blur(28px) saturate(1.5);
+      box-shadow: none;
+    }
+    .timer-card:hover, .calendar-card:hover, .exam-card:hover {
+      border-color: rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.07);
+    }
+    .calendar-panel, .practice-panel { background: rgba(18, 16, 22, 0.92); }
+
+    /* Seçili / ana düğmeler: beyaz hap, koyu yazı */
+    .date-chip.is-selected, .calendar-back-home, .practice-back-home {
+      border-color: transparent !important;
+      color: #1a1014 !important;
+      background: #f4eef0 !important;
+    }
+    .date-chip.is-selected * { color: #1a1014 !important; }
+    .calendar-jump, .calendar-add-slot, .calendar-program-reset, .plan-status-button {
+      border-radius: 9999px;
+    }
+    .calendar-jump {
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.06);
+    }
+    .calendar-jump:hover { background: rgba(255, 255, 255, 0.12); }
+
+    /* Mobil: geri sayım Notlar düğmesinin altına iner, yuvarlak dikdörtgen olur */
+    @media (max-width: 720px) {
+      .top-notch {
+        top: 64px;
+        width: calc(100% - 20px);
+        max-width: none;
+        padding: 10px 12px;
+        border-radius: 22px;
+      }
+      .page-shell { padding-top: 200px; }
+    }
 </style>
 </head>
 <body>
