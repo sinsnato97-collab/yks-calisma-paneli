@@ -4115,26 +4115,17 @@
     }
 
 
-    /* v31 — watched.cx'ten esinlenen tema: DM Sans, siyah zemin, beyaz vurgu, cam paneller, hap düğmeler */
+    /* v32 — watched tarzı arayüz: DM Sans, nötr siyah zemin, yüzen hap menü, vitrin, afiş sıraları */
     body {
-      background:
-        radial-gradient(120% 70% at 50% -10%, rgba(120, 52, 40, 0.38), transparent 60%),
-        radial-gradient(60% 50% at 100% 100%, rgba(70, 40, 90, 0.20), transparent 70%),
-        var(--bg);
-      background-attachment: fixed;
+      background: #0a0a0a;
       font-family: "DM Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
       font-optical-sizing: auto;
-      letter-spacing: -0.005em;
       -webkit-font-smoothing: antialiased;
     }
-
-    /* Mono sayaç yerine DM Sans + eşit genişlikte rakamlar */
-    [class*="timer"], [class*="countdown"], [class*="focus-time"], .timer-preview {
+    [class*="timer"], [class*="countdown"], [class*="focus-time"] {
       font-family: "DM Sans", ui-sans-serif, system-ui, sans-serif;
       font-variant-numeric: tabular-nums;
     }
-
-    /* Büyük harfli, aralıklı etiketler -> sade, küçük etiketler */
     .eyebrow, .countdown-item span, .exam-kicker, .focus-title, .date-chip-weekday,
     .calendar-day-weekday, .slot-type, .practice-sidebar-label, .practice-table-head,
     .practice-group-heading, .accuracy-circle small, .practice-mini-score small,
@@ -4142,78 +4133,215 @@
       text-transform: none !important;
       letter-spacing: 0 !important;
     }
-    .eyebrow {
-      color: rgba(255, 255, 255, 0.6);
-      font-size: 0.8rem;
-      font-weight: 500;
-    }
+    .eyebrow { color: rgba(255,255,255,.6); font-size: .8rem; font-weight: 500; }
+    h1, h2, h3, .calendar-card-title { letter-spacing: -0.025em; }
 
-    /* Başlıklar: ağır değil, sıkı */
-    h1, h2, h3, .calendar-card-title, .exam-title {
-      letter-spacing: -0.025em;
-    }
+    /* Eski ana sayfa blokları veri kaynağı olarak DOM'da kalır, görünmez */
+    .top-notch, main.page-shell > .hero, main.page-shell > .section-heading, main.page-shell > .exam-grid { display: none !important; }
+    main.page-shell { width: 100%; max-width: none; padding: 0 0 56px; }
+    .footer-note { width: min(1180px, calc(100% - 48px)); margin: 40px auto 0; }
 
-    /* Üstteki geri sayım: ortada yüzen cam hap */
-    .top-notch {
-      top: 14px;
-      width: auto;
-      max-width: calc(100% - 24px);
-      padding: 6px 8px 6px 18px;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 9999px;
-      background: rgba(18, 14, 24, 0.78);
-      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
-      backdrop-filter: blur(20px) saturate(1.2);
-      -webkit-backdrop-filter: blur(20px) saturate(1.2);
-    }
-    .top-notch .notch-content { min-height: 40px; gap: 14px; }
-    .countdown-item {
-      border-radius: 9999px !important;
-      border-color: transparent !important;
-      background: rgba(255, 255, 255, 0.06) !important;
-    }
-
-    /* Kartlar ve paneller: cam yüzey */
-    .timer-card, .calendar-card, .exam-card, .calendar-panel, .practice-panel, .topic-panel,
-    .notes-panel, .cloud-panel, .cloud-box, .plan-slot, .calendar-program {
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      background: rgba(255, 255, 255, 0.045);
-      backdrop-filter: blur(28px) saturate(1.5);
-      -webkit-backdrop-filter: blur(28px) saturate(1.5);
+    /* Paneller: cam yüzey */
+    .calendar-panel, .practice-panel, .topic-panel, .notes-panel, .cloud-panel, .cloud-box, .plan-slot, .calendar-program {
+      border: 1px solid rgba(255,255,255,.12);
       box-shadow: none;
     }
-    .timer-card:hover, .calendar-card:hover, .exam-card:hover {
-      border-color: rgba(255, 255, 255, 0.22);
-      background: rgba(255, 255, 255, 0.07);
-    }
-    .calendar-panel, .practice-panel { background: rgba(18, 16, 22, 0.92); }
-
-    /* Seçili / ana düğmeler: beyaz hap, koyu yazı */
+    .calendar-panel, .practice-panel { background: rgba(16,16,18,.96); }
+    .plan-slot, .calendar-program, .cloud-box { background: rgba(255,255,255,.045); }
     .date-chip.is-selected, .calendar-back-home, .practice-back-home {
-      border-color: transparent !important;
-      color: #1a1014 !important;
-      background: #f4eef0 !important;
+      border-color: transparent !important; color: #111 !important; background: #fff !important;
     }
-    .date-chip.is-selected * { color: #1a1014 !important; }
-    .calendar-jump, .calendar-add-slot, .calendar-program-reset, .plan-status-button {
-      border-radius: 9999px;
-    }
-    .calendar-jump {
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      background: rgba(255, 255, 255, 0.06);
-    }
-    .calendar-jump:hover { background: rgba(255, 255, 255, 0.12); }
+    .date-chip.is-selected * { color: #111 !important; }
+    .calendar-jump, .calendar-add-slot, .calendar-program-reset { border-radius: 9999px; }
+    .calendar-jump { border: 1px solid rgba(255,255,255,.14); background: rgba(255,255,255,.06); }
 
-    /* Mobil: geri sayım Notlar düğmesinin altına iner, yuvarlak dikdörtgen olur */
-    @media (max-width: 720px) {
-      .top-notch {
-        top: 64px;
-        width: calc(100% - 20px);
-        max-width: none;
-        padding: 10px 12px;
-        border-radius: 22px;
-      }
-      .page-shell { padding-top: 200px; }
+    /* ── Yüzen hap menü ── */
+    .w-nav {
+      position: fixed; z-index: 400; top: 16px; left: 50%; transform: translateX(-50%);
+      display: flex; align-items: center; gap: 2px; padding: 5px;
+      border: 1px solid rgba(255,255,255,.14); border-radius: 9999px;
+      background: rgba(18,18,22,.72);
+      backdrop-filter: blur(20px) saturate(1.3); -webkit-backdrop-filter: blur(20px) saturate(1.3);
+      box-shadow: 0 10px 40px rgba(0,0,0,.35);
+      max-width: calc(100% - 24px);
+    }
+    .w-nav button {
+      border: 0; border-radius: 9999px; padding: 9px 16px; cursor: pointer; white-space: nowrap;
+      color: rgba(255,255,255,.88); background: transparent; font-size: 14px; font-weight: 600;
+      transition: background 150ms ease, color 150ms ease;
+    }
+    .w-nav button:hover { background: rgba(255,255,255,.08); }
+    .w-nav button.is-active { color: #111; background: #fff; }
+    .w-nav .w-nav-sep { width: 1px; height: 20px; margin: 0 6px; background: rgba(255,255,255,.18); }
+    .w-nav .w-nav-icon { padding: 9px 11px; font-size: 15px; }
+    .w-nav .w-nav-count { font-variant-numeric: tabular-nums; color: rgba(255,255,255,.7); font-weight: 500; }
+
+    /* ── Vitrin ── */
+    .w-hero {
+      position: relative; min-height: min(86vh, 760px); display: flex; align-items: flex-end;
+      overflow: hidden; isolation: isolate;
+    }
+    .w-hero-bg {
+      position: absolute; inset: 0; z-index: -2;
+      background: var(--hero-bg, radial-gradient(80% 90% at 75% 30%, #3a3f52, transparent 70%));
+      transition: background 600ms ease;
+    }
+    .w-hero-glyph {
+      position: absolute; z-index: -1; right: -2vw; top: 8%;
+      font-size: clamp(180px, 30vw, 460px); font-weight: 800; line-height: .85; letter-spacing: -0.06em;
+      color: rgba(255,255,255,.07); white-space: nowrap; pointer-events: none; user-select: none;
+    }
+    .w-hero::after {
+      content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+      background:
+        linear-gradient(to top, #0a0a0a 0%, rgba(10,10,10,.85) 22%, rgba(10,10,10,0) 60%),
+        linear-gradient(to right, rgba(10,10,10,.75) 0%, rgba(10,10,10,0) 55%);
+    }
+    .w-hero-inner {
+      width: min(1180px, calc(100% - 48px)); margin: 0 auto; padding: 0 0 56px;
+      display: flex; align-items: flex-end; justify-content: space-between; gap: 24px;
+    }
+    .w-hero-copy { max-width: 560px; }
+    .w-hero-kicker { color: rgba(255,255,255,.72); font-size: 14px; font-weight: 600; margin-bottom: 10px; }
+    .w-hero-title {
+      margin: 0 0 14px; font-size: clamp(44px, 6.4vw, 84px); font-weight: 800; line-height: .95; letter-spacing: -0.045em;
+      text-shadow: 0 6px 40px rgba(0,0,0,.4);
+    }
+    .w-hero-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-bottom: 14px; font-size: 14px; font-weight: 600; }
+    .w-hero-meta .w-dot { width: 3px; height: 3px; border-radius: 50%; background: rgba(255,255,255,.5); }
+    .w-badge {
+      padding: 2px 7px; border: 1px solid rgba(255,90,110,.7); border-radius: 5px;
+      color: #ff7a8c; font-size: 11px; font-weight: 700; letter-spacing: .04em;
+    }
+    .w-hero-desc { margin: 0 0 22px; color: rgba(255,255,255,.88); font-size: 16px; font-weight: 500; line-height: 1.6; }
+    .w-hero-desc small { display: block; margin-top: 6px; color: rgba(255,255,255,.6); font-size: 14px; }
+    .w-actions { display: flex; align-items: center; gap: 10px; }
+    .w-btn-primary {
+      display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 22px;
+      border: 0; border-radius: 9999px; cursor: pointer; color: #111; background: #f5f5f5;
+      font-size: 15px; font-weight: 700; transition: background 150ms;
+    }
+    .w-btn-primary:hover { background: #fff; }
+    .w-btn-group {
+      display: inline-flex; align-items: center; height: 44px; padding: 0 4px;
+      border: 1px solid rgba(255,255,255,.55); border-radius: 9999px;
+      background: rgba(255,255,255,.16); backdrop-filter: blur(10px) saturate(1.2); -webkit-backdrop-filter: blur(10px) saturate(1.2);
+    }
+    .w-btn-group button {
+      height: 36px; padding: 0 14px; border: 0; border-radius: 9999px; cursor: pointer;
+      color: #fff; background: transparent; font-size: 14px; font-weight: 600;
+    }
+    .w-btn-group button:hover { background: rgba(255,255,255,.14); }
+    .w-btn-group .w-sep { width: 1px; height: 18px; background: rgba(255,255,255,.4); }
+    .w-hero-dots { display: flex; align-items: center; gap: 8px; padding-bottom: 14px; }
+    .w-hero-dots button.w-pause { border: 0; background: none; color: #fff; cursor: pointer; font-size: 13px; padding: 4px 8px 4px 0; }
+    .w-hero-dots .w-dash { width: 20px; height: 3px; padding: 0; border: 0; border-radius: 9999px; background: rgba(255,255,255,.32); cursor: pointer; }
+    .w-hero-dots .w-dash.is-active { width: 34px; background: #fff; }
+
+    /* ── Araç şeridi (watched'taki platform şeridi gibi) ── */
+    .w-container { width: min(1180px, calc(100% - 48px)); margin: 0 auto; }
+    .w-strip {
+      position: relative; margin-top: -8px; padding: 14px; border: 1px solid rgba(255,255,255,.1); border-radius: 18px;
+      background: rgba(255,255,255,.04); backdrop-filter: blur(28px) saturate(1.5); -webkit-backdrop-filter: blur(28px) saturate(1.5);
+    }
+    .w-strip-track { display: grid; grid-template-columns: repeat(5, minmax(150px, 1fr)); gap: 10px; overflow-x: auto; scrollbar-width: none; }
+    .w-strip-track::-webkit-scrollbar { display: none; }
+    .w-tile {
+      height: 84px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+      border: 0; border-radius: 12px; cursor: pointer; color: #fff; background: rgba(255,255,255,.05);
+      transition: background 150ms, transform 150ms;
+    }
+    .w-tile:hover { background: rgba(255,255,255,.1); }
+    .w-tile strong { font-size: 22px; font-weight: 800; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+    .w-tile span { color: rgba(255,255,255,.6); font-size: 12.5px; font-weight: 500; }
+
+    /* ── Sıralar ── */
+    .w-row { margin-top: 44px; }
+    .w-row-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 14px; }
+    .w-row-head h2 { margin: 0; font-size: 20px; font-weight: 600; letter-spacing: -0.01em; }
+    .w-row-head span { color: rgba(255,255,255,.55); font-size: 13.5px; font-weight: 500; }
+    .w-scroller { position: relative; }
+    .w-track {
+      display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth;
+      padding-bottom: 4px; scrollbar-width: none;
+    }
+    .w-track::-webkit-scrollbar { display: none; }
+    .w-arrow {
+      position: absolute; top: 50%; z-index: 2; width: 40px; height: 40px; transform: translateY(-50%);
+      border: 1px solid rgba(255,255,255,.16); border-radius: 50%; cursor: pointer; color: #fff;
+      background: rgba(18,18,22,.8); backdrop-filter: blur(12px); font-size: 18px; opacity: 0; transition: opacity 150ms;
+    }
+    .w-scroller:hover .w-arrow { opacity: 1; }
+    .w-arrow.prev { left: -18px; } .w-arrow.next { right: -18px; }
+
+    .w-poster {
+      position: relative; flex: 0 0 auto; width: 196px; aspect-ratio: 2 / 3; scroll-snap-align: start;
+      display: flex; flex-direction: column; justify-content: flex-end; padding: 14px;
+      overflow: hidden; border-radius: 12px; color: #fff; text-decoration: none; isolation: isolate;
+      background: var(--poster, #222); transition: transform 200ms ease;
+    }
+    .w-poster:hover { transform: translateY(-4px); }
+    .w-poster::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgba(0,0,0,.78), rgba(0,0,0,0) 55%); }
+    .w-poster-glyph {
+      position: absolute; z-index: -1; top: 14px; left: 12px; right: 8px;
+      font-size: 64px; font-weight: 800; line-height: .9; letter-spacing: -0.05em; color: rgba(255,255,255,.22); overflow-wrap: anywhere;
+    }
+    .w-poster-exam { font-size: 11px; font-weight: 700; color: rgba(255,255,255,.7); letter-spacing: .06em; }
+    .w-poster-title { margin: 2px 0 4px; font-size: 21px; font-weight: 800; line-height: 1.05; letter-spacing: -0.03em; }
+    .w-poster-meta { color: rgba(255,255,255,.72); font-size: 12px; font-weight: 500; }
+    .w-poster-bar { height: 3px; margin-top: 10px; border-radius: 9999px; background: rgba(255,255,255,.22); overflow: hidden; }
+    .w-poster-bar i { display: block; height: 100%; background: #fff; border-radius: inherit; }
+    .w-poster-pct { position: absolute; top: 10px; right: 10px; padding: 3px 8px; border-radius: 9999px; background: rgba(0,0,0,.45); font-size: 12px; font-weight: 700; backdrop-filter: blur(6px); }
+
+    .w-daycard {
+      position: relative; flex: 0 0 auto; width: 300px; aspect-ratio: 16 / 9; scroll-snap-align: start;
+      display: flex; flex-direction: column; justify-content: flex-end; padding: 14px 16px;
+      overflow: hidden; border: 0; border-radius: 12px; color: #fff; text-align: left; cursor: pointer; isolation: isolate;
+      background: var(--poster, #222); transition: transform 200ms ease;
+    }
+    .w-daycard:hover { transform: translateY(-4px); }
+    .w-daycard::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgba(0,0,0,.82), rgba(0,0,0,.05) 75%); }
+    .w-daycard .w-poster-glyph { font-size: 54px; }
+    .w-daycard small { color: rgba(255,255,255,.72); font-size: 12px; font-weight: 600; }
+    .w-daycard strong { display: block; margin: 2px 0; font-size: 18px; font-weight: 700; letter-spacing: -0.02em; }
+    .w-daycard span { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; color: rgba(255,255,255,.75); font-size: 12.5px; line-height: 1.4; }
+
+    /* Notlar düğmesi menüyle aynı dilde */
+    .notes-launcher, .cloud-launcher {
+      border: 1px solid rgba(255,255,255,.14) !important; border-radius: 9999px !important;
+      background: rgba(18,18,22,.72) !important; backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+    }
+
+    @media (max-width: 760px) {
+      .w-nav { top: auto; bottom: 14px; overflow-x: auto; scrollbar-width: none; justify-content: flex-start; }
+      .w-nav::-webkit-scrollbar { display: none; }
+      .w-nav button { padding: 9px 13px; font-size: 13.5px; }
+      .w-nav .w-nav-count, .w-nav .w-nav-sep { display: none; }
+      .cloud-launcher { bottom: 80px !important; }
+      .w-hero { min-height: 82vh; }
+      .w-hero-inner { width: calc(100% - 32px); flex-direction: column; align-items: flex-start; padding-bottom: 36px; }
+      .w-hero-desc { font-size: 15px; }
+      .w-container, .footer-note { width: calc(100% - 32px); }
+      .w-strip-track { grid-template-columns: repeat(5, 132px); }
+      .w-tile { height: 72px; }
+      .w-tile strong { font-size: 18px; }
+      .w-poster { width: 148px; }
+      .w-poster-title { font-size: 17px; }
+      .w-poster-glyph { font-size: 48px; }
+      .w-daycard { width: 250px; }
+      .w-arrow { display: none; }
+      main.page-shell { padding-bottom: 96px; }
+    }
+
+    /* Bir pencere açıkken menü gizlenir */
+    body:has(.calendar-overlay.is-open) .w-nav, body:has(.practice-overlay.is-open) .w-nav,
+    body:has(.focus-overlay.is-open) .w-nav, body:has(.general-entry-overlay.is-open) .w-nav,
+    body:has(.topic-overlay:target) .w-nav { display: none; }
+    .w-btn-primary, .w-btn-group button { white-space: nowrap; }
+    @media (max-width: 760px) {
+      .w-btn-primary { padding: 0 16px; font-size: 14px; }
+      .w-btn-group button { padding: 0 11px; font-size: 13.5px; }
+      .w-hero-title { font-size: 46px; }
     }
 </style>
 </head>
@@ -4233,6 +4361,61 @@
 </div>
 </header>
 <main class="page-shell">
+<nav class="w-nav" aria-label="Ana menü">
+<button type="button" class="is-active" data-nav="home">Ana sayfa</button>
+<button type="button" data-nav="calendar">Takvim</button>
+<button type="button" data-nav="practice">Deneme</button>
+<button type="button" data-nav="tyt">TYT</button>
+<button type="button" data-nav="ayt">AYT</button>
+<span class="w-nav-sep" aria-hidden="true"></span>
+<button type="button" class="w-nav-icon" data-nav="timer" aria-label="Kronometreyi aç" title="Kronometre">⏱</button>
+<span class="w-nav-count" id="wNavCount">— gün</span>
+</nav>
+<section class="w-hero" id="wHero" aria-label="Programdaki günler">
+<div class="w-hero-bg" id="wHeroBg"></div>
+<div class="w-hero-glyph" id="wHeroGlyph" aria-hidden="true"></div>
+<div class="w-hero-inner">
+<div class="w-hero-copy">
+<div class="w-hero-kicker" id="wHeroKicker">YKS 2027 programı</div>
+<h1 class="w-hero-title" id="wHeroTitle">YKS 2027</h1>
+<div class="w-hero-meta" id="wHeroMeta"></div>
+<p class="w-hero-desc" id="wHeroDesc"></p>
+<div class="w-actions">
+<button type="button" class="w-btn-primary" id="wHeroStart"><span aria-hidden="true">▶</span> Çalışmaya başla</button>
+<div class="w-btn-group">
+<button type="button" id="wHeroCalendar">＋ Takvimde aç</button>
+<span class="w-sep" aria-hidden="true"></span>
+<button type="button" id="wHeroNotes" aria-label="Notları aç">ⓘ</button>
+</div>
+</div>
+</div>
+<div class="w-hero-dots" id="wHeroDots"></div>
+</div>
+</section>
+<div class="w-container">
+<div class="w-strip">
+<div class="w-strip-track">
+<button type="button" class="w-tile" data-nav="timer"><strong id="wTileTimer">00:00:00</strong><span>Odak sayacı</span></button>
+<button type="button" class="w-tile" data-nav="calendar"><strong>Takvim</strong><span id="wTileCalendar">Sınava kadar plan</span></button>
+<button type="button" class="w-tile" data-nav="practice"><strong>Deneme</strong><span>Sonuçlarını kaydet</span></button>
+<button type="button" class="w-tile" data-nav="notes"><strong>Notlar</strong><span>Ders notların</span></button>
+<button type="button" class="w-tile" data-nav="countdown"><strong id="wTileDays">—</strong><span>YKS'ye kalan gün</span></button>
+</div>
+</div>
+<section class="w-row" id="wRowDays">
+<div class="w-row-head"><h2>Önümüzdeki günler</h2><span id="wDaysHint">Programdan</span></div>
+<div class="w-scroller"><button class="w-arrow prev" type="button" aria-label="Geri">‹</button><div class="w-track" id="wDaysTrack"></div><button class="w-arrow next" type="button" aria-label="İleri">›</button></div>
+</section>
+<section class="w-row" id="wRowTyt">
+<div class="w-row-head"><h2>TYT dersleri</h2><span id="wTytPct"></span></div>
+<div class="w-scroller"><button class="w-arrow prev" type="button" aria-label="Geri">‹</button><div class="w-track" id="wTytTrack"></div><button class="w-arrow next" type="button" aria-label="İleri">›</button></div>
+</section>
+<section class="w-row" id="wRowAyt">
+<div class="w-row-head"><h2>AYT dersleri · Sayısal</h2><span id="wAytPct"></span></div>
+<div class="w-scroller"><button class="w-arrow prev" type="button" aria-label="Geri">‹</button><div class="w-track" id="wAytTrack"></div><button class="w-arrow next" type="button" aria-label="İleri">›</button></div>
+</section>
+</div>
+
 <section class="hero">
 <article aria-label="Kronometreyi tam ekran aç" class="timer-card" id="timerCard" role="button" tabindex="0">
 <div class="timer-topline">
@@ -5942,6 +6125,7 @@
   // Her gün: [1. çalışma, 2. çalışma, ek not]. Kullanıcı bir güne dokunana kadar bloklar buradan gelir.
   const STUDY_PROGRAM = {"2026-12-18":["TYT Kimya (ders 14–16, yaklaşık 115 dk) — İyonik bileşiklerin adlandırılması · Kovalent bağ · Kovalent bileşiklerin adlandırılması ve metalik bağ","Yüzde, kâr-zarar ve karışım problemleri · 20 soru","Erken biterse 1 TYT matematik veya fen branş denemesi"],"2026-12-19":["TYT Fizik (kamp günü 30–31, yaklaşık 126 dk) — Katı basıncı · Sıvı basıncı","Sayı ve kesir problemleri · 20 soru","Önce konu soruları ve yanlışlar"],"2026-12-20":["TYT Biyoloji (kamp günü 15–16, yaklaşık 79 dk) — Tek zarlı organeller · Çift zarlı organeller","Hareket ve işçi problemleri · 20 soru","Erken biterse 1 TYT matematik veya fen branş denemesi"],"2026-12-21":["TYT Kimya (ders 17–19, yaklaşık 135 dk) — Zayıf etkileşimler · Fiziksel ve kimyasal değişimler · Maddenin hâlleri","Tablo-grafik ve yeni nesil problemler · 20 soru","Önce konu soruları ve yanlışlar"],"2026-12-22":["TYT Fizik (kamp günü 32–33, yaklaşık 112 dk) — Açık hava ve gaz basıncı · Basınç ölçümü, hâl değişimi ve akışkanlar","Oran-orantı ve yaş problemleri · 20 soru","Erken biterse 1 TYT matematik veya fen branş denemesi"],"2026-12-23":["TYT Biyoloji (kamp günü 17–18, yaklaşık 109 dk) — Çekirdek ve hücre iskeleti · Bilimsel yöntem ve hücre tekrarı","Yüzde, kâr-zarar ve karışım problemleri · 20 soru","Erken biterse 1 TYT matematik veya fen branş denemesi"],"2026-12-24":["TYT Kimya (ders 20–22, yaklaşık 144 dk) — Katılar · Sıvılar · Gazlar","Sayı ve kesir problemleri · 20 soru","Önce konu soruları ve yanlışlar"],"2026-12-25":["TYT Fizik (kamp günü 34–35, yaklaşık 153 dk) — Sıvı, akışkan ve gaz basıncı soruları · Kaldırma kuvveti","Hareket ve işçi problemleri · 20 soru","Önce konu soruları ve yanlışlar"],"2026-12-26":["TYT Biyoloji (kamp günü 19–21, yaklaşık 119 dk) — Ekolojinin temel kavramları · Ekosistemin bileşenleri · Besin zinciri ve piramidi","Tablo-grafik ve yeni nesil problemler · 20 soru","Erken biterse 1 TYT matematik veya fen branş denemesi"],"2026-12-27":["TYT Kimya (ders 23–26, yaklaşık 121 dk) — Doğa ve kimya · Temel kanunlar · Sabit oranlar · Katlı oranlar","Oran-orantı ve yaş problemleri · 20 soru","Erken biterse 1 TYT matematik veya fen branş denemesi"],"2026-12-28":["TYT Fizik (kamp günü 36–37, yaklaşık 128 dk) — Kaldırma kuvveti soruları · Işık akısı ve aydınlanma","Yüzde, kâr-zarar ve karışım problemleri · 20 soru","Önce konu soruları ve yanlışlar"],"2026-12-29":["TYT Biyoloji (kamp günü 22–23, yaklaşık 125 dk) — Madde döngüleri, çevre sorunları ve tekrar · İkili adlandırma","Sayı ve kesir problemleri · 20 soru","Erken biterse 1 TYT matematik veya fen branş denemesi"],"2026-12-30":["TYT Kimya (ders 27–28, yaklaşık 117 dk) — Mol kavramı 1 · Mol kavramı 2","Hareket ve işçi problemleri · 20 soru","Erken biterse 1 TYT matematik veya fen branş denemesi"],"2026-12-31":["TYT Fizik (kamp günü 38–39, yaklaşık 144 dk) — Gölge · Yansıma ve düzlem ayna","Tablo-grafik ve yeni nesil problemler · 20 soru","Önce konu soruları ve yanlışlar"],"2027-01-01":["TYT Biyoloji (kamp günü 24–26, yaklaşık 91 dk) — Bakteriler · Arkeler · Protista, bitkiler ve mantarlar","Oran-orantı ve yaş problemleri · 20 soru","Erken biterse 1 TYT matematik veya fen branş denemesi"],"2027-01-02":["TYT Kimya (ders 29–30, yaklaşık 98 dk) — Mol soru çözümü · Tepkime türleri","Yüzde, kâr-zarar ve karışım problemleri · 20 soru","Erken biterse 1 TYT matematik veya fen branş denemesi"],"2027-01-03":["TYT Fizik (kamp günü 40–42, yaklaşık 150 dk) — Düzlem aynada görüş alanı ve sorular · Çukur ve tümsek aynada özel ışınlar · Küresel aynalarda görüntü","Sayı ve kesir problemleri · 20 soru","Önce konu soruları ve yanlışlar"],"2027-01-04":["TYT Biyoloji (kamp günü 27–28, yaklaşık 115 dk) — Omurgasızlar · Omurgalılar, virüsler ve sınıflandırma tekrarı","Hareket ve işçi problemleri · 20 soru","Erken biterse 1 TYT matematik veya fen branş denemesi"],"2027-01-05":["TYT Kimya (ders 31–33, yaklaşık 141 dk) — Tepkimelerde hesaplamalar 1 · Tepkimelerde hesaplamalar 2 · Tepkimelerde hesaplamalar 3","Tablo-grafik ve yeni nesil problemler · 20 soru","Önce konu soruları ve yanlışlar"],"2027-01-06":["TYT Fizik (kamp günü 43–45, yaklaşık 153 dk) — Küresel ayna soruları · Kırılma, Snell yasası ve tam yansıma · Küresel yüzeyden geçiş ve kırılma soruları","Oran-orantı ve yaş problemleri · 20 soru","Önce konu soruları ve yanlışlar"],"2027-01-07":["TYT Biyoloji (kamp günü 29–30, yaklaşık 117 dk) — Bölünme kavramları · Mitoz","Yüzde, kâr-zarar ve karışım problemleri · 20 soru","Erken biterse 1 TYT matematik veya fen branş denemesi"],"2027-01-08":["TYT Kimya (ders 34–35, yaklaşık 112 dk) — Hesaplamalar soru çözümü · Karışımların sınıflandırılması 1","Sayı ve kesir problemleri · 20 soru","Erken biterse 1 TYT matematik veya fen branş denemesi"],"2027-01-09":["TYT Fizik (kamp günü 46–47, yaklaşık 125 dk) — Merceklerde odak ve özel ışınlar · Merceklerde görüntü ve sorular","Hareket ve işçi problemleri · 20 soru","Erken biterse 1 TYT matematik veya fen branş denemesi"],"2027-01-10":["En çok yanlış gelen TYT fen konusunu tamamla. Dil bilgisi ve sosyal için kısa bir eksik taraması yap.","Tablo-grafik ve yeni nesil problemler · 20 soru","Gün hafifse 1 TYT genel denemesi"],"2027-01-11":["TYT Biyoloji (kamp günü 31, yaklaşık 149 dk) — Mayoz, eşeysiz üreme ve mayoz soruları","Oran-orantı ve yaş problemleri · 20 soru","Önce konu soruları ve yanlışlar"],"2027-01-12":["TYT Kimya (ders 36–38, yaklaşık 118 dk) — Karışımların sınıflandırılması 2 · Çözünme süreci · Çözeltilerde derişim","Yüzde, kâr-zarar ve karışım problemleri · 20 soru","Erken biterse 1 TYT matematik veya fen branş denemesi"],"2027-01-13":["TYT Fizik (kamp günü 48–49, yaklaşık 95 dk) — Prizmalar ve renkler · Prizma ve renk soruları","Sayı ve kesir problemleri · 20 soru","Erken biterse 1 TYT matematik veya fen branş denemesi"],"2027-01-14":["TYT Biyoloji (kamp günü 32–33, yaklaşık 106 dk) — Eşeyli üreme ve bölünme tekrarı · Kalıtım kavramları ve gamet çeşitleri","Hareket ve işçi problemleri · 20 soru","Erken biterse 1 TYT matematik veya fen branş denemesi"],"2027-01-15":["TYT Kimya (ders 39–41, yaklaşık 120 dk) — Karışımlar ÖSYM soruları · Koligatif özellikler · Ayırma ve saflaştırma","Tablo-grafik ve yeni nesil problemler · 20 soru","Erken biterse 1 TYT matematik veya fen branş denemesi"],"2027-01-16":["TYT Fizik (kamp günü 50–51, yaklaşık 138 dk) — Dalga kavramları ve sınıflandırma · Yayda atmanın hızı, yansıması ve girişimi","Oran-orantı ve yaş problemleri · 20 soru","Önce konu soruları ve yanlışlar"],"2027-01-17":["TYT Biyoloji (kamp günü 34–35, yaklaşık 85 dk) — Çaprazlamalar · Eş baskınlık ve çok alellik","Yüzde, kâr-zarar ve karışım problemleri · 20 soru","Erken biterse 1 TYT matematik veya fen branş denemesi"],"2027-01-18":["TYT Kimya (ders 42–44, yaklaşık 149 dk) — Asitler ve bazlar · Asit-baz tepkimeleri 1 · Asit-baz tepkimeleri 2","Sayı ve kesir problemleri · 20 soru","Önce konu soruları ve yanlışlar"],"2027-01-19":["TYT Fizik (kamp günü 52–53, yaklaşık 123 dk) — Atmanın ortam değiştirmesi ve yay soruları · Su dalgaları ve yansıma","Hareket ve işçi problemleri · 20 soru","Erken biterse 1 TYT matematik veya fen branş denemesi"],"2027-01-20":["TYT Biyoloji (kamp günü 36–38, yaklaşık 91 dk) — Kan grupları · Eşeye bağlı kalıtım · Otozomal çekinik ve baskın kalıtım","Tablo-grafik ve yeni nesil problemler · 20 soru","Erken biterse 1 TYT matematik veya fen branş denemesi"],"2027-01-21":["TYT Kimya (ders 45–47, yaklaşık 129 dk) — Hayatımızdaki asitler, bazlar ve tuzlar · Asit-baz-tuz değerlendirmesi · Kimya her yerde","Oran-orantı ve yaş problemleri · 20 soru","Önce konu soruları ve yanlışlar"],"2027-01-22":["TYT Fizik (kamp günü 54–55, yaklaşık 140 dk) — Su dalgalarında hız, kırılma ve sorular · Ses ve deprem dalgaları","Yüzde, kâr-zarar ve karışım problemleri · 20 soru","Önce konu soruları ve yanlışlar"],"2027-01-23":["TYT Biyoloji (kamp günü 39, yaklaşık 143 dk) — X ve Y'ye bağlı kalıtım, soy ağaçları ve tekrar","Sayı ve kesir problemleri · 20 soru","Önce konu soruları ve yanlışlar"],"2027-01-24":["Son açıkları ve yanlış soruları kapat. Dil bilgisi ve sosyal konu listesini de kontrol et.","Hareket ve işçi problemleri · 20 soru","Gün hafifse 1 TYT genel denemesi"],"2027-01-25":["AYT Fizik (kamp günü 1–3, yaklaşık 133 dk) — Vektörlerin özellikleri · Vektörler ve soru çözümü · Bağıl hareket","AYT Matematik (ders 1–2, yaklaşık 38 dk) — Polinomlar","Önce konu soruları ve yanlışlar"],"2027-01-26":["AYT Kimya (ders 1–3, yaklaşık 100 dk) — Kuantum modeli 1 · Kuantum modeli 2 · Periyodik sistem ve orbital dizilimi","AYT Matematik (ders 3–7, yaklaşık 89 dk) — Polinomlar · Polinomlar ÖSYM ve beceri soruları","Önce konu soruları ve yanlışlar"],"2027-01-27":["AYT Biyoloji (kamp günü 1, yaklaşık 124 dk) — Nöron, impuls iletimi ve beyin","AYT Matematik (ders 8–10, yaklaşık 71 dk) — Polinomlarda bölme","Önce konu soruları ve yanlışlar"],"2027-01-28":["AYT Fizik (kamp günü 4–5, yaklaşık 117 dk) — Bağıl hareket ve sorular · Newton'un hareket yasaları","AYT Matematik (ders 11–13, yaklaşık 76 dk) — Polinomlarda bölme · Polinomlarda bölme ÖSYM ve beceri soruları","Önce konu soruları ve yanlışlar"],"2027-01-29":["AYT Kimya (ders 4–6, yaklaşık 109 dk) — İyonların elektron dizilimi ve küresel simetri · Periyodik sistemde yer bulma · Periyodik özellikler 1","AYT Matematik (ders 14–16, yaklaşık 89 dk) — Polinomlarda bölme ÖSYM ve beceri soruları · İkinci dereceden denklemler","Önce konu soruları ve yanlışlar"],"2027-01-30":["AYT Biyoloji (kamp günü 2–3, yaklaşık 121 dk) — Omurilik ve çevresel sinir sistemi · Hormonlar ve hipofiz","AYT Matematik (ders 17–20, yaklaşık 73 dk) — İkinci dereceden denklemler","Önce konu soruları ve yanlışlar"],"2027-01-31":["AYT Fizik (kamp günü 6–7, yaklaşık 127 dk) — Net kuvvet, üst üste cisimler ve makaralar · Eğik düzlem, eylemsizlik ve asansör","AYT Matematik (ders 21–24, yaklaşık 78 dk) — İkinci dereceden denklem ÖSYM ve beceri soruları","Önce konu soruları ve yanlışlar"],"2027-02-01":["AYT Kimya (ders 7–10, yaklaşık 111 dk) — Periyodik özellikler 2 · Elementler ve yükseltgenme basamakları · Modern atom teorisi testleri · Kuantum modeli ÖSYM soruları","AYT Matematik (ders 25–27, yaklaşık 75 dk) — Parabol","Önce konu soruları ve yanlışlar"],"2027-02-02":["AYT Biyoloji (kamp günü 4, yaklaşık 115 dk) — Tiroit, paratiroit, böbrek üstü, pankreas ve eşeysel bezler","AYT Matematik (ders 28–30, yaklaşık 87 dk) — Parabol","Önce konu soruları ve yanlışlar"],"2027-02-03":["AYT Fizik (kamp günü 8–9, yaklaşık 120 dk) — Newton yasaları soru çözümü 1–2 · Newton yasaları soru çözümü 3–4","AYT Matematik (ders 31–33, yaklaşık 76 dk) — Parabol ÖSYM ve beceri soruları","Önce konu soruları ve yanlışlar"],"2027-02-04":["AYT Fizik (kamp günü 10, yaklaşık 130 dk) — Bir boyutta sabit ivmeli hareket","AYT Matematik (ders 34–35, yaklaşık 70 dk) — Parabol ÖSYM ve beceri soruları","Önce konu soruları ve yanlışlar"],"2027-02-05":["AYT Kimya (ders 11–12, yaklaşık 99 dk) — Gazların özellikleri · Gaz yasaları","AYT Matematik (ders 36–39, yaklaşık 91 dk) — İkinci dereceden eşitsizlikler","Önce konu soruları ve yanlışlar"],"2027-02-06":["AYT Biyoloji (kamp günü 5, yaklaşık 54 dk) — Göz","AYT Matematik (ders 40–43, yaklaşık 122 dk) — İkinci dereceden eşitsizlikler · İkinci dereceden eşitsizlik ÖSYM ve beceri soruları","Önce konu soruları ve yanlışlar"],"2027-02-07":["AYT Fizik (kamp günü 11–13, yaklaşık 167 dk) — Sabit ivmeli hareket soruları · Serbest düşme ve limit hız · Düşey atış","AYT Matematik (ders 44, yaklaşık 26 dk) — İkinci dereceden eşitsizlik ÖSYM ve beceri soruları","Önce konu soruları ve yanlışlar"],"2027-02-08":["AYT Kimya (ders 13–15, yaklaşık 110 dk) — İdeal gaz yasası · Gazlarda kinetik teori · Gaz karışımları 1","AYT Matematik (ders 45–47, yaklaşık 82 dk) — İkinci dereceden eşitsizlik ÖSYM ve beceri soruları · Fonksiyon uygulamaları · Artan ve azalan fonksiyon","Önce konu soruları ve yanlışlar"],"2027-02-09":["AYT Biyoloji (kamp günü 6–7, yaklaşık 133 dk) — Kulak, burun, dil ve deri · Kemik doku","AYT Matematik (ders 48–49, yaklaşık 62 dk) — Fonksiyonlarda öteleme · Fonksiyonlarda simetri","Önce konu soruları ve yanlışlar"],"2027-02-10":["AYT Fizik (kamp günü 14–16, yaklaşık 144 dk) — Bir boyutta atış soruları · Yatay ve eğik atış · Eğik atışın devamı","AYT Matematik (ders 50–51, yaklaşık 50 dk) — Fonksiyon ÖSYM ve beceri soruları","Önce konu soruları ve yanlışlar"],"2027-02-11":["AYT Kimya (ders 16–17, yaklaşık 91 dk) — Gaz karışımları 2 · Su üstünde gaz toplama ve gerçek gazlar","AYT Matematik (ders 52–54, yaklaşık 111 dk) — Fonksiyon ÖSYM ve beceri soruları · Yönlü açı · Birim çember","Önce konu soruları ve yanlışlar"],"2027-02-12":["AYT Biyoloji (kamp günü 8–9, yaklaşık 109 dk) — Kıkırdak ve kas doku · Kas kasılması","AYT Matematik (ders 55–58, yaklaşık 97 dk) — Trigonometrik özdeşlikler · Trigonometrik işaretler · Dik üçgende trigonometrik oranlar · Trigonometri ÖSYM ve beceri soruları","Önce konu soruları ve yanlışlar"],"2027-02-13":["AYT Fizik (kamp günü 17–18, yaklaşık 121 dk) — İki boyutta atış soruları · İş, kinetik ve potansiyel enerji","AYT Matematik (ders 59–60, yaklaşık 74 dk) — Trigonometri ÖSYM ve beceri soruları","Önce konu soruları ve yanlışlar"],"2027-02-14":["Bu dönemin yetişmeyen fen bloğu veya en çok yanlış çıkan konu","Biriken AYT dersi veya 15 yanlış soruyu yeniden çöz","Gün hafifse 1 AYT branş denemesi"],"2027-02-15":["AYT Fizik (kamp günü 19–20, yaklaşık 132 dk) — Esneklik enerjisi ve enerjinin korunumu · Sürtünmeli sistemlerde enerji ve sorular","AYT Matematik (ders 61–62, yaklaşık 61 dk) — İndirgeme · Trigonometrik sıralama","Önce konu soruları ve yanlışlar"],"2027-02-16":["AYT Kimya (ders 18–20, yaklaşık 108 dk) — Gazlar testleri · Gazlar ÖSYM soruları · Çözücü-çözünen etkileşimleri","AYT Matematik (ders 63–65, yaklaşık 103 dk) — Sinüs ve kosinüs teoremleri · Periyot ve grafik · Ters trigonometrik fonksiyonlar","Önce konu soruları ve yanlışlar"],"2027-02-17":["AYT Biyoloji (kamp günü 10–11, yaklaşık 106 dk) — Sindirim organları · Karaciğer, pankreas ve safra kesesi","AYT Matematik (ders 66–68, yaklaşık 96 dk) — Trigonometri ÖSYM ve beceri soruları","Önce konu soruları ve yanlışlar"],"2027-02-18":["AYT Fizik (kamp günü 21–23, yaklaşık 143 dk) — Enerji ve hareket soruları · İtme, momentum, grafikler ve korunma · Bir ve iki boyutta esnek çarpışmalar","AYT Matematik (ders 69–70, yaklaşık 67 dk) — Toplam-fark formülleri · Yarım açı formülleri","Önce konu soruları ve yanlışlar"],"2027-02-19":["AYT Kimya (ders 21–23, yaklaşık 124 dk) — Derişim birimleri · Molarite · Çözeltileri karıştırma","AYT Matematik (ders 71–72, yaklaşık 75 dk) — Trigonometrik denklemler · Trigonometrik denklemler ve beceri soruları","Önce konu soruları ve yanlışlar"],"2027-02-20":["AYT Biyoloji (kamp günü 12–13, yaklaşık 89 dk) — Kimyasal sindirim · Emilim ve sindirim hastalıkları","AYT Matematik (ders 73–76, yaklaşık 110 dk) — Trigonometrik denklemler ve beceri soruları · Üstel fonksiyon","Önce konu soruları ve yanlışlar"],"2027-02-21":["AYT Fizik (kamp günü 24–26, yaklaşık 149 dk) — Bir ve iki boyutta esnek olmayan çarpışmalar · Patlama ve fırlatma · İtme ve momentum soruları","AYT Matematik (ders 77–79, yaklaşık 57 dk) — Logaritmanın özellikleri · Logaritma grafikleri","Önce konu soruları ve yanlışlar"],"2027-02-22":["AYT Kimya (ders 24–26, yaklaşık 112 dk) — Tepkime veren çözeltileri karıştırma · Koligatif özellikler · Çözeltilerin sınıflandırılması","AYT Matematik (ders 80–82, yaklaşık 90 dk) — Logaritmanın özellikleri · Logaritmik denklem","Önce konu soruları ve yanlışlar"],"2027-02-23":["AYT Biyoloji (kamp günü 14–15, yaklaşık 136 dk) — Kalp · Kan damarları ve dolaşım","AYT Matematik (ders 83–84, yaklaşık 70 dk) — Logaritmik eşitsizlik · Logaritma ÖSYM ve beceri soruları","Önce konu soruları ve yanlışlar"],"2027-02-24":["AYT Fizik (kamp günü 27–28, yaklaşık 150 dk) — Tork ve dengeye giriş · Denge","AYT Matematik (ders 85, yaklaşık 42 dk) — Logaritma ÖSYM ve beceri soruları","Önce konu soruları ve yanlışlar"],"2027-02-25":["AYT Fizik (kamp günü 29–31, yaklaşık 163 dk) — Tork ve denge soruları · Kütle ve ağırlık merkezi · Kütle ve ağırlık merkezi soruları","AYT Matematik (ders 86, yaklaşık 38 dk) — Logaritma ÖSYM ve beceri soruları","Önce konu soruları ve yanlışlar"],"2027-02-26":["AYT Kimya (ders 27–30, yaklaşık 129 dk) — Çözünürlük · Çözünürlüğü etkileyen faktörler · Sıvı çözeltiler ve çözünürlük test 1 · Sıvı çözeltiler ve çözünürlük test 2","AYT Matematik (ders 87–88, yaklaşık 51 dk) — Dizi tanımı ve özellikleri","Önce konu soruları ve yanlışlar"],"2027-02-27":["AYT Biyoloji (kamp günü 16–17, yaklaşık 105 dk) — Kan yapısı ve lenf dolaşımı · Bağışıklık ve dolaşım soruları","AYT Matematik (ders 89–90, yaklaşık 93 dk) — Aritmetik dizi · Geometrik dizi","Önce konu soruları ve yanlışlar"],"2027-02-28":["AYT Fizik (kamp günü 32–34, yaklaşık 164 dk) — Kuvvet kazancı, verim ve kaldıraçlar · Makaralar ve palangalar · Eğik düzlem, çıkrık, dişli ve kasnaklar","AYT Matematik (ders 91, yaklaşık 26 dk) — Dizi ÖSYM ve beceri soruları","Önce konu soruları ve yanlışlar"],"2027-03-01":["AYT Kimya (ders 31–33, yaklaşık 109 dk) — Sıvı çözeltiler ÖSYM soruları · Tepkimelerde enerji · Standart oluşum entalpisi","Geometri · 1. gün / 23 · 10–15 soru","Vakit kalırsa 1 branş denemesi"],"2027-03-02":["AYT Biyoloji (kamp günü 18, yaklaşık 121 dk) — Solunum organları ve gaz taşınması","AYT Matematik (ders 92–93, yaklaşık 71 dk) — Dizi ÖSYM ve beceri soruları","Önce konu soruları ve yanlışlar"],"2027-03-03":["AYT Fizik (kamp günü 35–37, yaklaşık 156 dk) — Kasnak, vida ve basit makine soruları · Çembersel hareket ve merkezcil kuvvet · Merkezcil kuvvet ve yatay düzlem","Geometri · 2. gün / 23 · 10–15 soru","Vakit kalırsa 1 branş denemesi"],"2027-03-04":["AYT Kimya (ders 34–36, yaklaşık 108 dk) — Bağ enerjileri ve Hess yasası · Tepkimelerde enerji testi · Tepkimelerde enerji ÖSYM soruları","AYT Matematik (ders 94–96, yaklaşık 80 dk) — Limit tanımı · Limit özellikleri","Önce konu soruları ve yanlışlar"],"2027-03-05":["AYT Biyoloji (kamp günü 19–21, yaklaşık 108 dk) — Böbrek yapısı · İdrar oluşumu · Üriner sistem tekrarı","Geometri · 3. gün / 23 · 10–15 soru","Vakit kalırsa 1 branş denemesi"],"2027-03-06":["AYT Fizik (kamp günü 38–40, yaklaşık 165 dk) — Düşey düzlem ve konik sarkaç · Virajlar ve çembersel hareket soruları · Dönerek öteleme ve eylemsizlik momenti","AYT Matematik (ders 97–98, yaklaşık 35 dk) — Parçalı fonksiyonlarda limit · Mutlak değerli fonksiyonlarda limit","Önce konu soruları ve yanlışlar"],"2027-03-07":["Bu dönemin yetişmeyen fen bloğu veya en çok yanlış çıkan konu","Geometri · 4. gün / 23 · 10–15 soru","Vakit kalırsa 1 branş denemesi"],"2027-03-08":["AYT Fizik (kamp günü 41–42, yaklaşık 127 dk) — Dönme enerjisi, açısal momentum ve açısal ivme · Açısal momentumun korunumu ve sorular","AYT Matematik (ders 99–101, yaklaşık 74 dk) — Limitte belirsizlik · Süreklilik · Limit ÖSYM ve beceri soruları","Önce konu soruları ve yanlışlar"],"2027-03-09":["AYT Kimya (ders 37–39, yaklaşık 121 dk) — Tepkime hızları · Hızı etkileyen faktörler 1 · Hızı etkileyen faktörler 2","Geometri · 5. gün / 23 · 10–15 soru","Vakit kalırsa 1 branş denemesi"],"2027-03-10":["AYT Biyoloji (kamp günü 22, yaklaşık 94 dk) — Erkek ve dişi üreme sistemi","AYT Matematik (ders 102–104, yaklaşık 105 dk) — Limit ÖSYM ve beceri soruları","Önce konu soruları ve yanlışlar"],"2027-03-11":["AYT Fizik (kamp günü 43–45, yaklaşık 140 dk) — Kütle çekim kuvveti ve enerjisi · Kepler yasaları ve kütle çekim soruları · Basit harmonik hareket ve çembersel hareket ilişkisi","Geometri · 6. gün / 23 · 10–15 soru","Vakit kalırsa 1 branş denemesi"],"2027-03-12":["AYT Kimya (ders 40–42, yaklaşık 130 dk) — Tepkime hızı soruları · Kimyasal denge · Denge sabitleri","AYT Matematik (ders 105–107, yaklaşık 72 dk) — Türev tanımı · Türev alma kuralları","Önce konu soruları ve yanlışlar"],"2027-03-13":["AYT Biyoloji (kamp günü 23–24, yaklaşık 111 dk) — Embriyonik gelişim · Komünite ekolojisi 1","Geometri · 7. gün / 23 · 10–15 soru","Vakit kalırsa 1 branş denemesi"],"2027-03-14":["AYT Fizik (kamp günü 46–48, yaklaşık 139 dk) — Basit harmonik hareket grafikleri · Yay ve basit sarkaç · Basit harmonik hareket soruları","AYT Matematik (ders 108–110, yaklaşık 68 dk) — Türev alma kuralları","Önce konu soruları ve yanlışlar"],"2027-03-15":["AYT Kimya (ders 43–45, yaklaşık 85 dk) — Dengeyi etkileyen faktörler · Kimyasal denge testleri · Kimyasal denge ÖSYM soruları","Geometri · 8. gün / 23 · 10–15 soru","Vakit kalırsa 1 branş denemesi"],"2027-03-16":["AYT Biyoloji (kamp günü 25–27, yaklaşık 124 dk) — Komünite ekolojisi 2 · Popülasyon ekolojisi","AYT Matematik (ders 111–113, yaklaşık 69 dk) — Parametrik türev · Türev ÖSYM ve beceri soruları","Önce konu soruları ve yanlışlar"],"2027-03-17":["AYT Fizik (kamp günü 49–50, yaklaşık 123 dk) — Su dalgalarında kırınım, girişim ve çift yarık · Girişim deseni ve tek yarıkta kırınım","Geometri · 9. gün / 23 · 10–15 soru","Vakit kalırsa 1 branş denemesi"],"2027-03-18":["AYT Fizik (kamp günü 51–53, yaklaşık 146 dk) — Doppler ve dalga mekaniği soruları · Coulomb kuvveti ve elektrik alan · Elektrik alan ve sorular","AYT Matematik (ders 114, yaklaşık 50 dk) — Türev ÖSYM ve beceri soruları","Önce konu soruları ve yanlışlar"],"2027-03-19":["AYT Kimya (ders 46–48, yaklaşık 117 dk) — Sulu çözeltilerde asitler ve bazlar · Asit-baz tanımları · Zayıf asit ve bazlarda pH-pOH","Geometri · 10. gün / 23 · 10–15 soru","Vakit kalırsa 1 branş denemesi"],"2027-03-20":["AYT Biyoloji (kamp günü 28, yaklaşık 86 dk) — Nükleik asitler ve replikasyon","AYT Matematik (ders 115–119, yaklaşık 95 dk) — Türevli olma koşulu · Parçalı fonksiyonun türevi · Ortalama değer teoremi · Türevin fiziksel yorumu · Türevin geometrik yorumu","Önce konu soruları ve yanlışlar"],"2027-03-21":["AYT Fizik (kamp günü 54–55, yaklaşık 110 dk) — Elektriksel potansiyel enerji ve potansiyel · Potansiyel fark, iş ve sorular","Geometri · 11. gün / 23 · 10–15 soru","Vakit kalırsa 1 branş denemesi"],"2027-03-22":["AYT Kimya (ders 49–51, yaklaşık 114 dk) — Nötralleşme · Titrasyon ve tampon çözeltiler · Sulu çözeltiler testleri","AYT Matematik (ders 120–122, yaklaşık 91 dk) — Türevin geometrik yorumu · Türevle artan ve azalanlık","Önce konu soruları ve yanlışlar"],"2027-03-23":["AYT Biyoloji (kamp günü 29, yaklaşık 94 dk) — Protein sentezi","Geometri · 12. gün / 23 · 10–15 soru","Vakit kalırsa 1 branş denemesi"],"2027-03-24":["AYT Fizik (kamp günü 56–57, yaklaşık 131 dk) — Düzgün elektrik alan ve yüklü parçacık · Sığa, sığaçlar ve sorular","AYT Matematik (ders 123–125, yaklaşık 80 dk) — Türev ÖSYM ve beceri soruları","Önce konu soruları ve yanlışlar"],"2027-03-25":["AYT Kimya (ders 52–55, yaklaşık 124 dk) — Çözünürlük dengesi · Çözünürlük dengesi testi · Aktiflik ve redoks · Redoks denkleştirme","Geometri · 13. gün / 23 · 10–15 soru","Vakit kalırsa 1 branş denemesi"],"2027-03-26":["AYT Biyoloji (kamp günü 30–31, yaklaşık 106 dk) — Biyoteknoloji ve gen mühendisliği · Hücresel solunum özeti","AYT Matematik (ders 126–127, yaklaşık 83 dk) — Türev ÖSYM ve beceri soruları","Önce konu soruları ve yanlışlar"],"2027-03-27":["AYT Fizik (kamp günü 58–60, yaklaşık 164 dk) — Düz tel ve halka çevresinde manyetik alan · Bobinin manyetik alanı ve sorular · Manyetik kuvvet, tork ve yüklü parçacık","Geometri · 14. gün / 23 · 10–15 soru","Vakit kalırsa 1 branş denemesi"],"2027-03-28":["Bu dönemin yetişmeyen fen bloğu veya en çok yanlış çıkan konu","AYT Matematik (ders 128–132, yaklaşık 108 dk) — Ekstremum noktaları · Maksimum-minimum problemleri · Türev ve polinom grafikleri","Önce konu soruları ve yanlışlar"],"2027-03-29":["AYT Fizik (kamp günü 61–63, yaklaşık 146 dk) — Manyetik kuvvet soruları ve indüksiyon EMK · Manyetik akı, Faraday ve Lenz yasaları · Öz indüksiyon, Lorentz kuvveti ve girdap akımları","Geometri · 15. gün / 23 · 10–15 soru","Vakit kalırsa 1 branş denemesi"],"2027-03-30":["AYT Kimya (ders 56–59, yaklaşık 130 dk) — Aktiflik · Elektrotlar ve elektrokimyasal hücreler 1 · Elektrotlar ve elektrokimyasal hücreler 2 · Derişim pilleri","AYT Matematik (ders 133–135, yaklaşık 82 dk) — Türev ve polinom grafikleri · Türev ÖSYM ve beceri soruları","Önce konu soruları ve yanlışlar"],"2027-03-31":["AYT Biyoloji (kamp günü 32–33, yaklaşık 117 dk) — Glikoliz ve son ürün evresi · Krebs, ETS ve anaerobik solunum","Geometri · 16. gün / 23 · 10–15 soru","Vakit kalırsa 1 branş denemesi"],"2027-04-01":["AYT Fizik (kamp günü 64–66, yaklaşık 133 dk) — İndüksiyon soruları · Alternatif ve doğru akım · AC devrelerinde direnç, bobin ve sığaç","AYT Matematik (ders 136–137, yaklaşık 69 dk) — Türev ÖSYM ve beceri soruları","Önce konu soruları ve yanlışlar"],"2027-04-02":["AYT Kimya (ders 60–61, yaklaşık 98 dk) — Elektroliz · Kimya ve elektrik ÖSYM soruları","Geometri · 17. gün / 23 · 10–15 soru","Vakit kalırsa 1 branş denemesi"],"2027-04-03":["AYT Biyoloji (kamp günü 34, yaklaşık 85 dk) — Fotosentez evreleri","AYT Matematik (ders 138–142, yaklaşık 111 dk) — Diferansiyel kavramı · İntegral özellikleri · Değişken değiştirme · İntegral ÖSYM ve beceri soruları","Önce konu soruları ve yanlışlar"],"2027-04-04":["AYT Fizik (kamp günü 67–69, yaklaşık 120 dk) — Empedans, rezonans ve transformatörler · Alternatif akım ve transformatör soruları · Elektromanyetik dalgalar ve spektrum","Geometri · 18. gün / 23 · 10–15 soru","Vakit kalırsa 1 branş denemesi"],"2027-04-05":["AYT Kimya (ders 62, yaklaşık 101 dk) — Karbon kimyasına giriş","AYT Matematik (ders 143–145, yaklaşık 97 dk) — İntegral ÖSYM ve beceri soruları · Belirli integral","Önce konu soruları ve yanlışlar"],"2027-04-06":["AYT Biyoloji (kamp günü 35, yaklaşık 65 dk) — Fotosentez, kemosentez ve karşılaştırma soruları","Geometri · 19. gün / 23 · 10–15 soru","Vakit kalırsa 1 branş denemesi"],"2027-04-07":["AYT Fizik (kamp günü 70–72, yaklaşık 136 dk) — Siyah cisim ışıması ve Planck · Dalton, Thomson, Millikan ve Rutherford · Bohr atom modeli 1–2","AYT Matematik (ders 146–147, yaklaşık 57 dk) — Belirli integral","Önce konu soruları ve yanlışlar"],"2027-04-08":["AYT Fizik (kamp günü 73–76, yaklaşık 160 dk) — Bohr modeli ve modern atom teorisi · Atom modelleri soruları · Büyük Patlama ve temel parçacıklar · Higgs, antimadde ve temel kuvvetler","Geometri · 20. gün / 23 · 10–15 soru","Vakit kalırsa 1 branş denemesi"],"2027-04-09":["AYT Kimya (ders 63–64, yaklaşık 142 dk) — Alkanlar · Alkenler","AYT Matematik (ders 148–149, yaklaşık 49 dk) — Riemann toplamı · İntegralde alan","Önce konu soruları ve yanlışlar"],"2027-04-10":["AYT Biyoloji (kamp günü 36–37, yaklaşık 125 dk) — Bitkisel dokular · Bitki organları","Geometri · 21. gün / 23 · 10–15 soru","Vakit kalırsa 1 branş denemesi"],"2027-04-11":["AYT Fizik (kamp günü 77–80, yaklaşık 132 dk) — Kararsız çekirdek ve alfa-beta-gama ışıması · Fisyon, füzyon ve radyoaktivite soruları · Michelson–Morley ve göreli zaman · Göreli uzunluk, kütle-enerji ve görelilik soruları","AYT Matematik (ders 150–151, yaklaşık 65 dk) — İntegralde alan","Önce konu soruları ve yanlışlar"],"2027-04-12":["AYT Kimya (ders 65–66, yaklaşık 102 dk) — Alkinler · Alkoller ve eterler","Geometri · 22. gün / 23 · 10–15 soru","Vakit kalırsa 1 branş denemesi"],"2027-04-13":["AYT Biyoloji (kamp günü 38–39, yaklaşık 98 dk) — Bitkide taşıma · Bitkisel hormonlar","AYT Matematik (ders 152–155, yaklaşık 90 dk) — İntegralde alan · Belirli integral ÖSYM ve beceri soruları","Önce konu soruları ve yanlışlar"],"2027-04-14":["AYT Fizik (kamp günü 81–83, yaklaşık 128 dk) — Hertz, foton ve fotoelektrik denklemi · Fotoelektrik akımı, doyma ve kesme gerilimi · Fotoelektrik soruları ve Compton saçılması","Geometri · 23. gün / 23 · 10–15 soru","Vakit kalırsa 1 branş denemesi"],"2027-04-15":["AYT Kimya (ders 67–70, yaklaşık 117 dk) — Aldehit ve ketonlar · Karboksilik asitler ve esterler · Organik kimya testleri · Kampın son ÖSYM soruları","AYT Matematik (ders 156–158, yaklaşık 91 dk) — Belirli integral ÖSYM ve beceri soruları","Önce konu soruları ve yanlışlar"],"2027-04-16":["AYT Biyoloji (kamp günü 40–42, yaklaşık 131 dk) — Bitkide hareket · Bitkide üreme ve gelişme · Canlılar ve çevre","AYT Matematik (ders 159–160, yaklaşık 58 dk) — Belirli integral ÖSYM ve beceri soruları · Koşullu olasılık","Önce konu soruları ve yanlışlar"],"2027-04-17":["AYT Fizik (kamp günü 84–88, yaklaşık 125 dk) — De Broglie ve Compton soruları · Görüntüleme teknolojileri · Yarı iletkenler · Süper iletkenler · Nanoteknoloji ve lazer","AYT Matematik (ders 161–163, yaklaşık 77 dk) — Koşullu olasılık · Koşullu olasılık ÖSYM ve beceri soruları","Önce konu soruları ve yanlışlar"],"2027-04-18":["Bu dönemin yetişmeyen fen bloğu veya en çok yanlış çıkan konu","Biriken AYT dersi veya 15 yanlış soruyu yeniden çöz","Kalan konu yoksa 1 AYT genel denemesi"],"2027-04-19":["AYT Fizik · Kuvvet, hareket ve atışlar · 15–20 soru","Polinomlar, parabol ve denklemler · 15–25 soru","Erken biterse 1 branş denemesi"],"2027-04-20":["AYT Kimya · Modern atom ve gazlar · 15–20 soru","Polinomlar, parabol ve denklemler · 15–25 soru","Erken biterse 1 branş denemesi"],"2027-04-21":["AYT Biyoloji · Sinir, endokrin ve duyu · 15–20 soru","Polinomlar, parabol ve denklemler · 15–25 soru","Erken biterse 1 branş denemesi"],"2027-04-22":["TYT Fen · Basınç ve kaldırma · 10–12 soru","TYT Matematik · 15–20 karışık problem ve geometri sorusu","Gün hafifse 1 TYT genel denemesi"],"2027-04-23":["AYT Fizik · son yanlışlar ve Kuvvet, hareket ve atışlar · 15–20 soru","Polinomlar, parabol ve denklemler · 15–25 soru","Erken biterse 1 branş denemesi"],"2027-04-24":["AYT Kimya · son yanlışlar ve Modern atom ve gazlar · 15–20 soru","Polinomlar, parabol ve denklemler · 15–25 soru","Erken biterse 1 branş denemesi"],"2027-04-25":["AYT Biyoloji · son yanlışlar ve Sinir, endokrin ve duyu · 10–12 soru","AYT Matematik · haftanın 10 yanlışını yeniden çöz","Gün hafifse 1 AYT genel denemesi"],"2027-04-26":["AYT Fizik · Enerji, itme ve momentum · 15–20 soru","Eşitsizlikler ve fonksiyonlar · 15–25 soru","Erken biterse 1 branş denemesi"],"2027-04-27":["AYT Kimya · Çözeltiler ve çözünürlük · 15–20 soru","Eşitsizlikler ve fonksiyonlar · 15–25 soru","Erken biterse 1 branş denemesi"],"2027-04-28":["AYT Biyoloji · Destek-hareket ve sindirim · 15–20 soru","Eşitsizlikler ve fonksiyonlar · 15–25 soru","Erken biterse 1 branş denemesi"],"2027-04-29":["TYT Fen · Optik · 10–12 soru","TYT Matematik · 15–20 karışık problem ve geometri sorusu","Gün hafifse 1 TYT genel denemesi"],"2027-04-30":["AYT Fizik · son yanlışlar ve Enerji, itme ve momentum · 15–20 soru","Eşitsizlikler ve fonksiyonlar · 15–25 soru","Erken biterse 1 branş denemesi"],"2027-05-01":["AYT Kimya · son yanlışlar ve Çözeltiler ve çözünürlük · 15–20 soru","Eşitsizlikler ve fonksiyonlar · 15–25 soru","Erken biterse 1 branş denemesi"],"2027-05-02":["AYT Biyoloji · son yanlışlar ve Destek-hareket ve sindirim · 10–12 soru","AYT Matematik · haftanın 10 yanlışını yeniden çöz","Gün hafifse 1 AYT genel denemesi"],"2027-05-03":["AYT Fizik · Tork, denge ve basit makineler · 15–20 soru","Trigonometri · 15–25 soru","Erken biterse 1 branş denemesi"],"2027-05-04":["AYT Kimya · Enerji ve tepkime hızı · 15–20 soru","Trigonometri · 15–25 soru","Erken biterse 1 branş denemesi"],"2027-05-05":["AYT Biyoloji · Dolaşım ve bağışıklık · 15–20 soru","Trigonometri · 15–25 soru","Erken biterse 1 branş denemesi"],"2027-05-06":["TYT Fen · Dalgalar · 10–12 soru","TYT Matematik · 15–20 karışık problem ve geometri sorusu","Gün hafifse 1 TYT genel denemesi"],"2027-05-07":["AYT Fizik · son yanlışlar ve Tork, denge ve basit makineler · 15–20 soru","Trigonometri · 15–25 soru","Erken biterse 1 branş denemesi"],"2027-05-08":["AYT Kimya · son yanlışlar ve Enerji ve tepkime hızı · 15–20 soru","Trigonometri · 15–25 soru","Erken biterse 1 branş denemesi"],"2027-05-09":["AYT Biyoloji · son yanlışlar ve Dolaşım ve bağışıklık · 10–12 soru","AYT Matematik · haftanın 10 yanlışını yeniden çöz","Gün hafifse 1 AYT genel denemesi"],"2027-05-10":["AYT Fizik · Çembersel hareket ve kütle çekimi · 15–20 soru","Logaritma ve diziler · 15–25 soru","Erken biterse 1 branş denemesi"],"2027-05-11":["AYT Kimya · Kimyasal denge · 15–20 soru","Logaritma ve diziler · 15–25 soru","Erken biterse 1 branş denemesi"],"2027-05-12":["AYT Biyoloji · Solunum ve üriner sistem · 15–20 soru","Logaritma ve diziler · 15–25 soru","Erken biterse 1 branş denemesi"],"2027-05-13":["TYT Fen · Mol ve tepkime hesapları · 10–12 soru","TYT Matematik · 15–20 karışık problem ve geometri sorusu","Gün hafifse 1 TYT genel denemesi"],"2027-05-14":["AYT Fizik · son yanlışlar ve Çembersel hareket ve kütle çekimi · 15–20 soru","Logaritma ve diziler · 15–25 soru","Erken biterse 1 branş denemesi"],"2027-05-15":["AYT Kimya · son yanlışlar ve Kimyasal denge · 15–20 soru","Logaritma ve diziler · 15–25 soru","Erken biterse 1 branş denemesi"],"2027-05-16":["AYT Biyoloji · son yanlışlar ve Solunum ve üriner sistem · 10–12 soru","AYT Matematik · haftanın 10 yanlışını yeniden çöz","Gün hafifse 1 AYT genel denemesi"],"2027-05-17":["AYT Fizik · Basit harmonik hareket ve dalga mekaniği · 15–20 soru","Limit ve süreklilik · 15–25 soru","Erken biterse 1 branş denemesi"],"2027-05-18":["AYT Kimya · Asit-baz ve çözünürlük dengesi · 15–20 soru","Limit ve süreklilik · 15–25 soru","Erken biterse 1 branş denemesi"],"2027-05-19":["AYT Biyoloji · Üreme, gelişim ve ekoloji · 15–20 soru","Limit ve süreklilik · 15–25 soru","Erken biterse 1 branş denemesi"],"2027-05-20":["TYT Fen · Karışımlar, asit ve bazlar · 10–12 soru","TYT Matematik · 15–20 karışık problem ve geometri sorusu","Gün hafifse 1 TYT genel denemesi"],"2027-05-21":["AYT Fizik · son yanlışlar ve Basit harmonik hareket ve dalga mekaniği · 15–20 soru","Limit ve süreklilik · 15–25 soru","Erken biterse 1 branş denemesi"],"2027-05-22":["AYT Kimya · son yanlışlar ve Asit-baz ve çözünürlük dengesi · 15–20 soru","Limit ve süreklilik · 15–25 soru","Erken biterse 1 branş denemesi"],"2027-05-23":["AYT Biyoloji · son yanlışlar ve Üreme, gelişim ve ekoloji · 10–12 soru","AYT Matematik · haftanın 10 yanlışını yeniden çöz","Gün hafifse 1 AYT genel denemesi"],"2027-05-24":["AYT Fizik · Elektrik alan, potansiyel ve sığaçlar · 15–20 soru","Türev ve problemleri · 15–25 soru","Erken biterse 1 branş denemesi"],"2027-05-25":["AYT Kimya · Redoks, piller ve elektroliz · 15–20 soru","Türev ve problemleri · 15–25 soru","Erken biterse 1 branş denemesi"],"2027-05-26":["AYT Biyoloji · Replikasyon, protein sentezi ve biyoteknoloji · 15–20 soru","Türev ve problemleri · 15–25 soru","Erken biterse 1 branş denemesi"],"2027-05-27":["TYT Fen · Hücre, organeller ve sınıflandırma · 10–12 soru","TYT Matematik · 15–20 karışık problem ve geometri sorusu","Gün hafifse 1 TYT genel denemesi"],"2027-05-28":["AYT Fizik · son yanlışlar ve Elektrik alan, potansiyel ve sığaçlar · 15–20 soru","Türev ve problemleri · 15–25 soru","Erken biterse 1 branş denemesi"],"2027-05-29":["AYT Kimya · son yanlışlar ve Redoks, piller ve elektroliz · 15–20 soru","Türev ve problemleri · 15–25 soru","Erken biterse 1 branş denemesi"],"2027-05-30":["AYT Biyoloji · son yanlışlar ve Replikasyon, protein sentezi ve biyoteknoloji · 10–12 soru","AYT Matematik · haftanın 10 yanlışını yeniden çöz","Gün hafifse 1 AYT genel denemesi"],"2027-05-31":["AYT Fizik · Manyetizma, indüksiyon ve alternatif akım · 15–20 soru","İntegral ve alan · 15–25 soru","Erken biterse 1 branş denemesi"],"2027-06-01":["AYT Kimya · Organik kimya: karbon ve hidrokarbonlar · 15–20 soru","İntegral ve alan · 15–25 soru","Erken biterse 1 branş denemesi"],"2027-06-02":["AYT Biyoloji · Hücresel solunum, fotosentez ve kemosentez · 15–20 soru","İntegral ve alan · 15–25 soru","Erken biterse 1 branş denemesi"],"2027-06-03":["TYT Fen · Bölünmeler ve kalıtım · 10–12 soru","TYT Matematik · 15–20 karışık problem ve geometri sorusu","Gün hafifse 1 TYT genel denemesi"],"2027-06-04":["AYT Fizik · son yanlışlar ve Manyetizma, indüksiyon ve alternatif akım · 15–20 soru","İntegral ve alan · 15–25 soru","Erken biterse 1 branş denemesi"],"2027-06-05":["AYT Kimya · son yanlışlar ve Organik kimya: karbon ve hidrokarbonlar · 15–20 soru","İntegral ve alan · 15–25 soru","Erken biterse 1 branş denemesi"],"2027-06-06":["AYT Biyoloji · son yanlışlar ve Hücresel solunum, fotosentez ve kemosentez · 10–12 soru","AYT Matematik · haftanın 10 yanlışını yeniden çöz","Gün hafifse 1 AYT genel denemesi"],"2027-06-07":["AYT Fizik · Modern fizik, atom ve radyoaktivite · 15–20 soru","Olasılık, geometri ve karışık AYT soruları · 15–25 soru","Erken biterse 1 branş denemesi"],"2027-06-08":["AYT Kimya · Organik kimya: fonksiyonel gruplar · 15–20 soru","Olasılık, geometri ve karışık AYT soruları · 15–25 soru","Erken biterse 1 branş denemesi"],"2027-06-09":["AYT Biyoloji · Bitki biyolojisi · 15–20 soru","Olasılık, geometri ve karışık AYT soruları · 15–25 soru","Erken biterse 1 branş denemesi"],"2027-06-10":["TYT Fen · Son TYT fen denemesi yanlışları · 10–12 soru","TYT Matematik · 15–20 karışık problem ve geometri sorusu","Gün hafifse 1 TYT genel denemesi"],"2027-06-11":["AYT Fizik · son yanlışlar ve Modern fizik, atom ve radyoaktivite · 15–20 soru","Olasılık, geometri ve karışık AYT soruları · 15–25 soru","Erken biterse 1 branş denemesi"],"2027-06-12":["AYT Kimya · son yanlışlar ve Organik kimya: fonksiyonel gruplar · 15–20 soru","Olasılık, geometri ve karışık AYT soruları · 15–25 soru","Erken biterse 1 branş denemesi"],"2027-06-13":["AYT Biyoloji · son yanlışlar ve Bitki biyolojisi · 10–12 soru","AYT Matematik · haftanın 10 yanlışını yeniden çöz","Gün hafifse 1 AYT genel denemesi"],"2027-06-14":["AYT Fizik · Kavram ve formül kartları · 15–20 soru","İşaret, işlem ve şekil hataları · 15–25 soru","Erken biterse 1 branş denemesi"],"2027-06-15":["AYT Kimya · Sık karıştırılan tepkime türleri · 15–20 soru","İşaret, işlem ve şekil hataları · 15–25 soru","Erken biterse 1 branş denemesi"],"2027-06-16":["AYT Biyoloji · Son denemelerde çıkan kavram yanılgıları · 15–20 soru","İşaret, işlem ve şekil hataları · 15–25 soru","Erken biterse 1 branş denemesi"],"2027-06-17":["TYT Fen · TYT’de en çok karışan fen kavramları · 10–12 soru","TYT Matematik · 15–20 karışık problem ve geometri sorusu","Gün hafifse 1 TYT genel denemesi"],"2027-06-18":["Kısa fen kavram ve formül tekrarı","Kısa formül ve işlem hatası tekrarı","Hafif tekrar"]};
   const STUDY_PROGRAM_KEYS = Object.keys(STUDY_PROGRAM).sort();
+  window.YKS_STUDY_PROGRAM = STUDY_PROGRAM;
   const STUDY_PROGRAM_PARAGRAPH = 'Paragraf · 20 soru';
   function programDayNumber(dateKey) { return STUDY_PROGRAM_KEYS.indexOf(dateKey) + 1; }
   function programSlots(dateKey) {
@@ -8412,6 +8596,220 @@ import { getFirestore, doc, setDoc, getDocFromServer, onSnapshot, serverTimestam
 
   updateTimes();
   init();
+})();
+</script>
+
+<script>
+/* v32 — watched tarzı ana sayfa: vitrin, araç şeridi, afiş sıraları */
+(function () {
+  const $ = id => document.getElementById(id);
+  const PROGRAM = window.YKS_STUDY_PROGRAM || {};
+  const KEYS = Object.keys(PROGRAM).sort();
+  const pad = n => String(n).padStart(2, '0');
+  const keyOf = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+  const dateOf = k => { const [y, m, d] = k.split('-').map(Number); return new Date(y, m - 1, d, 12); };
+  const fmt = (k, o) => new Intl.DateTimeFormat('tr-TR', o).format(dateOf(k));
+
+  const THEMES = {
+    'türkçe':   { bg: ['#7a1f2b', '#e0533d'], glyph: 'Aa' },
+    'paragraf': { bg: ['#7a1f2b', '#e0533d'], glyph: 'Aa' },
+    'tyt-mat':  { bg: ['#1d2a6b', '#4b6cf0'], glyph: 'π' },
+    'sosyal':   { bg: ['#5a3412', '#d08a2e'], glyph: '1923' },
+    'fen':      { bg: ['#0e4a46', '#2bb39a'], glyph: 'H₂O' },
+    'ayt-mat':  { bg: ['#3a1a6e', '#8b5cf6'], glyph: '∫' },
+    'fizik':    { bg: ['#0c3a5c', '#2a9df4'], glyph: 'F=ma' },
+    'kimya':    { bg: ['#5c1248', '#e0479e'], glyph: 'pH' },
+    'biyoloji': { bg: ['#1f4a14', '#5fbf3a'], glyph: 'DNA' },
+    'geometri': { bg: ['#1d2a6b', '#4b6cf0'], glyph: '△' },
+    'tekrar':   { bg: ['#2a2a30', '#6b6b78'], glyph: '↺' }
+  };
+  const posterBg = t => `radial-gradient(120% 80% at 80% 0%, ${t.bg[1]} 0%, transparent 60%), linear-gradient(160deg, ${t.bg[0]} 0%, #121214 95%)`;
+  const heroBg = t => `radial-gradient(70% 80% at 78% 30%, ${t.bg[1]}cc 0%, transparent 65%), radial-gradient(60% 70% at 30% 10%, ${t.bg[0]} 0%, transparent 70%), #0a0a0a`;
+
+  function themeForLine(line) {
+    const l = line.toLocaleLowerCase('tr');
+    if (l.includes('fizik')) return THEMES.fizik;
+    if (l.includes('kimya')) return THEMES.kimya;
+    if (l.includes('biyoloji')) return THEMES.biyoloji;
+    if (l.includes('geometri')) return THEMES.geometri;
+    if (l.startsWith('ayt matematik') || l.includes('türev') || l.includes('integral') || l.includes('limit') || l.includes('trigonometri') || l.includes('logaritma')) return THEMES['ayt-mat'];
+    if (l.includes('tyt fen')) return THEMES.fen;
+    if (l.includes('matematik') || l.includes('problem')) return THEMES['tyt-mat'];
+    return THEMES.tekrar;
+  }
+
+  // "TYT Kimya (ders 14–16, yaklaşık 115 dk) — konular" → başlık, ayrıntı, konular
+  function parseLine(line) {
+    let m = line.match(/^((?:TYT|AYT) [^(·—]+?) \(([^)]+)\) — (.+)$/);
+    if (m) return { title: m[1], detail: m[2].replace('yaklaşık ', '~'), body: m[3] };
+    m = line.match(/^((?:TYT|AYT) [A-Za-zÇĞİÖŞÜçğıöşü]+) · (.+)$/);
+    if (m) return { title: m[1], detail: '', body: m[2] };
+    m = line.match(/^(Geometri) · (.+)$/);
+    if (m) return { title: m[1], detail: '', body: m[2] };
+    return { title: 'Tekrar günü', detail: '', body: line };
+  }
+
+  function todayKey() { return keyOf(new Date()); }
+  function upcomingKeys(n) {
+    const t = todayKey();
+    const from = KEYS.findIndex(k => k >= t);
+    return from < 0 ? [] : KEYS.slice(from, from + n);
+  }
+  function relLabel(k) {
+    const diff = Math.round((dateOf(k) - dateOf(todayKey())) / 86400000);
+    return diff === 0 ? 'BUGÜN' : diff === 1 ? 'YARIN' : '';
+  }
+
+  // Takvimi belirli günde aç: takvim son seçilen günü bu anahtardan okur.
+  function openCalendarAt(k) {
+    try { if (k) localStorage.setItem('yks-calendar-last-selected-v16', k); } catch {}
+    $('calendarCard')?.click();
+  }
+  const ACTIONS = {
+    home: () => window.scrollTo({ top: 0, behavior: 'smooth' }),
+    calendar: () => openCalendarAt(null),
+    practice: () => $('practiceCard')?.click(),
+    timer: () => $('timerCard')?.click(),
+    notes: () => $('notesLauncher')?.click(),
+    countdown: () => openCalendarAt(null),
+    tyt: () => $('wRowTyt')?.scrollIntoView({ behavior: 'smooth', block: 'center' }),
+    ayt: () => $('wRowAyt')?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+  };
+  document.querySelectorAll('[data-nav]').forEach(b => b.addEventListener('click', () => ACTIONS[b.dataset.nav]?.()));
+
+  /* ── Vitrin ── */
+  const slides = upcomingKeys(6);
+  let slide = 0, paused = false, timer = null;
+  function renderHero() {
+    const k = slides[slide];
+    if (!k) {
+      $('wHeroTitle').textContent = 'YKS 2027';
+      $('wHeroDesc').textContent = 'Program tamamlandı. Başarılar!';
+      return;
+    }
+    const day = PROGRAM[k];
+    const main = parseLine(day[0]);
+    const second = parseLine(day[1]);
+    const t = themeForLine(day[0]);
+    $('wHeroBg').style.setProperty('--hero-bg', heroBg(t));
+    $('wHeroGlyph').textContent = t.glyph;
+    const rel = relLabel(k);
+    $('wHeroKicker').textContent = rel === 'BUGÜN' ? 'Bugünün programı' : rel === 'YARIN' ? 'Yarının programı' : 'Sıradaki gün';
+    $('wHeroTitle').textContent = main.title;
+    const meta = [
+      `<span>${KEYS.indexOf(k) + 1}. gün / ${KEYS.length}</span>`,
+      `<span class="w-dot"></span><span>${fmt(k, { day: 'numeric', month: 'long', weekday: 'long' })}</span>`
+    ];
+    if (main.detail) meta.push(`<span class="w-dot"></span><span>${main.detail}</span>`);
+    if (rel) meta.push(`<span class="w-badge">${rel}</span>`);
+    $('wHeroMeta').innerHTML = meta.join('');
+    const desc = $('wHeroDesc');
+    desc.textContent = `Önce 20 paragraf. ${main.body}`;
+    const sm = document.createElement('small');
+    sm.textContent = `Sonra: ${second.title !== 'Tekrar günü' ? second.title + ' · ' : ''}${second.body} — ${day[2]}`;
+    desc.appendChild(sm);
+    $('wHeroCalendar').onclick = () => openCalendarAt(k);
+    document.querySelectorAll('#wHeroDots .w-dash').forEach((d, i) => d.classList.toggle('is-active', i === slide));
+  }
+  function schedule() {
+    clearInterval(timer);
+    if (!paused && slides.length > 1) timer = setInterval(() => { slide = (slide + 1) % slides.length; renderHero(); }, 8000);
+  }
+  if (slides.length > 1) {
+    const dots = $('wHeroDots');
+    const pause = document.createElement('button');
+    pause.className = 'w-pause'; pause.type = 'button'; pause.textContent = '❚❚'; pause.setAttribute('aria-label', 'Vitrini durdur');
+    pause.onclick = () => { paused = !paused; pause.textContent = paused ? '▶' : '❚❚'; schedule(); };
+    dots.appendChild(pause);
+    slides.forEach((k, i) => {
+      const d = document.createElement('button');
+      d.className = 'w-dash'; d.type = 'button'; d.setAttribute('aria-label', fmt(k, { day: 'numeric', month: 'long' }));
+      d.onclick = () => { slide = i; renderHero(); schedule(); };
+      dots.appendChild(d);
+    });
+  }
+  $('wHeroStart').onclick = () => $('timerCard')?.click();
+  $('wHeroNotes').onclick = () => $('notesLauncher')?.click();
+  renderHero(); schedule();
+
+  /* ── Önümüzdeki günler ── */
+  const dayKeys = upcomingKeys(14);
+  const daysTrack = $('wDaysTrack');
+  if (!dayKeys.length) $('wRowDays').hidden = true;
+  dayKeys.forEach(k => {
+    const day = PROGRAM[k];
+    const p = parseLine(day[0]);
+    const t = themeForLine(day[0]);
+    const card = document.createElement('button');
+    card.type = 'button'; card.className = 'w-daycard';
+    card.style.setProperty('--poster', posterBg(t));
+    const rel = relLabel(k);
+    card.innerHTML = `<div class="w-poster-glyph" aria-hidden="true"></div><small></small><strong></strong><span></span>`;
+    card.querySelector('.w-poster-glyph').textContent = t.glyph;
+    card.querySelector('small').textContent = `${KEYS.indexOf(k) + 1}. gün · ${fmt(k, { day: 'numeric', month: 'short', weekday: 'short' })}${rel ? ' · ' + rel.toLocaleLowerCase('tr') : ''}`;
+    card.querySelector('strong').textContent = p.title;
+    card.querySelector('span').textContent = p.body;
+    card.onclick = () => openCalendarAt(k);
+    daysTrack.appendChild(card);
+  });
+
+  /* ── Ders afişleri: eski ders kartlarından canlı okunur ── */
+  const SUBJECT_THEME = {
+    'tyt-turkce': THEMES['türkçe'], 'tyt-matematik': THEMES['tyt-mat'], 'tyt-sosyal': THEMES.sosyal, 'tyt-fen': THEMES.fen,
+    'ayt-matematik': THEMES['ayt-mat'], 'ayt-fizik': THEMES.fizik, 'ayt-kimya': THEMES.kimya, 'ayt-biyoloji': THEMES.biyoloji
+  };
+  function buildPosters(sourceId, trackId, exam) {
+    const track = $(trackId);
+    const frag = document.createDocumentFragment();
+    document.querySelectorAll(`#${sourceId} a.subject`).forEach(a => {
+      const id = a.dataset.group || a.dataset.subject;
+      const t = SUBJECT_THEME[id] || THEMES.tekrar;
+      const pct = a.querySelector('.subject-progress')?.textContent.trim() || '%0';
+      const card = document.createElement('a');
+      card.className = 'w-poster'; card.href = a.getAttribute('href');
+      card.setAttribute('aria-label', a.getAttribute('aria-label') || '');
+      card.style.setProperty('--poster', posterBg(t));
+      card.innerHTML = `<div class="w-poster-glyph" aria-hidden="true"></div><span class="w-poster-pct"></span><span class="w-poster-exam">${exam}</span><span class="w-poster-title"></span><span class="w-poster-meta"></span><span class="w-poster-bar"><i></i></span>`;
+      card.querySelector('.w-poster-glyph').textContent = t.glyph;
+      card.querySelector('.w-poster-pct').textContent = pct;
+      card.querySelector('.w-poster-title').textContent = a.querySelector('.subject-title')?.textContent.trim() || '';
+      card.querySelector('.w-poster-meta').textContent = a.querySelector('.subject-meta')?.textContent.trim() || '';
+      card.querySelector('.w-poster-bar i').style.width = (parseInt(pct.replace(/\D/g, ''), 10) || 0) + '%';
+      frag.appendChild(card);
+    });
+    track.replaceChildren(frag);
+  }
+  function refreshSubjects() {
+    buildPosters('tytSubjects', 'wTytTrack', 'TYT');
+    buildPosters('aytSubjects', 'wAytTrack', 'AYT');
+    $('wTytPct').textContent = `Genel ilerleme ${$('tytOverall')?.textContent || ''}`;
+    $('wAytPct').textContent = `Genel ilerleme ${$('aytOverall')?.textContent || ''}`;
+  }
+  refreshSubjects();
+  const grid = document.querySelector('.exam-grid');
+  let pending = false;
+  if (grid) new MutationObserver(() => {
+    if (pending) return; pending = true;
+    requestAnimationFrame(() => { pending = false; refreshSubjects(); });
+  }).observe(grid, { subtree: true, childList: true, characterData: true });
+
+  /* ── Oklar ── */
+  document.querySelectorAll('.w-scroller').forEach(s => {
+    const track = s.querySelector('.w-track');
+    s.querySelector('.prev').onclick = () => track.scrollBy({ left: -track.clientWidth * 0.8 });
+    s.querySelector('.next').onclick = () => track.scrollBy({ left: track.clientWidth * 0.8 });
+  });
+
+  /* ── Canlı sayılar: sayaç ve geri sayım ── */
+  function tick() {
+    const days = $('days')?.textContent || '—';
+    $('wTileDays').textContent = days;
+    $('wNavCount').textContent = `${days} gün`;
+    $('wTileTimer').textContent = $('timerPreview')?.textContent || '00:00:00';
+    const stat = $('calendarCardStat')?.textContent;
+    if (stat) $('wTileCalendar').textContent = stat;
+  }
+  tick(); setInterval(tick, 1000);
 })();
 </script>
 
