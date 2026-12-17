@@ -4343,6 +4343,171 @@
       .w-btn-group button { padding: 0 11px; font-size: 13.5px; }
       .w-hero-title { font-size: 46px; }
     }
+
+    /* ════ v33 — 2K ekranı tam kullan + takvim/deneme/konu/kronometre renkli tarz ════ */
+    :root { --gutter: clamp(16px, 4vw, 120px); }
+
+    /* Ana sayfa: tam genişlik, ekrana göre büyüyen ölçüler */
+    .w-container, .w-hero-inner, .footer-note { width: calc(100% - 2 * var(--gutter)); max-width: none; }
+    .w-hero { min-height: min(88vh, 1180px); }
+    .w-hero-copy { max-width: clamp(560px, 38vw, 980px); }
+    .w-hero-title { font-size: clamp(44px, 5.6vw, 160px); }
+    .w-hero-kicker, .w-hero-meta { font-size: clamp(14px, .78vw, 19px); }
+    .w-hero-desc { font-size: clamp(16px, .9vw, 22px); }
+    .w-hero-desc small { font-size: clamp(14px, .76vw, 18px); }
+    .w-hero-glyph { font-size: clamp(180px, 32vw, 820px); }
+    .w-row { margin-top: clamp(44px, 2.8vw, 72px); }
+    .w-row-head h2 { font-size: clamp(20px, 1.15vw, 30px); }
+    .w-row-head span { font-size: clamp(13.5px, .7vw, 17px); }
+    .w-track { gap: clamp(12px, .8vw, 20px); }
+    .w-poster { width: clamp(176px, 11.4vw, 320px); }
+    .w-poster-glyph { font-size: clamp(56px, 3.8vw, 110px); }
+    .w-poster-title { font-size: clamp(20px, 1.25vw, 32px); }
+    .w-poster-meta, .w-poster-pct { font-size: clamp(12px, .62vw, 15px); }
+    .w-daycard { width: clamp(280px, 19.5vw, 540px); }
+    .w-daycard .w-poster-glyph { font-size: clamp(54px, 3.4vw, 100px); }
+    .w-daycard strong { font-size: clamp(18px, 1.05vw, 27px); }
+    .w-daycard small, .w-daycard span { font-size: clamp(12px, .65vw, 16px); }
+    .w-tile { height: clamp(84px, 5.4vw, 140px); }
+    .w-tile strong { font-size: clamp(22px, 1.45vw, 38px); }
+    .w-tile span { font-size: clamp(12.5px, .66vw, 16px); }
+    @media (min-width: 1800px) {
+      .w-nav { top: 22px; padding: 6px; }
+      .w-nav button { padding: 11px 22px; font-size: 16px; }
+      .w-btn-primary, .w-btn-group { height: 54px; }
+      .w-btn-primary { padding: 0 28px; font-size: 17px; }
+      .w-btn-group button { height: 44px; font-size: 16px; padding: 0 18px; }
+      .notes-launcher { top: 24px !important; right: 24px !important; }
+    }
+
+    /* Ortak: büyük, soluk ders işareti */
+    .w-cal-glyph, .w-practice-glyph, .w-topic-glyph {
+      position: absolute; z-index: -1; top: 2%; right: 2%; pointer-events: none; user-select: none;
+      font-weight: 800; line-height: .85; letter-spacing: -0.06em; white-space: nowrap; color: rgba(255,255,255,.07);
+    }
+
+    /* ── Takvim: tam ekran, üstte dersin renginde vitrin ── */
+    .calendar-overlay { padding: 0 !important; background: #0a0a0a !important; }
+    .calendar-panel {
+      position: relative; isolation: isolate; overflow: hidden;
+      width: 100% !important; max-width: none !important; min-height: 100vh !important;
+      border: 0 !important; border-radius: 0 !important; background: #0a0a0a !important;
+      padding: 0 var(--gutter) 64px;
+    }
+    .calendar-panel::before {
+      content: ""; position: absolute; z-index: -2; inset: 0 0 auto 0; height: min(92vh, 1100px);
+      background: var(--cal-bg, #0a0a0a); transition: background 500ms ease;
+      -webkit-mask-image: linear-gradient(to bottom, #000 35%, transparent);
+      mask-image: linear-gradient(to bottom, #000 35%, transparent);
+    }
+    .w-cal-glyph { font-size: clamp(200px, 30vw, 760px); }
+    .calendar-header { padding: clamp(84px, 9vh, 150px) 0 clamp(20px, 2vw, 40px) !important; border: 0 !important; background: none !important; align-items: flex-end; }
+    .calendar-header h2 { font-size: clamp(56px, 6vw, 170px) !important; font-weight: 800 !important; line-height: .95; letter-spacing: -0.045em; margin: 4px 0 12px; }
+    .calendar-header p { max-width: 62ch; color: rgba(255,255,255,.82) !important; font-size: clamp(15px, .85vw, 20px) !important; }
+    .calendar-summary span {
+      border: 1px solid rgba(255,255,255,.16) !important; border-radius: 16px !important;
+      background: rgba(255,255,255,.08) !important; backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+    }
+    .calendar-summary strong { font-size: clamp(22px, 1.4vw, 36px) !important; }
+    .calendar-toolbar, .calendar-date-strip, .calendar-day-view { padding-left: 0 !important; padding-right: 0 !important; border: 0 !important; background: none !important; }
+    .calendar-close {
+      position: fixed !important; top: 20px !important; right: 20px !important; z-index: 5;
+      border: 1px solid rgba(255,255,255,.16) !important; background: rgba(18,18,22,.72) !important;
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+    }
+    .calendar-jump { color: #fff; }
+    .date-chip {
+      position: relative; overflow: hidden; min-width: clamp(76px, 4.6vw, 124px) !important;
+      border: 1px solid rgba(255,255,255,.1) !important; border-radius: 12px !important;
+      background: linear-gradient(to top, color-mix(in srgb, var(--chip, transparent) 34%, transparent), rgba(255,255,255,.05) 70%) !important;
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    }
+    .date-chip::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--chip, transparent); }
+    .date-chip-day { font-size: clamp(22px, 1.3vw, 34px) !important; }
+    .date-chip.is-selected::after { background: #111; }
+    .date-chip.is-today:not(.is-selected) { border-color: rgba(255,255,255,.55) !important; }
+    .date-chip.is-day-done:not(.is-selected) { border-color: rgba(109,219,150,.7) !important; }
+    .date-chip.is-day-missed:not(.is-selected) { border-color: rgba(255,121,121,.7) !important; }
+    .calendar-day-heading h3 { font-size: clamp(34px, 2.8vw, 76px) !important; font-weight: 800 !important; letter-spacing: -0.04em; }
+    .calendar-day-weekday { font-size: clamp(14px, .8vw, 19px) !important; color: rgba(255,255,255,.75) !important; }
+    .calendar-day-distance, .calendar-day-result { border-radius: 9999px !important; background: rgba(255,255,255,.08) !important; border-color: rgba(255,255,255,.16) !important; }
+    .calendar-program {
+      border: 1px solid rgba(255,255,255,.14) !important; border-left: 4px solid var(--cal-accent, #fff) !important;
+      background: rgba(255,255,255,.06) !important; backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+      border-radius: 14px !important; padding: clamp(14px, 1vw, 24px) clamp(16px, 1.2vw, 28px) !important;
+    }
+    .calendar-program-badge { color: #fff !important; font-size: clamp(13px, .72vw, 17px) !important; }
+    .calendar-program-extra { font-size: clamp(14px, .85vw, 20px) !important; }
+    .calendar-program-rules, .calendar-helper { font-size: clamp(12px, .66vw, 15px) !important; }
+    .calendar-slots { grid-template-columns: repeat(auto-fill, minmax(min(100%, 460px), 1fr)) !important; gap: clamp(12px, .9vw, 22px) !important; }
+    .plan-slot {
+      position: relative; overflow: hidden;
+      border: 1px solid rgba(255,255,255,.12) !important; border-radius: 14px !important;
+      background: linear-gradient(160deg, color-mix(in srgb, var(--slot, #8a8a96) 30%, transparent) 0%, rgba(255,255,255,.035) 60%) !important;
+      backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+    }
+    .plan-slot::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 3px; background: var(--slot, rgba(255,255,255,.25)); }
+    .plan-slot.is-done { border-color: rgba(109,219,150,.6) !important; }
+    .plan-slot.is-missed { border-color: rgba(255,121,121,.6) !important; }
+    .plan-slot-number span { background: var(--slot, rgba(255,255,255,.12)) !important; color: #fff !important; border: 0 !important; }
+    .plan-note-input {
+      border: 1px solid rgba(255,255,255,.1) !important; border-radius: 12px !important; background: rgba(0,0,0,.28) !important;
+      font-size: clamp(14px, .78vw, 18px) !important; line-height: 1.5;
+    }
+    .plan-time-input { border-radius: 9999px !important; background: rgba(0,0,0,.28) !important; }
+    .calendar-add-slot { border: 1px dashed rgba(255,255,255,.3) !important; color: #fff !important; background: rgba(255,255,255,.04) !important; }
+
+    /* ── Deneme ── */
+    .practice-overlay { background: #0a0a0a !important; }
+    .practice-panel { position: relative; isolation: isolate; background: #0a0a0a !important; }
+    .practice-panel::before {
+      content: ""; position: absolute; z-index: -2; inset: 0 0 auto 0; height: 70vh;
+      background: var(--practice-bg, #0a0a0a); transition: background 500ms ease;
+      -webkit-mask-image: linear-gradient(to bottom, #000 30%, transparent); mask-image: linear-gradient(to bottom, #000 30%, transparent);
+    }
+    .w-practice-glyph { font-size: clamp(180px, 24vw, 600px); }
+    .practice-header, .practice-month-bar, .practice-layout, .practice-sidebar, .practice-workspace { background: transparent !important; }
+    #practiceTitle { font-size: clamp(44px, 4.6vw, 130px) !important; font-weight: 800 !important; letter-spacing: -0.045em; }
+    #practiceSubjectTitle { font-size: clamp(30px, 2.4vw, 64px) !important; font-weight: 800 !important; letter-spacing: -0.035em; }
+    .practice-header { padding-left: var(--gutter) !important; padding-right: var(--gutter) !important; }
+    .practice-sidebar { border-color: rgba(255,255,255,.08) !important; }
+    .practice-sidebar button, .practice-subject-list > * { border-radius: 12px !important; }
+    .practice-sidebar .is-active, .practice-subject-list .is-active { border-color: var(--practice-accent, #fff) !important; background: color-mix(in srgb, var(--practice-accent, #fff) 22%, transparent) !important; }
+    .practice-summary-item, .practice-header > div > span {
+      border-color: rgba(255,255,255,.14) !important; background: rgba(255,255,255,.07) !important;
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    }
+
+    /* ── Konu panelleri: geniş ekranda büyür, üstü dersin renginde ── */
+    .topic-overlay { background: rgba(6,6,8,.78) !important; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+    .topic-panel { position: relative; isolation: isolate; overflow: hidden; width: min(1500px, calc(100% - 2 * var(--gutter))) !important; background: #101013 !important; }
+    .topic-panel::before {
+      content: ""; position: absolute; z-index: -2; inset: 0 0 auto 0; height: 360px; background: var(--tp-bg, transparent);
+      -webkit-mask-image: linear-gradient(to bottom, #000 30%, transparent); mask-image: linear-gradient(to bottom, #000 30%, transparent);
+    }
+    .w-topic-glyph { font-size: clamp(140px, 14vw, 340px); }
+    .topic-panel h2 { font-size: clamp(40px, 3.6vw, 96px) !important; font-weight: 800 !important; letter-spacing: -0.045em; }
+
+    /* ── Kronometre ── */
+    .focus-overlay { background: var(--focus-bg, #0a0a0a) !important; }
+    .focus-overlay::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, #0a0a0a 10%, rgba(10,10,10,.4)); pointer-events: none; }
+    .focus-overlay { isolation: isolate; }
+    .focus-workspace { width: calc(100% - 2 * var(--gutter)) !important; max-width: none !important; }
+    .focus-history { background: rgba(255,255,255,.05) !important; backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-color: rgba(255,255,255,.12) !important; }
+    .focus-time { font-size: clamp(64px, 9vw, 260px) !important; font-weight: 700 !important; letter-spacing: -0.04em; }
+    .control-button.primary { background: #f5f5f5 !important; color: #111 !important; border-color: transparent !important; }
+    .control-button { border-radius: 9999px !important; }
+
+    @media (max-width: 760px) {
+      .calendar-panel { padding: 0 16px 96px; }
+      .calendar-header { padding-top: 64px !important; }
+      .calendar-close { top: 12px !important; right: 12px !important; }
+    }
+    .calendar-close { right: 160px !important; }
+    @media (min-width: 1800px) { .calendar-close { top: 26px !important; right: 172px !important; } }
+    @media (max-width: 720px) { .calendar-close { right: 132px !important; top: 10px !important; } }
+    .focus-time { white-space: nowrap; font-size: clamp(56px, 7.4vw, 210px) !important; }
+    .focus-milliseconds { display: inline !important; font-size: .32em !important; }
 </style>
 </head>
 <body>
@@ -8730,6 +8895,7 @@ import { getFirestore, doc, setDoc, getDocFromServer, onSnapshot, serverTimestam
   }
   $('wHeroStart').onclick = () => $('timerCard')?.click();
   $('wHeroNotes').onclick = () => $('notesLauncher')?.click();
+  window.YKSTheme = { THEMES, themeForLine, posterBg, heroBg, PROGRAM };
   renderHero(); schedule();
 
   /* ── Önümüzdeki günler ── */
@@ -8810,6 +8976,120 @@ import { getFirestore, doc, setDoc, getDocFromServer, onSnapshot, serverTimestam
     if (stat) $('wTileCalendar').textContent = stat;
   }
   tick(); setInterval(tick, 1000);
+})();
+</script>
+
+<script>
+/* v33 — Takvim, deneme, konu ve kronometre sayfalarını ders renkleriyle boyar */
+(function () {
+  const T = window.YKSTheme;
+  if (!T) return;
+  const { THEMES, themeForLine, heroBg, PROGRAM } = T;
+  const $ = id => document.getElementById(id);
+  const accent = t => t.bg[1];
+
+  function addGlyph(host, cls) {
+    let g = host.querySelector(':scope > .' + cls);
+    if (!g) { g = document.createElement('div'); g.className = cls; g.setAttribute('aria-hidden', 'true'); host.prepend(g); }
+    return g;
+  }
+
+  /* ── Takvim ── */
+  const calPanel = document.querySelector('.calendar-panel');
+  const strip = $('calendarDateStrip');
+  const slotsBox = $('calendarSlots');
+  function paintCalendar() {
+    if (!calPanel) return;
+    const sel = strip.querySelector('.date-chip.is-selected')?.dataset.date;
+    const day = sel && PROGRAM[sel];
+    const t = day ? themeForLine(day[0]) : THEMES.tekrar;
+    calPanel.style.setProperty('--cal-bg', heroBg(t));
+    calPanel.style.setProperty('--cal-accent', accent(t));
+    addGlyph(calPanel, 'w-cal-glyph').textContent = t.glyph;
+    strip.querySelectorAll('.date-chip').forEach(chip => {
+      const d = PROGRAM[chip.dataset.date];
+      if (d) chip.style.setProperty('--chip', accent(themeForLine(d[0])));
+      else chip.style.removeProperty('--chip');
+    });
+    paintSlots();
+  }
+  function paintSlots() {
+    slotsBox.querySelectorAll('.plan-slot').forEach(card => {
+      const text = card.querySelector('.plan-note-input')?.value.trim() || '';
+      const l = text.toLocaleLowerCase('tr');
+      let t = null;
+      if (l.startsWith('paragraf') || l.includes('türkçe') || l.includes('dil bilgisi')) t = THEMES['türkçe'];
+      else if (text) t = themeForLine(text);
+      if (t && t !== THEMES.tekrar) card.style.setProperty('--slot', accent(t));
+      else card.style.removeProperty('--slot');
+    });
+  }
+  if (strip && slotsBox) {
+    let q = false;
+    const queue = () => { if (q) return; q = true; requestAnimationFrame(() => { q = false; paintCalendar(); }); };
+    new MutationObserver(queue).observe(strip, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
+    new MutationObserver(queue).observe(slotsBox, { childList: true });
+    slotsBox.addEventListener('input', e => { if (e.target.matches('.plan-note-input')) paintSlots(); });
+  }
+
+  /* ── Deneme ── */
+  const practicePanel = document.querySelector('.practice-panel');
+  function practiceTheme() {
+    const name = ($('practiceSubjectTitle')?.textContent || '').toLocaleLowerCase('tr');
+    const exam = ($('practiceExamLabel')?.textContent || '').toLocaleLowerCase('tr');
+    if (/türkçe|paragraf|dil/.test(name)) return THEMES['türkçe'];
+    if (/geometri/.test(name)) return THEMES.geometri;
+    if (/matematik/.test(name)) return exam.includes('ayt') ? THEMES['ayt-mat'] : THEMES['tyt-mat'];
+    if (/fizik/.test(name)) return THEMES.fizik;
+    if (/kimya/.test(name)) return THEMES.kimya;
+    if (/biyoloji/.test(name)) return THEMES.biyoloji;
+    if (/fen/.test(name)) return THEMES.fen;
+    if (/tarih|coğrafya|felsefe|din|sosyal/.test(name)) return THEMES.sosyal;
+    return { bg: ['#2b1d5c', '#7c5cff'], glyph: 'Σ' };
+  }
+  function paintPractice() {
+    if (!practicePanel) return;
+    const t = practiceTheme();
+    practicePanel.style.setProperty('--practice-bg', heroBg(t));
+    practicePanel.style.setProperty('--practice-accent', accent(t));
+    addGlyph(practicePanel, 'w-practice-glyph').textContent = t.glyph;
+  }
+  const ps = $('practiceSubjectTitle');
+  if (ps) new MutationObserver(paintPractice).observe(ps, { childList: true, characterData: true, subtree: true });
+  paintPractice();
+
+  /* ── Konu panelleri ── */
+  function topicTheme(id) {
+    if (/turkce|paragraf|dilbilgisi/.test(id)) return THEMES['türkçe'];
+    if (/geometri/.test(id)) return THEMES.geometri;
+    if (/ayt-matematik/.test(id)) return THEMES['ayt-mat'];
+    if (/matematik/.test(id)) return THEMES['tyt-mat'];
+    if (/fizik/.test(id)) return THEMES.fizik;
+    if (/kimya/.test(id)) return THEMES.kimya;
+    if (/biyoloji/.test(id)) return THEMES.biyoloji;
+    if (/tyt-fen/.test(id)) return THEMES.fen;
+    if (/tarih|cografya|felsefe|din|sosyal/.test(id)) return THEMES.sosyal;
+    return THEMES.tekrar;
+  }
+  document.querySelectorAll('.topic-overlay[id]').forEach(ov => {
+    const panel = ov.querySelector('.topic-panel');
+    if (!panel) return;
+    const t = topicTheme(ov.id);
+    panel.style.setProperty('--tp-bg', heroBg(t));
+    panel.style.setProperty('--tp-accent', accent(t));
+    addGlyph(panel, 'w-topic-glyph').textContent = t.glyph;
+  });
+
+  /* ── Kronometre: bugünün (ya da sıradaki günün) dersi ── */
+  const focus = $('focusOverlay');
+  if (focus) {
+    const keys = Object.keys(PROGRAM).sort();
+    const d = new Date();
+    const today = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    const k = keys.find(x => x >= today);
+    const t = k ? themeForLine(PROGRAM[k][0]) : THEMES.tekrar;
+    focus.style.setProperty('--focus-bg', heroBg(t));
+  }
 })();
 </script>
 
