@@ -4831,7 +4831,7 @@
 <button class="calendar-program-reset" id="calendarProgramReset" type="button" hidden>Programı geri yükle</button>
 </div>
 <p class="calendar-program-extra" id="calendarProgramExtra"></p>
-<p class="calendar-program-rules">İlk gün TYT Biyoloji ile başla, ardından 20 paragraf sorusu çöz. Diğer günlerde önce 20 paragraf sorusu çöz, sonra fen dersine geç. AYT Matematik ilk günden başlar; 3 saati aşan konular eşit parçalara bölünür, 28 Şubat’ta biter. 21 Ocak’tan sonra AYT fene geç. 11 Şubat’tan itibaren geometri gün aşırı, 2 saat. Haftada 2–3 TYT branş denemesi (Türkçe, Matematik, Sosyal, Fen sırayla). 11 Nisan’da konuları bitir.</p>
+<p class="calendar-program-rules">Her gün önce 20 paragraf sorusu çöz, sonra fen dersine geç. O gün varsa matematik veya geometriyle devam et. Denemeyi en sona bırak. AYT Matematik ilk günden başlar; 3 saati aşan konular eşit parçalara bölünür, 28 Şubat’ta biter. 21 Ocak’tan sonra AYT fene geç. 11 Şubat’tan itibaren geometri gün aşırı, 2 saat. Haftada 2–3 TYT branş denemesi (Türkçe, Matematik, Sosyal, Fen sırayla). 11 Nisan’da konuları bitir.</p>
 </div>
 <div class="calendar-helper">✓ = tamamlandı · ✕ = yapılamadı. <strong>En az bir notun varsa</strong> ve tüm yazılı notlar ✓ ile işaretlenip saatleri girildiyse gün yeşil olur. Herhangi bir ✕ günü kırmızı yapar.</div>
 <div aria-label="Günün çalışma blokları" class="calendar-slots" id="calendarSlots"></div>
@@ -6924,8 +6924,7 @@
   function programSlots(dateKey) {
     const day = STUDY_PROGRAM[dateKey];
     if (!day) return null;
-    const first = dateKey === STUDY_PROGRAM_KEYS[0] ? [day[0], STUDY_PROGRAM_PARAGRAPH] : [STUDY_PROGRAM_PARAGRAPH, day[0]];
-    return [...first, day[1], day[3]].filter(Boolean).map(text => ({ ...EMPTY_SLOT(), text }));
+    return [STUDY_PROGRAM_PARAGRAPH, day[0], day[1], day[3]].filter(Boolean).map(text => ({ ...EMPTY_SLOT(), text }));
   }
 
   const calendarCard = document.getElementById('calendarCard');
@@ -6993,6 +6992,11 @@
       for (const [dateKey, slots] of Object.entries(raw)) {
         if (!Array.isArray(slots)) continue;
         const clean = slots.map(normalizeSlot);
+        // İlk günün eski sırasını, çalışma kayıtlarını bloklarla birlikte taşıyarak düzelt.
+        if (dateKey === '2026-12-25' && clean[0]?.text === STUDY_PROGRAM[dateKey]?.[0] &&
+            clean[1]?.text === STUDY_PROGRAM_PARAGRAPH) {
+          [clean[0], clean[1]] = [clean[1], clean[0]];
+        }
         if (legacy) {
           // Önceki sürümlerin kendiliğinden oluşturduğu boş 6 bloğu kırp.
           while (clean.length && !slotHasData(clean[clean.length - 1])) clean.pop();
@@ -9501,7 +9505,7 @@ import { getFirestore, doc, setDoc, getDocFromServer, onSnapshot, serverTimestam
     if (rel) meta.push(`<span class="w-badge">${rel}</span>`);
     $('wHeroMeta').innerHTML = meta.join('');
     const desc = $('wHeroDesc');
-    desc.textContent = k === KEYS[0] ? `${main.body}. Ardından 20 paragraf sorusu çöz.` : `Önce 20 paragraf. ${main.body}`;
+    desc.textContent = `Önce 20 paragraf. ${main.body}`;
     const sm = document.createElement('small');
     const nextTask = second && [second.title === 'Tekrar günü' ? '' : second.title, second.detail, second.body].filter(Boolean).join(' · ');
     const deneme = day[3] ? parseLine(day[3]) : null;
