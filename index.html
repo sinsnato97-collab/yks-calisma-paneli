@@ -6329,942 +6329,924 @@
   const CALENDAR_LAST_SELECTED_KEY = 'yks-calendar-last-selected-v16';
   const EMPTY_SLOT = () => ({ text: '', start: '', end: '', status: '', updatedAt: 0 });
 
-  // v29 — YKS 2027 programı (19 Aralık 2026 – 18 Haziran 2027).
+  // v29 — YKS 2027 programı (25 Aralık 2026 – 18 Haziran 2027).
   // Her gün: [1. çalışma, 2. çalışma, ek not]. Kullanıcı bir güne dokunana kadar bloklar buradan gelir.
   const STUDY_PROGRAM = {
-    "2026-12-19": [
-      "TYT Kimya (ders 14–16, 116 dk 8 sn) — İyonik bileşiklerin adlandırılması · Kovalent bağ · Kovalent bileşiklerin adlandırılması ve metalik bağ",
+    "2026-12-25": [
+      "TYT Biyoloji (kamp günü 15–17, 124 dk 53 sn) — Tek zarlı organeller · Çift zarlı organeller · Çekirdek ve hücre iskeleti",
       "AYT Matematik (ders 1–5, 89 dk 35 sn) — Polinomlar · Polinomlar ÖSYM ve beceri soruları",
       "",
       "TYT Türkçe · Branş denemesi (40 soru) + dil bilgisi ve yanlış konuların tekrarı"
     ],
-    "2026-12-20": [
-      "TYT Fizik (kamp günü 30–32, 188 dk 57 sn) — Katı basıncı · Sıvı basıncı · Açık hava ve gaz basıncı",
+    "2026-12-26": [
+      "TYT Kimya (ders 14–16, 116 dk 8 sn) — İyonik bileşiklerin adlandırılması · Kovalent bağ · Kovalent bileşiklerin adlandırılması ve metalik bağ",
       "AYT Matematik (ders 6–7, 40 dk 54 sn) — Polinomlar ÖSYM ve beceri soruları",
       ""
     ],
-    "2026-12-21": [
-      "TYT Biyoloji (kamp günü 15–17, 124 dk 53 sn) — Tek zarlı organeller · Çift zarlı organeller · Çekirdek ve hücre iskeleti",
+    "2026-12-27": [
+      "TYT Fizik (kamp günü 30–32, 188 dk 57 sn) — Katı basıncı · Sıvı basıncı · Açık hava ve gaz basıncı",
       "AYT Matematik (ders 8–11, 88 dk 13 sn) — Polinomlarda Bölme",
       "",
       "TYT Matematik · Branş denemesi (40 soru) + yanlış konuların tekrarı"
     ],
-    "2026-12-22": [
-      "TYT Kimya (ders 17–20, 172 dk 19 sn) — Zayıf etkileşimler · Fiziksel ve kimyasal değişimler · Maddenin hâlleri · Katılar",
+    "2026-12-28": [
+      "TYT Biyoloji (kamp günü 18–21, 189 dk 37 sn) — Bilimsel yöntem ve hücre tekrarı · Ekolojinin temel kavramları · Ekosistemin bileşenleri · Besin zinciri ve piramidi",
       "AYT Matematik (ders 12–13, 62 dk 34 sn) — Polinomlarda Bölme ÖSYM ve beceri soruları",
       ""
     ],
-    "2026-12-23": [
-      "TYT Fizik (kamp günü 33–34, 139 dk 39 sn) — Basınç ölçümü, hâl değişimi ve akışkanlar · Sıvı, akışkan ve gaz basıncı soruları",
+    "2026-12-29": [
+      "TYT Kimya (ders 17–20, 172 dk 19 sn) — Zayıf etkileşimler · Fiziksel ve kimyasal değişimler · Maddenin hâlleri · Katılar",
       "AYT Matematik (ders 14, 51 dk 7 sn) — Polinomlarda Bölme ÖSYM ve beceri soruları",
       "",
       "TYT Sosyal · Branş denemesi (20 soru) + yanlış konuların tekrarı"
     ],
-    "2026-12-24": [
-      "TYT Biyoloji (kamp günü 18–21, 189 dk 37 sn) — Bilimsel yöntem ve hücre tekrarı · Ekolojinin temel kavramları · Ekosistemin bileşenleri · Besin zinciri ve piramidi",
+    "2026-12-30": [
+      "TYT Fizik (kamp günü 33–34, 139 dk 39 sn) — Basınç ölçümü, hâl değişimi ve akışkanlar · Sıvı, akışkan ve gaz basıncı soruları",
       "AYT Matematik (ders 15–21, 128 dk 31 sn) — İkinci dereceden denklemler · İkinci dereceden denklemler ÖSYM ve beceri soruları",
       ""
     ],
-    "2026-12-25": [
-      "TYT Kimya (ders 21–24, 166 dk 19 sn) — Sıvılar · Gazlar · Doğa ve kimya · Temel kanunlar",
+    "2026-12-31": [
+      "TYT Biyoloji (kamp günü 22–24, 163 dk 21 sn) — Madde döngüleri, çevre sorunları ve tekrar · İkili adlandırma · Bakteriler",
       "AYT Matematik (ders 22–24, 62 dk 29 sn) — İkinci dereceden denklemler ÖSYM ve beceri soruları",
       ""
     ],
-    "2026-12-26": [
-      "TYT Fizik (kamp günü 35–37, 199 dk 9 sn) — Kaldırma kuvveti · Kaldırma kuvveti soruları · Işık akısı ve aydınlanma",
+    "2027-01-01": [
+      "TYT Kimya (ders 21–24, 166 dk 19 sn) — Sıvılar · Gazlar · Doğa ve kimya · Temel kanunlar",
       "AYT Matematik (ders 25–29, 123 dk 38 sn) — Parabol",
       ""
     ],
-    "2026-12-27": [
-      "TYT Biyoloji (kamp günü 22–24, 163 dk 21 sn) — Madde döngüleri, çevre sorunları ve tekrar · İkili adlandırma · Bakteriler",
+    "2027-01-02": [
+      "TYT Fizik (kamp günü 35–37, 199 dk 9 sn) — Kaldırma kuvveti · Kaldırma kuvveti soruları · Işık akısı ve aydınlanma",
       "TYT Fen · Branş denemesi (20 soru) + yanlış konuların tekrarı",
       ""
     ],
-    "2026-12-28": [
-      "TYT Kimya (ders 25–28, 183 dk 32 sn) — Sabit oranlar · Katlı oranlar · Mol kavramı 1 · Mol kavramı 2",
+    "2027-01-03": [
+      "TYT Biyoloji (kamp günü 25–28, 174 dk 28 sn) — Arkeler · Protista, bitkiler ve mantarlar · Omurgasızlar · Omurgalılar, virüsler ve sınıflandırma tekrarı",
       "AYT Matematik (ders 30–32, 90 dk 8 sn) — Parabol · Parabol ÖSYM ve beceri soruları",
       ""
     ],
-    "2026-12-29": [
-      "TYT Fizik (kamp günü 38–39, 146 dk 30 sn) — Gölge · Yansıma ve düzlem ayna",
+    "2027-01-04": [
+      "TYT Kimya (ders 25–28, 183 dk 32 sn) — Sabit oranlar · Katlı oranlar · Mol kavramı 1 · Mol kavramı 2",
       "AYT Matematik (ders 33–34, 62 dk 9 sn) — Parabol ÖSYM ve beceri soruları",
       "",
       "TYT Türkçe · Branş denemesi (40 soru) + dil bilgisi ve yanlış konuların tekrarı"
     ],
-    "2026-12-30": [
-      "TYT Biyoloji (kamp günü 25–28, 174 dk 28 sn) — Arkeler · Protista, bitkiler ve mantarlar · Omurgasızlar · Omurgalılar, virüsler ve sınıflandırma tekrarı",
+    "2027-01-05": [
+      "TYT Fizik (kamp günü 38–39, 146 dk 30 sn) — Gölge · Yansıma ve düzlem ayna",
       "AYT Matematik (ders 35, 37 dk 17 sn) — Parabol ÖSYM ve beceri soruları",
       ""
     ],
-    "2026-12-31": [
-      "TYT Kimya (ders 29–32, 203 dk 12 sn) — Mol soru çözümü · Tepkime türleri · Tepkimelerde hesaplamalar 1 · Tepkimelerde hesaplamalar 2",
+    "2027-01-06": [
+      "TYT Biyoloji (kamp günü 29–30, 117 dk 12 sn) — Bölünme kavramları · Mitoz",
       "AYT Matematik (ders 36–40, 125 dk 58 sn) — İkinci dereceden eşitsizlikler",
       ""
     ],
-    "2027-01-01": [
-      "TYT Fizik (kamp günü 40–43, 178 dk 11 sn) — Düzlem aynada görüş alanı ve sorular · Çukur ve tümsek aynada özel ışınlar · Küresel aynalarda görüntü · Küresel ayna soruları",
+    "2027-01-07": [
+      "TYT Kimya (ders 29–32, 203 dk 12 sn) — Mol soru çözümü · Tepkime türleri · Tepkimelerde hesaplamalar 1 · Tepkimelerde hesaplamalar 2",
       "AYT Matematik (ders 41–43, 90 dk 12 sn) — İkinci dereceden eşitsizlikler · İkinci dereceden eşitsizlikler ÖSYM ve beceri soruları",
       ""
     ],
-    "2027-01-02": [
-      "TYT Biyoloji (kamp günü 29–30, 117 dk 12 sn) — Bölünme kavramları · Mitoz",
+    "2027-01-08": [
+      "TYT Fizik (kamp günü 40–43, 178 dk 11 sn) — Düzlem aynada görüş alanı ve sorular · Çukur ve tümsek aynada özel ışınlar · Küresel aynalarda görüntü · Küresel ayna soruları",
       "AYT Matematik (ders 44–45, 68 dk 59 sn) — İkinci dereceden eşitsizlikler ÖSYM ve beceri soruları",
       "",
       "TYT Matematik · Branş denemesi (40 soru) + yanlış konuların tekrarı"
     ],
-    "2027-01-03": [
-      "TYT Kimya (ders 33–36, 190 dk 28 sn) — Tepkimelerde hesaplamalar 3 · Hesaplamalar soru çözümü · Karışımların sınıflandırılması 1 · Karışımların sınıflandırılması 2",
+    "2027-01-09": [
+      "TYT Biyoloji (kamp günü 31, 150 dk 18 sn) — Mayoz, eşeysiz üreme ve mayoz soruları",
       "AYT Matematik (ders 46–49, 103 dk 38 sn) — Fonksiyon Uygulamaları · Fonksiyon Uygulamaları Artan Azalan Fonksiyon · Fonksiyon Uygulamaları Öteleme · Fonksiyon Uygulamaları Simetri",
       ""
     ],
-    "2027-01-04": [
-      "TYT Fizik (kamp günü 44–46, 186 dk 38 sn) — Kırılma, Snell yasası ve tam yansıma · Küresel yüzeyden geçiş ve kırılma soruları · Merceklerde odak ve özel ışınlar",
+    "2027-01-10": [
+      "TYT Kimya (ders 33–36, 190 dk 28 sn) — Tepkimelerde hesaplamalar 3 · Hesaplamalar soru çözümü · Karışımların sınıflandırılması 1 · Karışımların sınıflandırılması 2",
       "AYT Matematik (ders 50–51, 51 dk 12 sn) — Fonksiyon Uygulamaları ÖSYM ve beceri soruları",
       ""
     ],
-    "2027-01-05": [
-      "TYT Biyoloji (kamp günü 31, 150 dk 18 sn) — Mayoz, eşeysiz üreme ve mayoz soruları",
+    "2027-01-11": [
+      "TYT Fizik (kamp günü 44–46, 186 dk 38 sn) — Kırılma, Snell yasası ve tam yansıma · Küresel yüzeyden geçiş ve kırılma soruları · Merceklerde odak ve özel ışınlar",
       "AYT Matematik (ders 52, 58 dk 21 sn) — Fonksiyon Uygulamaları ÖSYM ve beceri soruları",
       "",
       "TYT Sosyal · Branş denemesi (20 soru) + yanlış konuların tekrarı"
     ],
-    "2027-01-06": [
-      "TYT Kimya (ders 37–40, 140 dk 55 sn) — Çözünme süreci · Çözeltilerde derişim · Karışımlar ÖSYM soruları · Koligatif özellikler",
+    "2027-01-12": [
+      "TYT Biyoloji (kamp günü 32–34, 164 dk 27 sn) — Eşeyli üreme ve bölünme tekrarı · Kalıtım kavramları ve gamet çeşitleri · Çaprazlamalar · Önce listedeki 77. video (konu, 26 dk 40 sn), sonra 68. video (sorular, 31 dk 12 sn)",
       "AYT Matematik (ders 53–56, 113 dk 31 sn) — Trigonometri Yönlü Açı · Trigonometri Birim Çember · Trigonometrik Özdeşlikler · Trigonometrik Fonksiyonların İşaretleri",
       "",
       "TYT Fen · Branş denemesi (20 soru) + yanlış konuların tekrarı"
     ],
-    "2027-01-07": [
-      "TYT Fizik (kamp günü 47–49, 167 dk 41 sn) — Merceklerde görüntü ve sorular · Prizmalar ve renkler · Prizma ve renk soruları",
+    "2027-01-13": [
+      "TYT Kimya (ders 37–40, 140 dk 55 sn) — Çözünme süreci · Çözeltilerde derişim · Karışımlar ÖSYM soruları · Koligatif özellikler",
       "AYT Matematik (ders 57–59, 69 dk 32 sn) — Trigonometri Dik Üçgende Trigonometrik Oranlar · Trigonometri ÖSYM ve beceri soruları",
       ""
     ],
-    "2027-01-08": [
-      "TYT Biyoloji (kamp günü 32–34, 164 dk 27 sn) — Eşeyli üreme ve bölünme tekrarı · Kalıtım kavramları ve gamet çeşitleri · Çaprazlamalar · Önce listedeki 77. video (konu, 26 dk 40 sn), sonra 68. video (sorular, 31 dk 12 sn)",
+    "2027-01-14": [
+      "TYT Fizik (kamp günü 47–49, 167 dk 41 sn) — Merceklerde görüntü ve sorular · Prizmalar ve renkler · Prizma ve renk soruları",
       "AYT Matematik (ders 60–62, 105 dk 40 sn) — Trigonometri ÖSYM ve beceri soruları · Trigonometri İndirgeme · Trigonometrik İfadelerde Sıralama",
       ""
     ],
-    "2027-01-09": [
-      "TYT Kimya (ders 41–43, 166 dk 31 sn) — Ayırma ve saflaştırma · Asitler ve bazlar · Asit-baz tepkimeleri 1",
+    "2027-01-15": [
+      "TYT Biyoloji (kamp günü 35–38, 121 dk 59 sn) — Eş baskınlık ve çok alellik · Kan grupları · Eşeye bağlı kalıtım · Otozomal çekinik ve baskın kalıtım",
       "AYT Matematik (ders 63–66, 121 dk 49 sn) — Trigonometri Cos ve Sin Teoremleri · Trigonometri Periyot Bulma ve Grafik · Trigonometri Ters Trigonometrik Fonksiyonlar · Trigonometri ÖSYM ve beceri soruları",
       ""
     ],
-    "2027-01-10": [
-      "TYT Fizik (kamp günü 50–52, 197 dk 50 sn) — Dalga kavramları ve sınıflandırma · Yayda atmanın hızı, yansıması ve girişimi · Atmanın ortam değiştirmesi ve yay soruları",
+    "2027-01-16": [
+      "TYT Kimya (ders 41–43, 166 dk 31 sn) — Ayırma ve saflaştırma · Asitler ve bazlar · Asit-baz tepkimeleri 1",
       "",
       ""
     ],
-    "2027-01-11": [
-      "TYT Biyoloji (kamp günü 35–38, 121 dk 59 sn) — Eş baskınlık ve çok alellik · Kan grupları · Eşeye bağlı kalıtım · Otozomal çekinik ve baskın kalıtım",
+    "2027-01-17": [
+      "TYT Fizik (kamp günü 50–52, 197 dk 50 sn) — Dalga kavramları ve sınıflandırma · Yayda atmanın hızı, yansıması ve girişimi · Atmanın ortam değiştirmesi ve yay soruları",
       "AYT Matematik (ders 67–68, 80 dk 28 sn) — Trigonometri ÖSYM ve beceri soruları",
       "",
       "TYT Türkçe · Branş denemesi (40 soru) + dil bilgisi ve yanlış konuların tekrarı"
     ],
-    "2027-01-12": [
-      "TYT Kimya (ders 44–47, 175 dk 12 sn) — Asit-baz tepkimeleri 2 · Hayatımızdaki asitler, bazlar ve tuzlar · Asit-baz-tuz değerlendirmesi · Kimya her yerde",
+    "2027-01-18": [
+      "TYT Biyoloji (kamp günü 39, 144 dk 19 sn) — X ve Y'ye bağlı kalıtım, soy ağaçları ve tekrar",
       "AYT Matematik (ders 69–71, 110 dk 20 sn) — Trigonometri Toplam Fark Formülleri · Trigonometri Yarım Açı Formülleri · Trigonometrik Denklemler",
       ""
     ],
-    "2027-01-13": [
-      "TYT Fizik (kamp günü 53–55, 210 dk 22 sn) — Su dalgaları ve yansıma · Su dalgalarında hız, kırılma ve sorular · Ses ve deprem dalgaları",
+    "2027-01-19": [
+      "TYT Kimya (ders 44–47, 175 dk 12 sn) — Asit-baz tepkimeleri 2 · Hayatımızdaki asitler, bazlar ve tuzlar · Asit-baz-tuz değerlendirmesi · Kimya her yerde",
       "AYT Matematik (ders 72–73, 64 dk 45 sn) — Trigonometri ÖSYM ve beceri soruları",
       ""
     ],
-    "2027-01-14": [
-      "TYT Biyoloji (kamp günü 39, 144 dk 19 sn) — X ve Y'ye bağlı kalıtım, soy ağaçları ve tekrar",
+    "2027-01-20": [
+      "TYT Fizik (kamp günü 53–55, 210 dk 22 sn) — Su dalgaları ve yansıma · Su dalgalarında hız, kırılma ve sorular · Ses ve deprem dalgaları",
       "AYT Matematik (ders 74, 48 dk 53 sn) — Trigonometri ÖSYM ve beceri soruları",
       ""
     ],
-    "2027-01-15": [
+    "2027-01-21": [
       "TYT fen · Eksik kalan konuyu tamamla ve yanlışlarını yeniden çöz.",
       "TYT Matematik · Branş denemesi (40 soru) + yanlış konuların tekrarı",
       ""
     ],
-    "2027-01-16": [
+    "2027-01-22": [
       "AYT Fizik (kamp günü 1–3, 135 dk 0 sn) — Vektörlerin özellikleri · Vektörler ve soru çözümü · Bağıl hareket",
       "AYT Matematik (ders 75–80, 110 dk 41 sn) — Logaritma Üstel Fonksiyon · Logaritma Fonksiyonunun Özellikleri · Logaritma Özellikleri · Logaritma Grafikleri · Logaritma Özellikleri",
       ""
     ],
-    "2027-01-17": [
+    "2027-01-23": [
       "AYT Kimya (ders 1–3, 102 dk 1 sn) — Kuantum modeli 1 · Kuantum modeli 2 · Periyodik sistem ve orbital dizilimi",
       "AYT Matematik (ders 81–83, 119 dk 42 sn) — Logaritma Özellikleri · Logaritmik Denklemler · Logaritmik Eşitsizlikler",
       "",
       "TYT Sosyal · Branş denemesi (20 soru) + yanlış konuların tekrarı"
     ],
-    "2027-01-18": [
+    "2027-01-24": [
       "AYT Biyoloji (kamp günü 1, 125 dk 40 sn) — Nöron, impuls iletimi ve beyin",
       "AYT Matematik (ders 84–85, 64 dk 40 sn) — Logaritma ÖSYM ve beceri soruları",
       ""
     ],
-    "2027-01-19": [
+    "2027-01-25": [
       "AYT Fizik (kamp günü 4–5, 119 dk 13 sn) — Bağıl hareket ve sorular · Newton'un hareket yasaları",
       "AYT Matematik (ders 86, 38 dk 13 sn) — Logaritma ÖSYM ve beceri soruları",
       "",
       "TYT Fen · Branş denemesi (20 soru) + yanlış konuların tekrarı"
     ],
-    "2027-01-20": [
+    "2027-01-26": [
       "AYT Kimya (ders 4–6, 110 dk 41 sn) — İyonların elektron dizilimi ve küresel simetri · Periyodik sistemde yer bulma · Periyodik özellikler 1",
       "AYT Matematik (ders 87–89, 103 dk 57 sn) — Diziler · Diziler Dizi Özellikleri · Diziler Aritmetik Dizi",
       "",
       "TYT Türkçe · Branş denemesi (40 soru) + dil bilgisi ve yanlış konuların tekrarı"
     ],
-    "2027-01-21": [
+    "2027-01-27": [
       "AYT Fizik (kamp günü 6–7, 128 dk 24 sn) — Net kuvvet, üst üste cisimler ve makaralar · Eğik düzlem, eylemsizlik ve asansör",
       "AYT Matematik (ders 90–91, 69 dk 7 sn) — Diziler Geometrik Dizi · Diziler ÖSYM ve beceri soruları",
       ""
     ],
-    "2027-01-22": [
+    "2027-01-28": [
       "AYT Biyoloji (kamp günü 2–3, 122 dk 7 sn) — Omurilik ve çevresel sinir sistemi · Hormonlar ve hipofiz",
       "AYT Matematik (ders 92–93, 71 dk 41 sn) — Diziler ÖSYM ve beceri soruları",
       ""
     ],
-    "2027-01-23": [
+    "2027-01-29": [
       "AYT Fizik (kamp günü 8–9, 121 dk 4 sn) — Newton yasaları soru çözümü 1–2 · Newton yasaları soru çözümü 3–4",
       "AYT Matematik (ders 94–99, 142 dk 31 sn) — Limit Tanımı · Limit Özellikleri · Limit Parçalı Fonksiyonların Limiti · Limit Mutlak Değer Fonksiyonunun Limiti · Limitte Belirsizlik",
       ""
     ],
-    "2027-01-24": [
+    "2027-01-30": [
       "AYT Kimya (ders 7–10, 113 dk 14 sn) — Periyodik özellikler 2 · Elementler ve yükseltgenme basamakları · Modern atom teorisi testleri · Kuantum modeli ÖSYM soruları",
       "AYT Matematik (ders 100–102, 77 dk 46 sn) — Limitte Süreklilik · Limit ÖSYM ve beceri soruları",
       "",
       "TYT Matematik · Branş denemesi (40 soru) + yanlış konuların tekrarı"
     ],
-    "2027-01-25": [
+    "2027-01-31": [
       "AYT Biyoloji (kamp günü 4, 116 dk 44 sn) — Tiroit, paratiroit, böbrek üstü, pankreas ve eşeysel bezler",
       "AYT Matematik (ders 103–104, 78 dk 9 sn) — Limit ÖSYM ve beceri soruları",
       ""
     ],
-    "2027-01-26": [
+    "2027-02-01": [
       "AYT Fizik (kamp günü 10, 132 dk 5 sn) — Bir boyutta sabit ivmeli hareket",
       "AYT Matematik (ders 105–110, 142 dk 34 sn) — Türev Tanımı · Türev Alma Kuralları",
       ""
     ],
-    "2027-01-27": [
+    "2027-02-02": [
       "AYT Kimya (ders 11–12, 100 dk 32 sn) — Gazların özellikleri · Gaz yasaları",
       "AYT Matematik (ders 111–113, 70 dk 3 sn) — Türev Parametrik Türev · Türev ÖSYM ve beceri soruları",
       "",
       "TYT Sosyal · Branş denemesi (20 soru) + yanlış konuların tekrarı"
     ],
-    "2027-01-28": [
+    "2027-02-03": [
       "AYT Fizik (kamp günü 11–13, 171 dk 26 sn) — Sabit ivmeli hareket soruları · Serbest düşme ve limit hız · Düşey atış",
       "AYT Matematik (ders 114–116, 95 dk 8 sn) — Türev ÖSYM ve beceri soruları · Türev Türevli Olma Şartı · Türev Parçalı Fonksiyonların Türevi",
       ""
     ],
-    "2027-01-29": [
+    "2027-02-04": [
       "AYT Biyoloji (kamp günü 5–6, 150 dk 58 sn) — Göz · Kulak, burun, dil ve deri",
       "AYT Matematik (ders 117–122, 144 dk 3 sn) — Türev Ortalama Değer Teoremi · Türevin Fiziksel Yorumu · Türevin Geometrik Yorumu · Türev Artan Azalanlık",
       ""
     ],
-    "2027-01-30": [
+    "2027-02-05": [
       "AYT Fizik (kamp günü 14–16, 146 dk 34 sn) — Bir boyutta atış soruları · Yatay ve eğik atış · Eğik atışın devamı",
       "AYT Matematik (ders 123–125, 81 dk 18 sn) — Türev ÖSYM ve beceri soruları",
       ""
     ],
-    "2027-01-31": [
+    "2027-02-06": [
       "AYT Kimya (ders 13–15, 112 dk 19 sn) — İdeal gaz yasası · Gazlarda kinetik teori · Gaz karışımları 1",
       "AYT Matematik (ders 126–127, 83 dk 37 sn) — Türev ÖSYM ve beceri soruları",
       "",
       "TYT Fen · Branş denemesi (20 soru) + yanlış konuların tekrarı"
     ],
-    "2027-02-01": [
+    "2027-02-07": [
       "AYT Biyoloji (kamp günü 7–9, 148 dk 45 sn) — Kemik doku · Kıkırdak ve kas doku · Kas kasılması",
       "AYT Matematik (ders 128–133, 120 dk 30 sn) — Türev Ekstremum Noktaları · Türev Maksimum Minimum Problemleri · Türev Polinom Grafikleri",
       ""
     ],
-    "2027-02-02": [
+    "2027-02-08": [
       "AYT Fizik (kamp günü 17–18, 122 dk 17 sn) — İki boyutta atış soruları · İş, kinetik ve potansiyel enerji",
       "AYT Matematik (ders 134–135, 71 dk 20 sn) — Türev ÖSYM ve beceri soruları",
       "",
       "TYT Türkçe · Branş denemesi (40 soru) + dil bilgisi ve yanlış konuların tekrarı"
     ],
-    "2027-02-03": [
+    "2027-02-09": [
       "AYT Kimya (ders 16–17, 92 dk 47 sn) — Gaz karışımları 2 · Su üstünde gaz toplama ve gerçek gazlar",
       "AYT Matematik (ders 136–137, 69 dk 56 sn) — Türev ÖSYM ve beceri soruları",
       "",
       "TYT Matematik · Branş denemesi (40 soru) + yanlış konuların tekrarı"
     ],
-    "2027-02-04": [
+    "2027-02-10": [
       "AYT Fizik (kamp günü 19–20, 135 dk 26 sn) — Esneklik enerjisi ve enerjinin korunumu · Sürtünmeli sistemlerde enerji ve sorular",
       "AYT Matematik (ders 138–141, 98 dk 8 sn) — İntegral Diferansiyel Kavramı · İntegral Özellikleri · İntegral Alma Özellikleri · İntegral Değişken Değiştirme",
       ""
     ],
-    "2027-02-05": [
+    "2027-02-11": [
       "AYT Kimya (ders 18–20, 108 dk 30 sn) — Gazlar testleri · Gazlar ÖSYM soruları · Çözücü-çözünen etkileşimleri",
       "Geometri · 1. gün · yaklaşık 2 saat",
       ""
     ],
-    "2027-02-06": [
+    "2027-02-12": [
       "AYT Biyoloji (kamp günü 10–11, 107 dk 44 sn) — Sindirim organları · Karaciğer, pankreas ve safra kesesi",
       "AYT Matematik (ders 142–143, 56 dk 17 sn) — İntegral ÖSYM ve beceri soruları",
       "",
       "TYT Sosyal · Branş denemesi (20 soru) + yanlış konuların tekrarı"
     ],
-    "2027-02-07": [
+    "2027-02-13": [
       "AYT Fizik (kamp günü 21–23, 145 dk 51 sn) — Enerji ve hareket soruları · İtme, momentum, grafikler ve korunma · Bir ve iki boyutta esnek çarpışmalar",
       "Geometri · 2. gün · yaklaşık 2 saat",
       ""
     ],
-    "2027-02-08": [
+    "2027-02-14": [
       "AYT Fizik (kamp günü 24–26, 151 dk 16 sn) — Bir ve iki boyutta esnek olmayan çarpışmalar · Patlama ve fırlatma · İtme ve momentum soruları",
       "",
       "",
       "TYT Fen · Branş denemesi (20 soru) + yanlış konuların tekrarı"
     ],
-    "2027-02-09": [
+    "2027-02-15": [
       "AYT Kimya (ders 21–23, 125 dk 36 sn) — Derişim birimleri · Molarite · Çözeltileri karıştırma",
       "Geometri · 3. gün · yaklaşık 2 saat",
       ""
     ],
-    "2027-02-10": [
+    "2027-02-16": [
       "AYT Fizik (kamp günü 27–28, 152 dk 44 sn) — Tork ve dengeye giriş · Denge",
       "AYT Matematik (ders 144–147, 115 dk 18 sn) — İntegral ÖSYM ve beceri soruları · İntegral Belirli İntegral",
       ""
     ],
-    "2027-02-11": [
+    "2027-02-17": [
       "AYT Biyoloji (kamp günü 12–13, 90 dk 29 sn) — Kimyasal sindirim · Emilim ve sindirim hastalıkları",
       "Geometri · 4. gün · yaklaşık 2 saat",
       ""
     ],
-    "2027-02-12": [
+    "2027-02-18": [
       "AYT Fizik (kamp günü 29–31, 166 dk 23 sn) — Tork ve denge soruları · Kütle ve ağırlık merkezi · Kütle ve ağırlık merkezi soruları",
       "AYT Matematik (ders 148–152, 147 dk 8 sn) — İntegral Riemann Toplamı · İntegralde Alan",
       ""
     ],
-    "2027-02-13": [
+    "2027-02-19": [
       "AYT Kimya (ders 24–26, 113 dk 15 sn) — Tepkime veren çözeltileri karıştırma · Koligatif özellikler · Çözeltilerin sınıflandırılması",
       "Geometri · 5. gün · yaklaşık 2 saat",
       ""
     ],
-    "2027-02-14": [
+    "2027-02-20": [
       "AYT Biyoloji (kamp günü 14–15, 137 dk 44 sn) — Kalp · Kan damarları ve dolaşım",
       "AYT Matematik (ders 153–155, 60 dk 27 sn) — İntegral ÖSYM ve beceri soruları",
       "",
       "TYT Türkçe · Branş denemesi (40 soru) + dil bilgisi ve yanlış konuların tekrarı"
     ],
-    "2027-02-15": [
+    "2027-02-21": [
       "AYT Fizik (kamp günü 32–33, 104 dk 2 sn) — Kuvvet kazancı, verim ve kaldıraçlar · Makaralar ve palangalar",
       "Geometri · 6. gün · yaklaşık 2 saat",
       ""
     ],
-    "2027-02-16": [
+    "2027-02-22": [
       "AYT Kimya (ders 27–30, 131 dk 43 sn) — Çözünürlük · Çözünürlüğü etkileyen faktörler · Sıvı çözeltiler ve çözünürlük test 1 · Sıvı çözeltiler ve çözünürlük test 2",
       "AYT Matematik (ders 156–157, 69 dk 11 sn) — İntegral ÖSYM ve beceri soruları",
       "",
       "TYT Matematik · Branş denemesi (40 soru) + yanlış konuların tekrarı"
     ],
-    "2027-02-17": [
+    "2027-02-23": [
       "AYT Fizik (kamp günü 34–35, 113 dk 23 sn) — Eğik düzlem, çıkrık, dişli ve kasnaklar · Kasnak, vida ve basit makine soruları",
       "Geometri · 7. gün · yaklaşık 2 saat",
       ""
     ],
-    "2027-02-18": [
+    "2027-02-24": [
       "AYT Biyoloji (kamp günü 16–17, 107 dk 1 sn) — Kan yapısı ve lenf dolaşımı · Bağışıklık ve dolaşım soruları",
       "AYT Matematik (ders 158–159, 63 dk 19 sn) — İntegral ÖSYM ve beceri soruları",
       "",
       "TYT Sosyal · Branş denemesi (20 soru) + yanlış konuların tekrarı"
     ],
-    "2027-02-19": [
+    "2027-02-25": [
       "AYT Fizik (kamp günü 36–37, 108 dk 5 sn) — Çembersel hareket ve merkezcil kuvvet · Merkezcil kuvvet ve yatay düzlem",
       "Geometri · 8. gün · yaklaşık 2 saat",
       ""
     ],
-    "2027-02-20": [
+    "2027-02-26": [
       "AYT Kimya (ders 31–33, 111 dk 5 sn) — Sıvı çözeltiler ÖSYM soruları · Tepkimelerde enerji · Standart oluşum entalpisi",
       "AYT Matematik (ders 160–162, 61 dk 13 sn) — Koşullu Olasılık · Koşullu Olasılık ÖSYM ve beceri soruları",
       "",
       "TYT Fen · Branş denemesi (20 soru) + yanlış konuların tekrarı"
     ],
-    "2027-02-21": [
+    "2027-02-27": [
       "AYT Biyoloji (kamp günü 18, 122 dk 13 sn) — Solunum organları ve gaz taşınması",
       "Geometri · 9. gün · yaklaşık 2 saat",
       ""
     ],
-    "2027-02-22": [
+    "2027-02-28": [
       "AYT Fizik (kamp günü 38–40, 166 dk 34 sn) — Düşey düzlem ve konik sarkaç · Virajlar ve çembersel hareket soruları · Dönerek öteleme ve eylemsizlik momenti",
       "AYT Matematik (ders 163, 35 dk 42 sn) — Koşullu Olasılık ÖSYM ve beceri soruları",
       ""
     ],
-    "2027-02-23": [
+    "2027-03-01": [
       "AYT Kimya (ders 34–36, 109 dk 16 sn) — Bağ enerjileri ve Hess yasası · Tepkimelerde enerji testi · Tepkimelerde enerji ÖSYM soruları",
       "Geometri · 10. gün · yaklaşık 2 saat",
       ""
     ],
-    "2027-02-24": [
+    "2027-03-02": [
       "AYT Fizik (kamp günü 41–42, 128 dk 53 sn) — Dönme enerjisi, açısal momentum ve açısal ivme · Açısal momentumun korunumu ve sorular",
       "",
       ""
     ],
-    "2027-02-25": [
+    "2027-03-03": [
       "AYT Kimya (ders 37–39, 122 dk 14 sn) — Tepkime hızları · Hızı etkileyen faktörler 1 · Hızı etkileyen faktörler 2",
       "Geometri · 11. gün · yaklaşık 2 saat",
       ""
     ],
-    "2027-02-26": [
+    "2027-03-04": [
       "AYT Biyoloji (kamp günü 19–21, 109 dk 34 sn) — Böbrek yapısı · İdrar oluşumu · Üriner sistem tekrarı",
       "",
       "",
       "TYT Türkçe · Branş denemesi (40 soru) + dil bilgisi ve yanlış konuların tekrarı"
     ],
-    "2027-02-27": [
+    "2027-03-05": [
       "AYT Fizik (kamp günü 43–45, 141 dk 42 sn) — Kütle çekim kuvveti ve enerjisi · Kepler yasaları ve kütle çekim soruları · Basit harmonik hareket ve çembersel hareket ilişkisi",
       "Geometri · 12. gün · yaklaşık 2 saat",
       ""
     ],
-    "2027-02-28": [
+    "2027-03-06": [
       "Bu dönemin yetişmeyen fen bloğu veya en çok yanlış çıkan konu",
       "AYT Matematik · eksik ders veya 15 yanlış soruyu yeniden çöz",
       "Vakit kalırsa 1 AYT branş denemesi",
       "TYT Matematik · Branş denemesi (40 soru) + yanlış konuların tekrarı"
     ],
-    "2027-03-01": [
+    "2027-03-07": [
       "AYT Kimya (ders 40–42, 130 dk 46 sn) — Tepkime hızı soruları · Kimyasal denge · Denge sabitleri",
       "Geometri · 13. gün · yaklaşık 2 saat",
       ""
     ],
-    "2027-03-02": [
+    "2027-03-08": [
       "AYT Fizik (kamp günü 46–48, 141 dk 52 sn) — Basit harmonik hareket grafikleri · Yay ve basit sarkaç · Basit harmonik hareket soruları",
       "",
       "",
       "TYT Sosyal · Branş denemesi (20 soru) + yanlış konuların tekrarı"
     ],
-    "2027-03-03": [
+    "2027-03-09": [
       "AYT Biyoloji (kamp günü 22–23, 156 dk 22 sn) — Erkek ve dişi üreme sistemi · Embriyonik gelişim",
       "Geometri · 14. gün · yaklaşık 2 saat",
       ""
     ],
-    "2027-03-04": [
+    "2027-03-10": [
       "AYT Fizik (kamp günü 49–50, 124 dk 39 sn) — Su dalgalarında kırınım, girişim ve çift yarık · Girişim deseni ve tek yarıkta kırınım",
       "",
       "",
       "TYT Fen · Branş denemesi (20 soru) + yanlış konuların tekrarı"
     ],
-    "2027-03-05": [
+    "2027-03-11": [
       "AYT Kimya (ders 43–45, 87 dk 11 sn) — Dengeyi etkileyen faktörler · Kimyasal denge testleri · Kimyasal denge ÖSYM soruları",
       "Geometri · 15. gün · yaklaşık 2 saat",
       "",
       "TYT Türkçe · Branş denemesi (40 soru) + dil bilgisi ve yanlış konuların tekrarı"
     ],
-    "2027-03-06": [
+    "2027-03-12": [
       "AYT Biyoloji (kamp günü 24–25, 110 dk 14 sn) — Komünite ekolojisi 1 · Komünite ekolojisi 2 · Aynı başlıklı iki soru çözümü, 63. video (18 dk 34 sn) ve 64. video (20 dk 06 sn)",
       "",
       "",
       "TYT Matematik · Branş denemesi (40 soru) + yanlış konuların tekrarı"
     ],
-    "2027-03-07": [
+    "2027-03-13": [
       "AYT Fizik (kamp günü 51–53, 149 dk 1 sn) — Doppler ve dalga mekaniği soruları · Coulomb kuvveti ve elektrik alan · Elektrik alan ve sorular",
       "Geometri · 16. gün · yaklaşık 2 saat",
       ""
     ],
-    "2027-03-08": [
+    "2027-03-14": [
       "AYT Kimya (ders 46–48, 118 dk 47 sn) — Sulu çözeltilerde asitler ve bazlar · Asit-baz tanımları · Zayıf asit ve bazlarda pH-pOH",
       "",
       "",
       "TYT Sosyal · Branş denemesi (20 soru) + yanlış konuların tekrarı"
     ],
-    "2027-03-09": [
+    "2027-03-15": [
       "AYT Fizik (kamp günü 54–55, 111 dk 50 sn) — Elektriksel potansiyel enerji ve potansiyel · Potansiyel fark, iş ve sorular",
       "Geometri · 17. gün · yaklaşık 2 saat",
       ""
     ],
-    "2027-03-10": [
+    "2027-03-16": [
       "AYT Biyoloji (kamp günü 26–28, 154 dk 34 sn) — Popülasyon ekolojisi (26–27. gün ortak ders) · Nükleik asitler ve replikasyon",
       "",
       "",
       "TYT Fen · Branş denemesi (20 soru) + yanlış konuların tekrarı"
     ],
-    "2027-03-11": [
+    "2027-03-17": [
       "AYT Fizik (kamp günü 56–57, 133 dk 2 sn) — Düzgün elektrik alan ve yüklü parçacık · Sığa, sığaçlar ve sorular",
       "Geometri · 18. gün · yaklaşık 2 saat",
       ""
     ],
-    "2027-03-12": [
+    "2027-03-18": [
       "AYT Kimya (ders 49–51, 115 dk 37 sn) — Nötralleşme · Titrasyon ve tampon çözeltiler · Sulu çözeltiler testleri",
       "",
       "",
       "TYT Türkçe · Branş denemesi (40 soru) + dil bilgisi ve yanlış konuların tekrarı"
     ],
-    "2027-03-13": [
+    "2027-03-19": [
       "AYT Biyoloji (kamp günü 29–30, 152 dk 37 sn) — Protein sentezi · Biyoteknoloji ve gen mühendisliği",
       "Geometri · 19. gün · yaklaşık 2 saat",
       ""
     ],
-    "2027-03-14": [
+    "2027-03-20": [
       "AYT Fizik (kamp günü 58–60, 168 dk 31 sn) — Düz tel ve halka çevresinde manyetik alan · Bobinin manyetik alanı ve sorular · Manyetik kuvvet, tork ve yüklü parçacık",
       "",
       "",
       "TYT Matematik · Branş denemesi (40 soru) + yanlış konuların tekrarı"
     ],
-    "2027-03-15": [
+    "2027-03-21": [
       "AYT Kimya (ders 52–55, 125 dk 49 sn) — Çözünürlük dengesi · Çözünürlük dengesi testi · Aktiflik ve redoks · Redoks denkleştirme",
       "Geometri · 20. gün · yaklaşık 2 saat",
       "",
       "TYT Sosyal · Branş denemesi (20 soru) + yanlış konuların tekrarı"
     ],
-    "2027-03-16": [
+    "2027-03-22": [
       "AYT Fizik (kamp günü 61–63, 148 dk 31 sn) — Manyetik kuvvet soruları ve indüksiyon EMK · Manyetik akı, Faraday ve Lenz yasaları · Öz indüksiyon, Lorentz kuvveti ve girdap akımları",
       "",
       "",
       "TYT Fen · Branş denemesi (20 soru) + yanlış konuların tekrarı"
     ],
-    "2027-03-17": [
+    "2027-03-23": [
       "AYT Kimya (ders 56–59, 131 dk 31 sn) — Aktiflik · Elektrotlar ve elektrokimyasal hücreler 1 · Elektrotlar ve elektrokimyasal hücreler 2 · Derişim pilleri",
       "Geometri · 21. gün · yaklaşık 2 saat",
       ""
     ],
-    "2027-03-18": [
+    "2027-03-24": [
       "AYT Biyoloji (kamp günü 31–33, 168 dk 4 sn) — Hücresel solunum özeti · Glikoliz ve son ürün evresi · Krebs, ETS ve anaerobik solunum",
       "",
       "",
       "TYT Türkçe · Branş denemesi (40 soru) + dil bilgisi ve yanlış konuların tekrarı"
     ],
-    "2027-03-19": [
+    "2027-03-25": [
       "AYT Fizik (kamp günü 64–66, 135 dk 6 sn) — İndüksiyon soruları · Alternatif ve doğru akım · AC devrelerinde direnç, bobin ve sığaç",
       "Geometri · 22. gün · yaklaşık 2 saat",
       ""
     ],
-    "2027-03-20": [
+    "2027-03-26": [
       "AYT Kimya (ders 60–61, 99 dk 3 sn) — Elektroliz · Kimya ve elektrik ÖSYM soruları",
       "",
       "",
       "TYT Matematik · Branş denemesi (40 soru) + yanlış konuların tekrarı"
     ],
-    "2027-03-21": [
+    "2027-03-27": [
       "Bu dönemin yetişmeyen fen bloğu veya en çok yanlış çıkan konu",
       "Geometri · 23. gün · yaklaşık 2 saat",
       "Vakit kalırsa 1 branş denemesi",
       "TYT Sosyal · Branş denemesi (20 soru) + yanlış konuların tekrarı"
     ],
-    "2027-03-22": [
+    "2027-03-28": [
       "AYT Fizik (kamp günü 67–69, 121 dk 16 sn) — Empedans, rezonans ve transformatörler · Alternatif akım ve transformatör soruları · Elektromanyetik dalgalar ve spektrum",
       "",
       "",
       "TYT Fen · Branş denemesi (20 soru) + yanlış konuların tekrarı"
     ],
-    "2027-03-23": [
+    "2027-03-29": [
       "AYT Biyoloji (kamp günü 34–35, 152 dk 54 sn) — Fotosentez evreleri · Fotosentez, kemosentez ve karşılaştırma soruları",
       "Geometri · 24. gün · yaklaşık 2 saat · Kamp bittiyse isteğe bağlı tekrar",
       "Kamp bittiyse ve gün hafifse 1 branş denemesi"
     ],
-    "2027-03-24": [
+    "2027-03-30": [
       "AYT Fizik (kamp günü 70–72, 136 dk 44 sn) — Siyah cisim ışıması ve Planck · Dalton, Thomson, Millikan ve Rutherford · Bohr atom modeli 1–2",
       "",
       ""
     ],
-    "2027-03-25": [
+    "2027-03-31": [
       "AYT Kimya (ders 62, 101 dk 51 sn) — Karbon kimyasına giriş",
       "Geometri · 25. gün · yaklaşık 2 saat · Kamp bittiyse isteğe bağlı tekrar",
       "Kamp bittiyse ve gün hafifse 1 branş denemesi"
     ],
-    "2027-03-26": [
+    "2027-04-01": [
       "AYT Biyoloji (kamp günü 36–37, 126 dk 5 sn) — Bitkisel dokular · Bitki organları",
       "",
       "",
       "TYT Türkçe · Branş denemesi (40 soru) + dil bilgisi ve yanlış konuların tekrarı"
     ],
-    "2027-03-27": [
+    "2027-04-02": [
       "AYT Fizik (kamp günü 73–76, 162 dk 29 sn) — Bohr modeli ve modern atom teorisi · Atom modelleri soruları · Büyük Patlama ve temel parçacıklar · Higgs, antimadde ve temel kuvvetler",
       "Geometri · 26. gün · yaklaşık 2 saat · Kamp bittiyse isteğe bağlı tekrar",
       "Kamp bittiyse ve gün hafifse 1 branş denemesi"
     ],
-    "2027-03-28": [
+    "2027-04-03": [
       "AYT Kimya (ders 63–64, 142 dk 42 sn) — Alkanlar · Alkenler",
       "",
       "",
       "TYT Matematik · Branş denemesi (40 soru) + yanlış konuların tekrarı"
     ],
-    "2027-03-29": [
+    "2027-04-04": [
       "AYT Fizik (kamp günü 77–80, 134 dk 11 sn) — Kararsız çekirdek ve alfa-beta-gama ışıması · Fisyon, füzyon ve radyoaktivite soruları · Michelson–Morley ve göreli zaman · Göreli uzunluk, kütle-enerji ve görelilik soruları",
       "Geometri · 27. gün · yaklaşık 2 saat · Kamp bittiyse isteğe bağlı tekrar",
       "Kamp bittiyse ve gün hafifse 1 branş denemesi"
     ],
-    "2027-03-30": [
+    "2027-04-05": [
       "AYT Biyoloji (kamp günü 38–39, 98 dk 29 sn) — Bitkide taşıma · Bitkisel hormonlar",
       "",
       "",
       "TYT Sosyal · Branş denemesi (20 soru) + yanlış konuların tekrarı"
     ],
-    "2027-03-31": [
+    "2027-04-06": [
       "AYT Fizik (kamp günü 81–83, 130 dk 53 sn) — Hertz, foton ve fotoelektrik denklemi · Fotoelektrik akımı, doyma ve kesme gerilimi · Fotoelektrik soruları ve Compton saçılması",
       "Geometri · 28. gün · yaklaşık 2 saat · Kamp bittiyse isteğe bağlı tekrar",
       "",
       "TYT Fen · Branş denemesi (20 soru) + yanlış konuların tekrarı"
     ],
-    "2027-04-01": [
+    "2027-04-07": [
       "AYT Kimya (ders 65–66, 102 dk 49 sn) — Alkinler · Alkoller ve eterler",
       "",
       "",
       "TYT Türkçe · Branş denemesi (40 soru) + dil bilgisi ve yanlış konuların tekrarı"
     ],
-    "2027-04-02": [
+    "2027-04-08": [
       "AYT Biyoloji (kamp günü 40–42, 131 dk 37 sn) — Bitkide hareket · Bitkide üreme ve gelişme · Canlılar ve çevre",
       "Geometri · 29. gün · yaklaşık 2 saat · Kamp bittiyse isteğe bağlı tekrar",
       "Kamp bittiyse ve gün hafifse 1 branş denemesi"
     ],
-    "2027-04-03": [
+    "2027-04-09": [
       "AYT Fizik (kamp günü 84–88, 127 dk 33 sn) — De Broglie ve Compton soruları · Görüntüleme teknolojileri · Yarı iletkenler · Süper iletkenler · Nanoteknoloji ve lazer",
       "",
       ""
     ],
-    "2027-04-04": [
+    "2027-04-10": [
       "AYT Kimya (ders 67–70, 118 dk 56 sn) — Aldehit ve ketonlar · Karboksilik asitler ve esterler · Organik kimya testleri · Kampın son ÖSYM soruları",
       "Geometri · 30. gün · yaklaşık 2 saat · Kamp bittiyse isteğe bağlı tekrar",
       "Kamp bittiyse ve gün hafifse 1 branş denemesi"
     ],
-    "2027-04-05": [
+    "2027-04-11": [
       "Bu dönemin yetişmeyen fen bloğu veya en çok yanlış çıkan konu",
       "AYT Matematik · eksik ders veya 15 yanlış soruyu yeniden çöz",
       "Vakit kalırsa 1 AYT branş denemesi",
       "TYT Matematik · Branş denemesi (40 soru) + yanlış konuların tekrarı"
     ],
-    "2027-04-06": [
+    "2027-04-12": [
       "AYT Fizik · Kuvvet, hareket ve atışlar · 15–20 soru",
       "AYT Matematik · Polinomlar, parabol ve denklemler · 15–25 soru",
       "Erken biterse 1 branş denemesi"
     ],
-    "2027-04-07": [
+    "2027-04-13": [
       "AYT Kimya · Modern atom ve gazlar · 15–20 soru",
       "AYT Matematik · Polinomlar, parabol ve denklemler · 15–25 soru",
       "Erken biterse 1 branş denemesi"
     ],
-    "2027-04-08": [
+    "2027-04-14": [
       "AYT Biyoloji · Sinir, endokrin ve duyu · 15–20 soru",
       "AYT Matematik · Polinomlar, parabol ve denklemler · 15–25 soru",
       "Erken biterse 1 branş denemesi"
     ],
-    "2027-04-09": [
+    "2027-04-15": [
       "TYT Fen · Basınç ve kaldırma · 10–12 soru",
       "Geometri · 15–20 karışık soru",
       "Gün hafifse 1 TYT fen denemesi"
     ],
-    "2027-04-10": [
+    "2027-04-16": [
       "AYT Fizik · son yanlışlar ve Kuvvet, hareket ve atışlar · 15–20 soru",
       "AYT Matematik · Polinomlar, parabol ve denklemler · 15–25 soru",
       "Erken biterse 1 branş denemesi"
     ],
-    "2027-04-11": [
+    "2027-04-17": [
       "AYT Kimya · son yanlışlar ve Modern atom ve gazlar · 15–20 soru",
       "AYT Matematik · Polinomlar, parabol ve denklemler · 15–25 soru",
       "Erken biterse 1 branş denemesi"
     ],
-    "2027-04-12": [
+    "2027-04-18": [
       "AYT Biyoloji · son yanlışlar ve Sinir, endokrin ve duyu · 10–12 soru",
       "AYT Matematik · haftanın 10 yanlışını yeniden çöz",
       "Gün hafifse 1 AYT sayısal denemesi"
     ],
-    "2027-04-13": [
+    "2027-04-19": [
       "AYT Fizik · Enerji, itme ve momentum · 15–20 soru",
       "AYT Matematik · Eşitsizlikler ve fonksiyonlar · 15–25 soru",
       "Erken biterse 1 branş denemesi"
     ],
-    "2027-04-14": [
+    "2027-04-20": [
       "AYT Kimya · Çözeltiler ve çözünürlük · 15–20 soru",
       "AYT Matematik · Eşitsizlikler ve fonksiyonlar · 15–25 soru",
       "Erken biterse 1 branş denemesi"
     ],
-    "2027-04-15": [
+    "2027-04-21": [
       "AYT Biyoloji · Destek-hareket ve sindirim · 15–20 soru",
       "AYT Matematik · Eşitsizlikler ve fonksiyonlar · 15–25 soru",
       "Erken biterse 1 branş denemesi"
     ],
-    "2027-04-16": [
+    "2027-04-22": [
       "TYT Fen · Optik · 10–12 soru",
       "Geometri · 15–20 karışık soru",
       "Gün hafifse 1 TYT fen denemesi"
     ],
-    "2027-04-17": [
+    "2027-04-23": [
       "AYT Fizik · son yanlışlar ve Enerji, itme ve momentum · 15–20 soru",
       "AYT Matematik · Eşitsizlikler ve fonksiyonlar · 15–25 soru",
       "Erken biterse 1 branş denemesi"
     ],
-    "2027-04-18": [
+    "2027-04-24": [
       "AYT Kimya · son yanlışlar ve Çözeltiler ve çözünürlük · 15–20 soru",
       "AYT Matematik · Eşitsizlikler ve fonksiyonlar · 15–25 soru",
       "Erken biterse 1 branş denemesi"
     ],
-    "2027-04-19": [
+    "2027-04-25": [
       "AYT Biyoloji · son yanlışlar ve Destek-hareket ve sindirim · 10–12 soru",
       "AYT Matematik · haftanın 10 yanlışını yeniden çöz",
       "Gün hafifse 1 AYT sayısal denemesi"
     ],
-    "2027-04-20": [
+    "2027-04-26": [
       "AYT Fizik · Tork, denge ve basit makineler · 15–20 soru",
       "AYT Matematik · Trigonometri · 15–25 soru",
       "Erken biterse 1 branş denemesi"
     ],
-    "2027-04-21": [
+    "2027-04-27": [
       "AYT Kimya · Enerji ve tepkime hızı · 15–20 soru",
       "AYT Matematik · Trigonometri · 15–25 soru",
       "Erken biterse 1 branş denemesi"
     ],
-    "2027-04-22": [
+    "2027-04-28": [
       "AYT Biyoloji · Dolaşım ve bağışıklık · 15–20 soru",
       "AYT Matematik · Trigonometri · 15–25 soru",
       "Erken biterse 1 branş denemesi"
     ],
-    "2027-04-23": [
+    "2027-04-29": [
       "TYT Fen · Dalgalar · 10–12 soru",
       "Geometri · 15–20 karışık soru",
       "Gün hafifse 1 TYT fen denemesi"
     ],
-    "2027-04-24": [
+    "2027-04-30": [
       "AYT Fizik · son yanlışlar ve Tork, denge ve basit makineler · 15–20 soru",
       "AYT Matematik · Trigonometri · 15–25 soru",
       "Erken biterse 1 branş denemesi"
     ],
-    "2027-04-25": [
+    "2027-05-01": [
       "AYT Kimya · son yanlışlar ve Enerji ve tepkime hızı · 15–20 soru",
       "AYT Matematik · Trigonometri · 15–25 soru",
       "Erken biterse 1 branş denemesi"
     ],
-    "2027-04-26": [
+    "2027-05-02": [
       "AYT Biyoloji · son yanlışlar ve Dolaşım ve bağışıklık · 10–12 soru",
       "AYT Matematik · haftanın 10 yanlışını yeniden çöz",
       "Gün hafifse 1 AYT sayısal denemesi"
     ],
-    "2027-04-27": [
+    "2027-05-03": [
       "AYT Fizik · Çembersel hareket ve kütle çekimi · 15–20 soru",
       "AYT Matematik · Logaritma ve diziler · 15–25 soru",
       "Erken biterse 1 branş denemesi"
     ],
-    "2027-04-28": [
+    "2027-05-04": [
       "AYT Kimya · Kimyasal denge · 15–20 soru",
       "AYT Matematik · Logaritma ve diziler · 15–25 soru",
       "Erken biterse 1 branş denemesi"
     ],
-    "2027-04-29": [
+    "2027-05-05": [
       "AYT Biyoloji · Solunum ve üriner sistem · 15–20 soru",
       "AYT Matematik · Logaritma ve diziler · 15–25 soru",
       "Erken biterse 1 branş denemesi"
     ],
-    "2027-04-30": [
+    "2027-05-06": [
       "TYT Fen · Mol ve tepkime hesapları · 10–12 soru",
       "Geometri · 15–20 karışık soru",
       "Gün hafifse 1 TYT fen denemesi"
     ],
-    "2027-05-01": [
+    "2027-05-07": [
       "AYT Fizik · son yanlışlar ve Çembersel hareket ve kütle çekimi · 15–20 soru",
       "AYT Matematik · Logaritma ve diziler · 15–25 soru",
       "Erken biterse 1 branş denemesi"
     ],
-    "2027-05-02": [
+    "2027-05-08": [
       "AYT Kimya · son yanlışlar ve Kimyasal denge · 15–20 soru",
       "AYT Matematik · Logaritma ve diziler · 15–25 soru",
       "Erken biterse 1 branş denemesi"
     ],
-    "2027-05-03": [
+    "2027-05-09": [
       "AYT Biyoloji · son yanlışlar ve Solunum ve üriner sistem · 10–12 soru",
       "AYT Matematik · haftanın 10 yanlışını yeniden çöz",
       "Gün hafifse 1 AYT sayısal denemesi"
     ],
-    "2027-05-04": [
+    "2027-05-10": [
       "AYT Fizik · Basit harmonik hareket ve dalga mekaniği · 15–20 soru",
       "AYT Matematik · Limit ve süreklilik · 15–25 soru",
       "Erken biterse 1 branş denemesi"
     ],
-    "2027-05-05": [
+    "2027-05-11": [
       "AYT Kimya · Asit-baz ve çözünürlük dengesi · 15–20 soru",
       "AYT Matematik · Limit ve süreklilik · 15–25 soru",
       "Erken biterse 1 branş denemesi"
     ],
-    "2027-05-06": [
+    "2027-05-12": [
       "AYT Biyoloji · Üreme, gelişim ve ekoloji · 15–20 soru",
       "AYT Matematik · Limit ve süreklilik · 15–25 soru",
       "Erken biterse 1 branş denemesi"
     ],
-    "2027-05-07": [
+    "2027-05-13": [
       "TYT Fen · Karışımlar, asit ve bazlar · 10–12 soru",
       "Geometri · 15–20 karışık soru",
       "Gün hafifse 1 TYT fen denemesi"
     ],
-    "2027-05-08": [
+    "2027-05-14": [
       "AYT Fizik · son yanlışlar ve Basit harmonik hareket ve dalga mekaniği · 15–20 soru",
       "AYT Matematik · Limit ve süreklilik · 15–25 soru",
-      "Erken biterse 1 branş denemesi"
+      "Erken biterse 1 branş denemesi",
+      "AYT Biyoloji · son yanlışlar ve Üreme, gelişim ve ekoloji · 10–12 soru"
     ],
-    "2027-05-09": [
+    "2027-05-15": [
       "AYT Kimya · son yanlışlar ve Asit-baz ve çözünürlük dengesi · 15–20 soru",
       "AYT Matematik · Limit ve süreklilik · 15–25 soru",
-      "Erken biterse 1 branş denemesi"
+      "Erken biterse 1 branş denemesi",
+      "AYT Matematik · haftanın 10 yanlışını yeniden çöz"
     ],
-    "2027-05-10": [
-      "AYT Biyoloji · son yanlışlar ve Üreme, gelişim ve ekoloji · 10–12 soru",
-      "AYT Matematik · haftanın 10 yanlışını yeniden çöz",
-      "Gün hafifse 1 AYT sayısal denemesi"
-    ],
-    "2027-05-11": [
+    "2027-05-16": [
       "AYT Fizik · Elektrik alan, potansiyel ve sığaçlar · 15–20 soru",
       "AYT Matematik · Türev ve problemleri · 15–25 soru",
       "Erken biterse 1 branş denemesi"
     ],
-    "2027-05-12": [
+    "2027-05-17": [
       "AYT Kimya · Redoks, piller ve elektroliz · 15–20 soru",
       "AYT Matematik · Türev ve problemleri · 15–25 soru",
       "Erken biterse 1 branş denemesi"
     ],
-    "2027-05-13": [
+    "2027-05-18": [
       "AYT Biyoloji · Replikasyon, protein sentezi ve biyoteknoloji · 15–20 soru",
       "AYT Matematik · Türev ve problemleri · 15–25 soru",
       "Erken biterse 1 branş denemesi"
     ],
-    "2027-05-14": [
+    "2027-05-19": [
       "TYT Fen · Hücre, organeller ve sınıflandırma · 10–12 soru",
       "Geometri · 15–20 karışık soru",
       "Gün hafifse 1 TYT fen denemesi"
     ],
-    "2027-05-15": [
+    "2027-05-20": [
       "AYT Fizik · son yanlışlar ve Elektrik alan, potansiyel ve sığaçlar · 15–20 soru",
       "AYT Matematik · Türev ve problemleri · 15–25 soru",
-      "Erken biterse 1 branş denemesi"
+      "Erken biterse 1 branş denemesi",
+      "AYT Biyoloji · son yanlışlar ve Replikasyon, protein sentezi ve biyoteknoloji · 10–12 soru"
     ],
-    "2027-05-16": [
+    "2027-05-21": [
       "AYT Kimya · son yanlışlar ve Redoks, piller ve elektroliz · 15–20 soru",
       "AYT Matematik · Türev ve problemleri · 15–25 soru",
-      "Erken biterse 1 branş denemesi"
+      "Erken biterse 1 branş denemesi",
+      "AYT Matematik · haftanın 10 yanlışını yeniden çöz"
     ],
-    "2027-05-17": [
-      "AYT Biyoloji · son yanlışlar ve Replikasyon, protein sentezi ve biyoteknoloji · 10–12 soru",
-      "AYT Matematik · haftanın 10 yanlışını yeniden çöz",
-      "Gün hafifse 1 AYT sayısal denemesi"
-    ],
-    "2027-05-18": [
+    "2027-05-22": [
       "AYT Fizik · Manyetizma, indüksiyon ve alternatif akım · 15–20 soru",
       "AYT Matematik · İntegral ve alan · 15–25 soru",
       "Erken biterse 1 branş denemesi"
     ],
-    "2027-05-19": [
+    "2027-05-23": [
       "AYT Kimya · Organik kimya: karbon ve hidrokarbonlar · 15–20 soru",
       "AYT Matematik · İntegral ve alan · 15–25 soru",
       "Erken biterse 1 branş denemesi"
     ],
-    "2027-05-20": [
+    "2027-05-24": [
       "AYT Biyoloji · Hücresel solunum, fotosentez ve kemosentez · 15–20 soru",
       "AYT Matematik · İntegral ve alan · 15–25 soru",
       "Erken biterse 1 branş denemesi"
     ],
-    "2027-05-21": [
+    "2027-05-25": [
       "TYT Fen · Bölünmeler ve kalıtım · 10–12 soru",
       "Geometri · 15–20 karışık soru",
       "Gün hafifse 1 TYT fen denemesi"
     ],
-    "2027-05-22": [
+    "2027-05-26": [
       "AYT Fizik · son yanlışlar ve Manyetizma, indüksiyon ve alternatif akım · 15–20 soru",
       "AYT Matematik · İntegral ve alan · 15–25 soru",
-      "Erken biterse 1 branş denemesi"
+      "Erken biterse 1 branş denemesi",
+      "AYT Biyoloji · son yanlışlar ve Hücresel solunum, fotosentez ve kemosentez · 10–12 soru"
     ],
-    "2027-05-23": [
+    "2027-05-27": [
       "AYT Kimya · son yanlışlar ve Organik kimya: karbon ve hidrokarbonlar · 15–20 soru",
       "AYT Matematik · İntegral ve alan · 15–25 soru",
-      "Erken biterse 1 branş denemesi"
+      "Erken biterse 1 branş denemesi",
+      "AYT Matematik · haftanın 10 yanlışını yeniden çöz"
     ],
-    "2027-05-24": [
-      "AYT Biyoloji · son yanlışlar ve Hücresel solunum, fotosentez ve kemosentez · 10–12 soru",
-      "AYT Matematik · haftanın 10 yanlışını yeniden çöz",
-      "Gün hafifse 1 AYT sayısal denemesi"
-    ],
-    "2027-05-25": [
+    "2027-05-28": [
       "AYT Fizik · Modern fizik, atom ve radyoaktivite · 15–20 soru",
       "AYT Matematik · Olasılık, geometri ve karışık AYT soruları · 15–25 soru",
       "Erken biterse 1 branş denemesi"
     ],
-    "2027-05-26": [
+    "2027-05-29": [
       "AYT Kimya · Organik kimya: fonksiyonel gruplar · 15–20 soru",
       "AYT Matematik · Olasılık, geometri ve karışık AYT soruları · 15–25 soru",
       "Erken biterse 1 branş denemesi"
     ],
-    "2027-05-27": [
+    "2027-05-30": [
       "AYT Biyoloji · Bitki biyolojisi · 15–20 soru",
       "AYT Matematik · Olasılık, geometri ve karışık AYT soruları · 15–25 soru",
       "Erken biterse 1 branş denemesi"
     ],
-    "2027-05-28": [
+    "2027-05-31": [
       "TYT Fen · Son TYT fizik denemesinin yanlışları · 10–12 soru",
       "Geometri · 15–20 karışık soru",
       "Gün hafifse 1 TYT fen denemesi"
     ],
-    "2027-05-29": [
+    "2027-06-01": [
       "AYT Fizik · son yanlışlar ve Modern fizik, atom ve radyoaktivite · 15–20 soru",
       "AYT Matematik · Olasılık, geometri ve karışık AYT soruları · 15–25 soru",
-      "Erken biterse 1 branş denemesi"
+      "Erken biterse 1 branş denemesi",
+      "AYT Biyoloji · son yanlışlar ve Bitki biyolojisi · 10–12 soru"
     ],
-    "2027-05-30": [
+    "2027-06-02": [
       "AYT Kimya · son yanlışlar ve Organik kimya: fonksiyonel gruplar · 15–20 soru",
       "AYT Matematik · Olasılık, geometri ve karışık AYT soruları · 15–25 soru",
-      "Erken biterse 1 branş denemesi"
+      "Erken biterse 1 branş denemesi",
+      "AYT Matematik · haftanın 10 yanlışını yeniden çöz"
     ],
-    "2027-05-31": [
-      "AYT Biyoloji · son yanlışlar ve Bitki biyolojisi · 10–12 soru",
-      "AYT Matematik · haftanın 10 yanlışını yeniden çöz",
-      "Gün hafifse 1 AYT sayısal denemesi"
-    ],
-    "2027-06-01": [
+    "2027-06-03": [
       "AYT Fizik · Atışlar ve enerji yanlışları · 15–20 soru",
       "AYT Matematik · Trigonometri ve türev yanlışları · 15–25 soru",
       "Erken biterse 1 branş denemesi"
     ],
-    "2027-06-02": [
+    "2027-06-04": [
       "AYT Kimya · Denge ve tepkime hızı yanlışları · 15–20 soru",
       "AYT Matematik · Trigonometri ve türev yanlışları · 15–25 soru",
       "Erken biterse 1 branş denemesi"
     ],
-    "2027-06-03": [
+    "2027-06-05": [
       "AYT Biyoloji · İnsan fizyolojisi yanlışları · 15–20 soru",
       "AYT Matematik · Trigonometri ve türev yanlışları · 15–25 soru",
       "Erken biterse 1 branş denemesi"
     ],
-    "2027-06-04": [
+    "2027-06-06": [
       "TYT Fen · Basınç, optik ve dalgalar · 10–12 soru",
       "Geometri · 15–20 karışık soru",
       "Gün hafifse 1 TYT fen denemesi"
     ],
-    "2027-06-05": [
+    "2027-06-07": [
       "AYT Fizik · son yanlışlar ve Atışlar ve enerji yanlışları · 15–20 soru",
       "AYT Matematik · Trigonometri ve türev yanlışları · 15–25 soru",
-      "Erken biterse 1 branş denemesi"
-    ],
-    "2027-06-06": [
-      "AYT Kimya · son yanlışlar ve Denge ve tepkime hızı yanlışları · 15–20 soru",
-      "AYT Matematik · Trigonometri ve türev yanlışları · 15–25 soru",
-      "Erken biterse 1 branş denemesi"
-    ],
-    "2027-06-07": [
-      "AYT Biyoloji · son yanlışlar ve İnsan fizyolojisi yanlışları · 10–12 soru",
-      "AYT Matematik · haftanın 10 yanlışını yeniden çöz",
-      "Gün hafifse 1 AYT sayısal denemesi"
+      "Erken biterse 1 branş denemesi",
+      "AYT Biyoloji · son yanlışlar ve İnsan fizyolojisi yanlışları · 10–12 soru"
     ],
     "2027-06-08": [
+      "AYT Kimya · son yanlışlar ve Denge ve tepkime hızı yanlışları · 15–20 soru",
+      "AYT Matematik · Trigonometri ve türev yanlışları · 15–25 soru",
+      "Erken biterse 1 branş denemesi",
+      "AYT Matematik · haftanın 10 yanlışını yeniden çöz"
+    ],
+    "2027-06-09": [
       "AYT Fizik · Elektrik ve dalga mekaniği yanlışları · 15–20 soru",
       "AYT Matematik · Limit, integral ve analitik geometri · 15–25 soru",
       "Erken biterse 1 branş denemesi"
     ],
-    "2027-06-09": [
+    "2027-06-10": [
       "AYT Kimya · Organik kimya ve elektroliz yanlışları · 15–20 soru",
       "AYT Matematik · Limit, integral ve analitik geometri · 15–25 soru",
       "Erken biterse 1 branş denemesi"
     ],
-    "2027-06-10": [
+    "2027-06-11": [
       "AYT Biyoloji · Genetik ve bitki biyolojisi yanlışları · 15–20 soru",
       "AYT Matematik · Limit, integral ve analitik geometri · 15–25 soru",
       "Erken biterse 1 branş denemesi"
     ],
-    "2027-06-11": [
+    "2027-06-12": [
       "TYT Fen · TYT biyoloji yanlışları · 10–12 soru",
       "Geometri · 15–20 karışık soru",
       "Gün hafifse 1 TYT fen denemesi"
     ],
-    "2027-06-12": [
+    "2027-06-13": [
       "AYT Fizik · son yanlışlar ve Elektrik ve dalga mekaniği yanlışları · 15–20 soru",
       "AYT Matematik · Limit, integral ve analitik geometri · 15–25 soru",
-      "Erken biterse 1 branş denemesi"
-    ],
-    "2027-06-13": [
-      "AYT Kimya · son yanlışlar ve Organik kimya ve elektroliz yanlışları · 15–20 soru",
-      "AYT Matematik · Limit, integral ve analitik geometri · 15–25 soru",
-      "Erken biterse 1 branş denemesi"
+      "Erken biterse 1 branş denemesi",
+      "AYT Biyoloji · son yanlışlar ve Genetik ve bitki biyolojisi yanlışları · 10–12 soru"
     ],
     "2027-06-14": [
-      "AYT Biyoloji · son yanlışlar ve Genetik ve bitki biyolojisi yanlışları · 10–12 soru",
-      "AYT Matematik · haftanın 10 yanlışını yeniden çöz",
-      "Gün hafifse 1 AYT sayısal denemesi"
+      "AYT Kimya · son yanlışlar ve Organik kimya ve elektroliz yanlışları · 15–20 soru",
+      "AYT Matematik · Limit, integral ve analitik geometri · 15–25 soru",
+      "Erken biterse 1 branş denemesi",
+      "AYT Matematik · haftanın 10 yanlışını yeniden çöz"
     ],
     "2027-06-15": [
       "AYT Fizik · Kavram ve formül kartları · 15–20 soru",
@@ -7294,7 +7276,8 @@
   function programSlots(dateKey) {
     const day = STUDY_PROGRAM[dateKey];
     if (!day) return null;
-    return [STUDY_PROGRAM_PARAGRAPH, day[0], day[1], day[3]].filter(Boolean).map(text => ({ ...EMPTY_SLOT(), text }));
+    const first = dateKey === STUDY_PROGRAM_KEYS[0] ? [day[0], STUDY_PROGRAM_PARAGRAPH] : [STUDY_PROGRAM_PARAGRAPH, day[0]];
+    return [...first, day[1], day[3]].filter(Boolean).map(text => ({ ...EMPTY_SLOT(), text }));
   }
 
   const calendarCard = document.getElementById('calendarCard');
@@ -7458,7 +7441,7 @@
 
   function getCalendarStartDate() {
     const target = examDate();
-    // v30 — Takvim, YKS 2027 programının ilk gününden (19 Aralık 2026) sınav gününe kadar gösterilir.
+    // v30 — Takvim, YKS 2027 programının ilk gününden (25 Aralık 2026) sınav gününe kadar gösterilir.
     if (STUDY_PROGRAM_KEYS.length) {
       const programStart = fromDateKey(STUDY_PROGRAM_KEYS[0]);
       return programStart > target ? target : programStart;
