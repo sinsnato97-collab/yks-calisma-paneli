@@ -4831,7 +4831,7 @@
 <button class="calendar-program-reset" id="calendarProgramReset" type="button" hidden>Programı geri yükle</button>
 </div>
 <p class="calendar-program-extra" id="calendarProgramExtra"></p>
-<p class="calendar-program-rules">Her gün 20 paragraf sorusuyla başla, sonra o günün fen dersine geç. AYT Matematik ilk günden başlar; 3 saati aşan konular eşit parçalara bölünür, 22 Şubat’ta biter. 15 Ocak’tan sonra AYT fene geç. 5 Şubat’tan itibaren geometri gün aşırı, 2 saat. Haftada 2–3 TYT branş denemesi (Türkçe, Matematik, Sosyal, Fen sırayla). 5 Nisan’da konuları bitir, 6 Nisan’da tekrara başla.</p>
+<p class="calendar-program-rules">İlk gün TYT Biyoloji ile başla, ardından 20 paragraf sorusu çöz. Diğer günlerde önce 20 paragraf sorusu çöz, sonra fen dersine geç. AYT Matematik ilk günden başlar; 3 saati aşan konular eşit parçalara bölünür, 28 Şubat’ta biter. 21 Ocak’tan sonra AYT fene geç. 11 Şubat’tan itibaren geometri gün aşırı, 2 saat. Haftada 2–3 TYT branş denemesi (Türkçe, Matematik, Sosyal, Fen sırayla). 11 Nisan’da konuları bitir, 12 Nisan’da tekrara başla.</p>
 </div>
 <div class="calendar-helper">✓ = tamamlandı · ✕ = yapılamadı. <strong>En az bir notun varsa</strong> ve tüm yazılı notlar ✓ ile işaretlenip saatleri girildiyse gün yeşil olur. Herhangi bir ✕ günü kırmızı yapar.</div>
 <div aria-label="Günün çalışma blokları" class="calendar-slots" id="calendarSlots"></div>
@@ -9853,7 +9853,7 @@ import { getFirestore, doc, setDoc, getDocFromServer, onSnapshot, serverTimestam
     if (rel) meta.push(`<span class="w-badge">${rel}</span>`);
     $('wHeroMeta').innerHTML = meta.join('');
     const desc = $('wHeroDesc');
-    desc.textContent = `Önce 20 paragraf. ${main.body}`;
+    desc.textContent = k === KEYS[0] ? `${main.body}. Ardından 20 paragraf sorusu çöz.` : `Önce 20 paragraf. ${main.body}`;
     const sm = document.createElement('small');
     const nextTask = second && [second.title === 'Tekrar günü' ? '' : second.title, second.detail, second.body].filter(Boolean).join(' · ');
     const deneme = day[3] ? parseLine(day[3]) : null;
