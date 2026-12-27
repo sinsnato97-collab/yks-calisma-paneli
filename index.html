@@ -4831,7 +4831,7 @@
 <button class="calendar-program-reset" id="calendarProgramReset" type="button" hidden>Programı geri yükle</button>
 </div>
 <p class="calendar-program-extra" id="calendarProgramExtra"></p>
-<p class="calendar-program-rules">Her gün önce 20 paragraf sorusu çöz, sonra fen dersine geç. O gün varsa matematik veya geometriyle devam et. Denemeyi en sona bırak. AYT Matematik ilk günden başlar; 3 saati aşan konular eşit parçalara bölünür, 28 Şubat’ta biter. 21 Ocak’tan sonra AYT fene geç. 11 Şubat’tan itibaren geometri gün aşırı, 2 saat. Haftada 2–3 TYT branş denemesi (Türkçe, Matematik, Sosyal, Fen sırayla). 11 Nisan’da konuları bitir.</p>
+<p class="calendar-program-rules">Önce günün paragraf sorularını çöz, sonra fen dersine geç. O gün varsa matematik veya geometriyle devam et. Denemeyi en sona bırak. AYT Matematik 27 Aralık’ta başlar, 3 saati aşan konular eşit parçalara bölünür, 28 Şubat’ta biter. 21 Ocak’tan sonra AYT fene geç. 11 Şubat’tan itibaren geometri gün aşırı, 2 saat. Haftada 2–3 TYT branş denemesi (Türkçe, Matematik, Sosyal, Fen sırayla). 11 Nisan’da konuları bitir.</p>
 </div>
 <div class="calendar-helper">✓ = tamamlandı · ✕ = yapılamadı. <strong>En az bir notun varsa</strong> ve tüm yazılı notlar ✓ ile işaretlenip saatleri girildiyse gün yeşil olur. Herhangi bir ✕ günü kırmızı yapar.</div>
 <div aria-label="Günün çalışma blokları" class="calendar-slots" id="calendarSlots"></div>
@@ -6331,7 +6331,7 @@
 
   // v29 — YKS 2027 programı (25 Aralık 2026 – 11 Nisan 2027).
   // Her gün: [1. çalışma, 2. çalışma, ek not]. Kullanıcı bir güne dokunana kadar bloklar buradan gelir.
-  const STUDY_PROGRAM = {
+  const ORIGINAL_PROGRAM = {
     "2026-12-25": [
       "TYT Biyoloji (kamp günü 15–17, 124 dk 53 sn) — Tek zarlı organeller · Çift zarlı organeller · Çekirdek ve hücre iskeleti",
       "AYT Matematik (ders 1–5, 89 dk 35 sn) — Polinomlar · Polinomlar ÖSYM ve beceri soruları",
@@ -6917,6 +6917,28 @@
       "TYT Matematik · Branş denemesi (40 soru) + yanlış konuların tekrarı"
     ]
   };
+  // 25 Aralık'tan yalnız biyoloji tamamlandı. TYT fen 21 Ocak'a kadar,
+  // matematik ise 2 ve 16 Ocak'taki boşlukları kullanarak eski takvime yetişir.
+  const HISTORY_DAY = '2026-12-25';
+  const RESUME_DAY = '2026-12-27';
+  const STUDY_PROGRAM = { ...ORIGINAL_PROGRAM };
+  const revisionDates = Object.keys(ORIGINAL_PROGRAM).filter(k => k <= '2027-01-21').sort();
+  const originalDays = revisionDates.map(k => ORIGINAL_PROGRAM[k]);
+  const mathLessons = originalDays.map(d => d[1]).filter(t => t.startsWith('AYT Matematik'));
+  const tests = originalDays.flatMap(d => [d[1], d[3]]).filter(t => t?.includes('Branş denemesi'));
+  const testDates = ['2026-12-27', '2026-12-31', '2027-01-02', '2027-01-05',
+    '2027-01-06', '2027-01-09', '2027-01-11', '2027-01-14', '2027-01-17', '2027-01-20'];
+  const extraReading = new Set(['2026-12-28', '2026-12-30', '2027-01-04', '2027-01-07']);
+  window.yksReadingCount = key => extraReading.has(key) ? 30 : 20;
+  STUDY_PROGRAM[HISTORY_DAY] = [originalDays[0][0], '', 'Kalan çalışmalar 27 Aralık ve sonrasına taşındı.'];
+  delete STUDY_PROGRAM['2026-12-26'];
+  revisionDates.slice(2).forEach((key, i) => {
+    const review = key === '2027-01-21' ? originalDays.at(-1)[0] : '';
+    const test = tests[testDates.indexOf(key)];
+    const day = [originalDays[i + 1][0], mathLessons[i] || review, ''];
+    if (test) day.push(test);
+    STUDY_PROGRAM[key] = day;
+  });
   const STUDY_PROGRAM_KEYS = Object.keys(STUDY_PROGRAM).sort();
   window.YKS_STUDY_PROGRAM = STUDY_PROGRAM;
   const STUDY_PROGRAM_PARAGRAPH = 'Paragraf · 20 soru';
@@ -6924,7 +6946,9 @@
   function programSlots(dateKey) {
     const day = STUDY_PROGRAM[dateKey];
     if (!day) return null;
-    return [STUDY_PROGRAM_PARAGRAPH, day[0], day[1], day[3]].filter(Boolean).map(text => ({ ...EMPTY_SLOT(), text }));
+    if (dateKey === HISTORY_DAY) return [{ ...EMPTY_SLOT(), text: day[0], status: 'done' }];
+    const reading = extraReading.has(dateKey) ? 'Paragraf · 30 soru (20 + 10 telafi)' : STUDY_PROGRAM_PARAGRAPH;
+    return [reading, day[0], day[1], day[3]].filter(Boolean).map(text => ({ ...EMPTY_SLOT(), text }));
   }
 
   const calendarCard = document.getElementById('calendarCard');
@@ -6992,11 +7016,6 @@
       for (const [dateKey, slots] of Object.entries(raw)) {
         if (!Array.isArray(slots)) continue;
         const clean = slots.map(normalizeSlot);
-        // İlk günün eski sırasını, çalışma kayıtlarını bloklarla birlikte taşıyarak düzelt.
-        if (dateKey === '2026-12-25' && clean[0]?.text === STUDY_PROGRAM[dateKey]?.[0] &&
-            clean[1]?.text === STUDY_PROGRAM_PARAGRAPH) {
-          [clean[0], clean[1]] = [clean[1], clean[0]];
-        }
         if (legacy) {
           // Önceki sürümlerin kendiliğinden oluşturduğu boş 6 bloğu kırp.
           while (clean.length && !slotHasData(clean[clean.length - 1])) clean.pop();
@@ -7005,12 +7024,31 @@
           normalized[dateKey] = clean;
         }
       }
+      // Eski varsayılanları yenile. Kişisel ekleri ve biyolojinin kayıtlı saatlerini koru.
+      for (const key of revisionDates) {
+        const slots = normalized[key];
+        if (!slots || raw[key].some(slot => slot?.planRevision === 'dec27')) continue;
+        const [science, math, , test] = ORIGINAL_PROGRAM[key];
+        const old = new Set([STUDY_PROGRAM_PARAGRAPH, science, math, test].filter(Boolean));
+        const personal = slots.filter(slot => !old.has(slot.text) && slotHasData(slot));
+        const revised = programSlots(key) || [];
+        for (const slot of revised) {
+          const same = slots.find(prev => prev.text === slot.text);
+          if (same) Object.assign(slot, same);
+          if (key === HISTORY_DAY) slot.status = 'done';
+        }
+        if (personal.length || revised.some(slot => slot.start || slot.end || slot.updatedAt || (key !== HISTORY_DAY && slot.status))) {
+          normalized[key] = revised.concat(personal);
+        } else delete normalized[key];
+      }
       return normalized;
     } catch { return {}; }
   }
 
   function saveCalendarPlan() {
-    try { localStorage.setItem(CALENDAR_STORAGE_KEY, JSON.stringify(calendarPlan)); }
+    try { localStorage.setItem(CALENDAR_STORAGE_KEY, JSON.stringify(calendarPlan, (key, value) =>
+      revisionDates.includes(key) && Array.isArray(value)
+        ? value.map(slot => ({ ...slot, planRevision: 'dec27' })) : value)); }
     catch (error) { console.warn('Takvim kaydı yazılamadı:', error); }
   }
 
@@ -7069,6 +7107,8 @@
     if (!written.length) return 'empty';
     // One 'missed' task overrides all other task states.
     if (written.some(slot => slot.status === 'missed')) return 'missed';
+    if (dateKey === HISTORY_DAY && written.length === 1 && written[0].text === STUDY_PROGRAM[dateKey][0]
+        && written[0].status === 'done') return 'done';
     // Planned tasks count as fully completed only with two valid times.
     if (written.every(slot => slot.status === 'done' && slot.start && slot.end && slot.end > slot.start)) return 'done';
     return 'pending';
@@ -7341,6 +7381,7 @@
     calendarProgram.hidden = !day;
     if (!day) return;
     calendarProgramBadge.textContent = `YKS 2027 programı · ${programDayNumber(key)}. gün / ${STUDY_PROGRAM_KEYS.length}`;
+    calendarProgram.querySelector('.calendar-program-rules').hidden = key === HISTORY_DAY;
     calendarProgramExtra.hidden = !day[2];
     calendarProgramExtra.textContent = day[2];
     calendarProgramReset.hidden = programIsUntouched(key);
@@ -7369,6 +7410,7 @@
     calendarDates = buildDateRange();
     let saved = null;
     try { saved = localStorage.getItem(CALENDAR_LAST_SELECTED_KEY); } catch {}
+    if (toDateKey(new Date()) === RESUME_DAY && (!saved || saved < RESUME_DAY)) saved = RESUME_DAY;
     selectedCalendarDate = saved && calendarDates.includes(saved)
       ? saved
       : (resolveLastFilledDate() || todayKeyInRange() || calendarDates[0]);
@@ -9505,7 +9547,7 @@ import { getFirestore, doc, setDoc, getDocFromServer, onSnapshot, serverTimestam
     if (rel) meta.push(`<span class="w-badge">${rel}</span>`);
     $('wHeroMeta').innerHTML = meta.join('');
     const desc = $('wHeroDesc');
-    desc.textContent = `Önce 20 paragraf. ${main.body}`;
+    desc.textContent = `Önce ${window.yksReadingCount(k)} paragraf sorusu. ${main.body}`;
     const sm = document.createElement('small');
     const nextTask = second && [second.title === 'Tekrar günü' ? '' : second.title, second.detail, second.body].filter(Boolean).join(' · ');
     const deneme = day[3] ? parseLine(day[3]) : null;
