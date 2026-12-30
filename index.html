@@ -4831,7 +4831,7 @@
 <button class="calendar-program-reset" id="calendarProgramReset" type="button" hidden>Programı geri yükle</button>
 </div>
 <p class="calendar-program-extra" id="calendarProgramExtra"></p>
-<p class="calendar-program-rules">Önce günün paragraf sorularını çöz, sonra fen dersine geç. O gün varsa matematik veya geometriyle devam et. Denemeyi en sona bırak. AYT Matematik 27 Aralık’ta başlar, 3 saati aşan konular eşit parçalara bölünür, 28 Şubat’ta biter. 21 Ocak’tan sonra AYT fene geç. 11 Şubat’tan itibaren geometri gün aşırı, 2 saat. Haftada 2–3 TYT branş denemesi (Türkçe, Matematik, Sosyal, Fen sırayla). 11 Nisan’da konuları bitir.</p>
+<p class="calendar-program-rules">Önce günün paragraf sorularını çöz, sonra fen dersine geç. O gün varsa matematik veya geometriyle devam et. Denemeyi en sona bırak. AYT Matematik 30 Aralık’ta başlar, 3 saati aşan konular eşit parçalara bölünür, 3 Mart’ta biter. 24 Ocak’tan sonra AYT fene geç. 14 Şubat’tan itibaren geometri gün aşırı, 2 saat. Haftada 2–3 TYT branş denemesi (Türkçe, Matematik, Sosyal, Fen sırayla). 14 Nisan’da konuları bitir.</p>
 </div>
 <div class="calendar-helper">✓ = tamamlandı · ✕ = yapılamadı. <strong>En az bir notun varsa</strong> ve tüm yazılı notlar ✓ ile işaretlenip saatleri girildiyse gün yeşil olur. Herhangi bir ✕ günü kırmızı yapar.</div>
 <div aria-label="Günün çalışma blokları" class="calendar-slots" id="calendarSlots"></div>
@@ -6322,8 +6322,9 @@
 
 <script>
 (() => {
-  // v26 ayrı kayıt anahtarıyla eski 6 bloklu planları veri kaybı olmadan taşır.
-  const CALENDAR_STORAGE_KEY = 'yks-calendar-plan-v26';
+  // Yeni kayıt anahtarı, takvim değişikliğinin kayıtlara tekrar uygulanmasını önler.
+  const CALENDAR_STORAGE_KEY = 'yks-calendar-plan-v27';
+  const CALENDAR_PREVIOUS_STORAGE_KEY = 'yks-calendar-plan-v26';
   const CALENDAR_LEGACY_STORAGE_KEY = 'yks-calendar-plan-v8';
   const CALENDAR_START_KEY = 'yks-calendar-start-v8';
   const CALENDAR_LAST_SELECTED_KEY = 'yks-calendar-last-selected-v16';
@@ -6920,34 +6921,48 @@
   // 25 Aralık'tan yalnız biyoloji tamamlandı. TYT fen 21 Ocak'a kadar,
   // matematik ise 2 ve 16 Ocak'taki boşlukları kullanarak eski takvime yetişir.
   const HISTORY_DAY = '2026-12-25';
-  const RESUME_DAY = '2026-12-27';
-  const STUDY_PROGRAM = { ...ORIGINAL_PROGRAM };
+  const PREVIOUS_RESUME_DAY = '2026-12-27';
+  const PREVIOUS_PROGRAM = { ...ORIGINAL_PROGRAM };
   const revisionDates = Object.keys(ORIGINAL_PROGRAM).filter(k => k <= '2027-01-21').sort();
   const originalDays = revisionDates.map(k => ORIGINAL_PROGRAM[k]);
   const mathLessons = originalDays.map(d => d[1]).filter(t => t.startsWith('AYT Matematik'));
   const tests = originalDays.flatMap(d => [d[1], d[3]]).filter(t => t?.includes('Branş denemesi'));
   const testDates = ['2026-12-27', '2026-12-31', '2027-01-02', '2027-01-05',
     '2027-01-06', '2027-01-09', '2027-01-11', '2027-01-14', '2027-01-17', '2027-01-20'];
-  const extraReading = new Set(['2026-12-28', '2026-12-30', '2027-01-04', '2027-01-07']);
-  window.yksReadingCount = key => extraReading.has(key) ? 30 : 20;
-  STUDY_PROGRAM[HISTORY_DAY] = [originalDays[0][0], '', 'Kalan çalışmalar 27 Aralık ve sonrasına taşındı.'];
-  delete STUDY_PROGRAM['2026-12-26'];
+  const previousExtraReading = new Set(['2026-12-28', '2026-12-30', '2027-01-04', '2027-01-07']);
+  PREVIOUS_PROGRAM[HISTORY_DAY] = [originalDays[0][0], '', 'Kalan çalışmalar 30 Aralık ve sonrasına taşındı.'];
+  delete PREVIOUS_PROGRAM['2026-12-26'];
   revisionDates.slice(2).forEach((key, i) => {
     const review = key === '2027-01-21' ? originalDays.at(-1)[0] : '';
     const test = tests[testDates.indexOf(key)];
     const day = [originalDays[i + 1][0], mathLessons[i] || review, ''];
     if (test) day.push(test);
-    STUDY_PROGRAM[key] = day;
+    PREVIOUS_PROGRAM[key] = day;
   });
+
+  // 27 Aralık ve sonrasındaki programı üç takvim günü ileri al.
+  const shiftedProgramDates = new Map();
+  const STUDY_PROGRAM = { [HISTORY_DAY]: PREVIOUS_PROGRAM[HISTORY_DAY] };
+  for (const [key, day] of Object.entries(PREVIOUS_PROGRAM)) {
+    if (key < PREVIOUS_RESUME_DAY) continue;
+    const date = fromDateKey(key);
+    date.setDate(date.getDate() + 3);
+    const shiftedKey = toDateKey(date);
+    shiftedProgramDates.set(key, shiftedKey);
+    STUDY_PROGRAM[shiftedKey] = day;
+  }
+  const RESUME_DAY = shiftedProgramDates.get(PREVIOUS_RESUME_DAY);
+  const extraReading = new Set([...previousExtraReading].map(key => shiftedProgramDates.get(key)));
+  window.yksReadingCount = key => extraReading.has(key) ? 30 : 20;
   const STUDY_PROGRAM_KEYS = Object.keys(STUDY_PROGRAM).sort();
   window.YKS_STUDY_PROGRAM = STUDY_PROGRAM;
   const STUDY_PROGRAM_PARAGRAPH = 'Paragraf · 20 soru';
   function programDayNumber(dateKey) { return STUDY_PROGRAM_KEYS.indexOf(dateKey) + 1; }
-  function programSlots(dateKey) {
-    const day = STUDY_PROGRAM[dateKey];
+  function programSlots(dateKey, program = STUDY_PROGRAM, readingDates = extraReading) {
+    const day = program[dateKey];
     if (!day) return null;
     if (dateKey === HISTORY_DAY) return [{ ...EMPTY_SLOT(), text: day[0], status: 'done' }];
-    const reading = extraReading.has(dateKey) ? 'Paragraf · 30 soru (20 + 10 telafi)' : STUDY_PROGRAM_PARAGRAPH;
+    const reading = readingDates.has(dateKey) ? 'Paragraf · 30 soru (20 + 10 telafi)' : STUDY_PROGRAM_PARAGRAPH;
     return [reading, day[0], day[1], day[3]].filter(Boolean).map(text => ({ ...EMPTY_SLOT(), text }));
   }
 
@@ -7009,8 +7024,9 @@
     try {
       // Yeni biçimde boş ama kullanıcı tarafından eklenmiş bloklar da saklanır.
       const saved = localStorage.getItem(CALENDAR_STORAGE_KEY);
-      const legacy = saved === null;
-      const raw = JSON.parse(legacy ? localStorage.getItem(CALENDAR_LEGACY_STORAGE_KEY) : saved);
+      const previous = saved ?? localStorage.getItem(CALENDAR_PREVIOUS_STORAGE_KEY);
+      const legacy = previous === null;
+      const raw = JSON.parse(previous ?? localStorage.getItem(CALENDAR_LEGACY_STORAGE_KEY));
       if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return {};
       const normalized = {};
       for (const [dateKey, slots] of Object.entries(raw)) {
@@ -7024,6 +7040,8 @@
           normalized[dateKey] = clean;
         }
       }
+      if (saved !== null) return normalized;
+
       // Eski varsayılanları yenile. Kişisel ekleri ve biyolojinin kayıtlı saatlerini koru.
       for (const key of revisionDates) {
         const slots = normalized[key];
@@ -7031,7 +7049,7 @@
         const [science, math, , test] = ORIGINAL_PROGRAM[key];
         const old = new Set([STUDY_PROGRAM_PARAGRAPH, science, math, test].filter(Boolean));
         const personal = slots.filter(slot => !old.has(slot.text) && slotHasData(slot));
-        const revised = programSlots(key) || [];
+        const revised = programSlots(key, PREVIOUS_PROGRAM, previousExtraReading) || [];
         for (const slot of revised) {
           const same = slots.find(prev => prev.text === slot.text);
           if (same) Object.assign(slot, same);
@@ -7041,14 +7059,23 @@
           normalized[key] = revised.concat(personal);
         } else delete normalized[key];
       }
-      return normalized;
+      // Düzenlenen program günlerini yeni tarihlerine taşı. Diğer günlerin kayıtlarını koru.
+      const shifted = {};
+      for (const [key, slots] of Object.entries(normalized)) {
+        const shiftedKey = shiftedProgramDates.get(key);
+        if (shiftedKey) shifted[shiftedKey] = slots;
+      }
+      for (const [key, slots] of Object.entries(normalized)) {
+        if (shiftedProgramDates.has(key)) continue;
+        const scheduled = shifted[key] || (key >= RESUME_DAY ? programSlots(key) : null);
+        shifted[key] = scheduled ? scheduled.concat(slots) : slots;
+      }
+      return shifted;
     } catch { return {}; }
   }
 
   function saveCalendarPlan() {
-    try { localStorage.setItem(CALENDAR_STORAGE_KEY, JSON.stringify(calendarPlan, (key, value) =>
-      revisionDates.includes(key) && Array.isArray(value)
-        ? value.map(slot => ({ ...slot, planRevision: 'dec27' })) : value)); }
+    try { localStorage.setItem(CALENDAR_STORAGE_KEY, JSON.stringify(calendarPlan)); }
     catch (error) { console.warn('Takvim kaydı yazılamadı:', error); }
   }
 
